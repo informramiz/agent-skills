@@ -1,0 +1,3 @@
+:root{--bg:#faf9f5}
+body{background:var(--bg)}
+h1{font-family:Fraunces}

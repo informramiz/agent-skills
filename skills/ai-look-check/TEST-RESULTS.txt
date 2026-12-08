@@ -1,0 +1,398 @@
+node v26.13.1 (macOS, sips, ImageMagick, ffmpeg and Chrome present). Each run: command, last lines of output, exit code. Run from the skill folder; <tmp> is a scratch folder, <skill> is the skill folder. "..." marks output left out.
+
+== Regression tests ==
+
+102 tests in tests/run.mjs (node:test only): `--every` bounds (0.1 to 1,000,000, 3 decimals), millisecond timestamps, the 10,000-frame cap, temp-folder cleanup on Ctrl-C, the 200-group text report, the 5 MB fetch cap, `@import` chains and cycles, a 100,000-link custom-property chain,UTF-16 and UTF-8 byte order marks, valid and cut-off PNG, JPEG and GIF files, damaged images, a video cut at a container boundary, `@import` without whitespace and inside strings, a table of `@import` forms read by a CSS tokenizer (comments, escapes, quoted and unquoted url(), trailing layer/supports/media, imports in blocks, comments and strings, imports after other rules) and its linear-time check, waiver counts and `?` globs, `--text` on subtitle files, percentage and decimal rgb(), CR-only line endings, rounding of the rendered line, and the basic examples, exit-code coverage, serif-on-warm-background evidence (including background values with url("...") and image-set(), and chains of custom properties), rendered pixel families, partial scans, stylesheet discovery (including the empty-comment forms), URL coverage gaps, file: URLs, unreadable video frames, piped JSON output, malformed BMP frames, the decoder-error wording, oversized source files in directories, the directory-only lockfile exclusions, long single-line input read through to the end, colour function names in any letter case, Google Fonts URL names, Android #AARRGGBB colours, an empty stylesheet body, `--every` longer than the clip, a cream opening frame of a clip shorter than `--every`, sampled-frame times and counts for `--every` above, at and below the duration, fractional and default, whole-word serif names, 5 MB adversarial inputs finishing in under 5 s, a 5 MB `--text` file with a match on every line finishing in under 5 s, character references decoded in start-tag attributes only (not in text, comments, script or style contents), CSS @import URLs requested as written, a comment marker inside a JS string, upper-case VAR(), truncated images, image share display, HTML-only whitespace in link tokens, stylesheet fragments, strict `--every` numbers, FIFOs in a directory walk, and the order of checks (a waiver never hides an unsupported named file or a named image or video under `--text`; a regular file named like an excluded folder is scanned).
+Images are solid-colour PNGs written by the test itself; the partial-decode test makes a noisy 20 s #faf9f5 mp4 with ffmpeg and cuts its bytes in half with node;
+the unreadable-frame tests use a small script in place of ffmpeg that writes valid flat-cream BMPs plus a malformed one (junk bytes, a header with no pixel data, a pixel offset past the end, or a pixel offset inside the header), optionally exiting non-zero; the pipe test scans examples/bad.html 100 times with --json and reads over 64 KB through a pipe. Output of both runs (timings removed):
+
+$ node tests/run.mjs        (node v26.13.1)
+✔ examples/bad.html fails (exit 1)
+✔ examples/good.html passes (exit 0)
+✔ good.html + /dev/null is INCOMPLETE (exit 2)
+✔ all inputs waived is INCOMPLETE (exit 2)
+✔ image with an unwritable TMPDIR is INCOMPLETE (exit 2)
+✔ Fraunces with a cream text colour only: serif WARN
+✔ Fraunces with a cream background: serif FAIL
+✔ custom property that no background reads: serif WARN
+✔ background inside a CSS comment: serif WARN
+✔ background inside an HTML comment: serif WARN
+✔ background: var(--bg) with a warm --bg: serif FAIL
+✔ #141413 image: no warm ground, no serif upgrade
+✔ #faf9f5 image still counts as warm ground
+✔ truncated mp4: findings from readable frames, decoder error, INCOMPLETE (exit 2)
+✔ FAILs are listed under INCOMPLETE: bad.html + /dev/null (exit 2)
+✔ <template> with a </template> string in a script: inert.css is not fetched
+✔ rel="style&#115;heet" and a mixed-case token list are fetched
+✔ <base href> is honoured; links in comment, script, template, textarea are not fetched
+✔ remote page with a file: stylesheet link: refused, never read, INCOMPLETE
+✔ <plaintext>: nothing after the start tag is a stylesheet link
+✔ linked stylesheet that returns 404: INCOMPLETE (exit 2), the other stylesheet is still read
+✔ more than 50 stylesheet links: only 50 are read and the scan is INCOMPLETE (exit 2)
+✔ uppercase FILE:// URL is scanned as a local file
+✔ file:///dev/null is rejected as not a regular file (exit 2)
+✔ --background and --card-background custom properties are not background declarations: serif WARN
+✔ URL scan: a token defined in the page and used as a background in a linked stylesheet: serif FAIL
+✔ video with one unreadable frame: findings and counts come from the frames read, INCOMPLETE (exit 2)
+✔ --json output over 64 KB through a pipe is complete, valid JSON
+✔ BMP frame with a header but no pixel data is unreadable: INCOMPLETE with the exact readable count
+✔ BMP frame with a pixel offset past the end is unreadable: INCOMPLETE with the exact readable count
+✔ BMP frame whose pixel offset overlaps a 40-byte DIB header is unreadable: INCOMPLETE with the exact readable count
+✔ --allow matches the whole font name: --allow in does not suppress Inter
+✔ a supported source file of 5 MB or more inside a directory is reported: INCOMPLETE (exit 2)
+✔ ffmpeg decoder error reports frames written, not frames analysed
+✔ background: url("...") #faf9f5 reads the whole value: serif FAIL (quotes and ; inside url, style attribute)
+✔ lockfile and source-map exclusions apply to directory walks only; a named file bypasses them
+✔ long single-line input is scanned to the end: a ground after 4000+ characters still fails
+✔ a literal anywhere in a long line is reported exactly once, also across window edges
+✔ colour function names are case-insensitive: RGB(), HSL(), OKLCH()
+✔ Google Fonts URL names (Space+Grotesk, Open%20Sans, DM+Serif+Display) and next/font imports are matched
+✔ <!-->, <!---> and --!> end a comment: the stylesheet after them is fetched; a real comment still hides its link
+✔ serif on a warm ground through image-set() and through a chain of custom properties: FAIL
+✔ Android <color> in .xml is #AARRGGBB: #FFFAF9F5 is the cream #FAF9F5
+✔ a stylesheet answered with 204 (no body) is read as empty, not a script error
+✔ --every longer than the clip still checks the first frame
+✔ clip shorter than --every: the cream opening frame at 00:00 is the one analysed
+✔ sampled frames sit at the times they are reported for (--every above, at and below the duration, fractional, default, end of clip)
+✔ serif names match whole words: Colorado and color:crimson are not serif fonts; Lora, Charter, Crimson Text are
+✔ adversarial 5 MB inputs finish quickly (unclosed url( and <script )
+✔ --text on a 5 MB file with a match on every line finishes in under 5 s, with correct line numbers
+✔ an HTML-entity colour in an attribute is read: background:&#35;f4f1ea is cream
+✔ entity colours in bgcolor and style attributes are read; entities in text and comments change nothing
+✔ entities inside script and style contents are not decoded, even after a '<' that looks like a tag
+✔ a CSS @import URL is requested as written: ?label=&copy; is not entity-decoded
+✔ a block-comment or HTML-comment marker inside a JS string does not hide a later background
+✔ VAR(--bg) in upper or mixed case is followed like var()
+✔ a truncated image is not analysed: image-not-checked, INCOMPLETE (exit 2)
+✔ image share is printed with one decimal and floored: 29.6% is a WARN, 31.2% a FAIL
+✔ only HTML whitespace splits tokens: NBSP, em space, ideographic space and VT do not make a stylesheet link
+✔ the same stylesheet linked with different fragments is fetched and counted once
+✔ --every takes plain decimal seconds: 0x10, 0b11, 0o7 are usage errors; 2.5 and 3 are fine
+✔ a FIFO inside a directory is skipped silently unless it has a supported extension; a named FIFO is INCOMPLETE
+✔ custom properties are followed past 50 names (no silent cap)
+✔ a "<!--" inside <script> or <textarea> hides nothing after it
+✔ a JS template literal containing /* hides nothing after it
+✔ --url follows @import in a fetched stylesheet; a failed or surplus import is INCOMPLETE
+✔ --channel applies to subtitle files under --text; without it they read as script
+✔ --waivers sees ./ for directory arguments
+✔ an unreadable video does not leak ffprobe stderr
+✔ UTF-16 source with a byte order mark (LE and BE) is decoded, not read as garbage
+✔ a UTF-8 byte order mark is dropped and the file is scanned
+✔ valid PNG, JPEG and GIF with trailing bytes after the end marker are analysed, not reported cut off
+✔ a PNG, JPEG and GIF that really are cut off are still INCOMPLETE
+✔ damaged images that partly decode are INCOMPLETE (image-not-checked), not analysed
+✔ a video cut at a container boundary is INCOMPLETE; the intact video passes
+✔ @import with no whitespace before the quote is followed in a fetched stylesheet
+✔ @import text inside a CSS string or url() is not a rule; a leading @import is still followed
+✔ importSpecs: each @import form yields its URL; blocks, comments, strings and late imports yield none
+✔ importSpecs: a 5 MB stylesheet of repeated imports is read in linear time
+✔ waived count covers only files that would have been scanned
+✔ waiver glob: ? is one character other than /, and a leading ? is not a regex error
+✔ --text on a subtitle file runs the count rules like any other text
+✔ rgb() in percentage and decimal forms is read like the integer form
+✔ a file with CR-only line endings reports the right line number
+✔ the rendered line and the finding round down the same way
+✔ rendered share: exactly 3.0% warm ground and 1.0% clay are counted as integers, so neither is downgraded
+✔ pathological 1 MB inputs finish in under 2 s
+✔ amber #f0ac54 and error red #bf4d43 are allowed status colours
+✔ a waiver never hides an unsupported named file
+✔ a waiver never hides a named image or video under --text
+✔ a waiver still skips a supported named file and counts it
+✔ a file named like an excluded folder is scanned as a file under --text
+✔ a folder named build is still skipped in a directory walk
+✔ without --text a file named build has no supported type and is skipped silently in a walk
+✔ --every outside 0.1 .. 1000000 s or with more than 3 decimals is a usage error (exit 2)
+✔ timestamps carry exactly the precision --every needs: 0.1, 0.25 and 1.5 give distinct, correct times
+✔ frame cap: --every 0.1 on a 1001 s clip analyses 10000 frames and is INCOMPLETE
+✔ Ctrl-C during a video scan leaves no temp directory behind
+✔ the text report lists at most 200 finding groups per level; --json lists all, and the verdict and counts cover all
+✔ fetch body size: a 20 MB response is cut at 5 MB with a size-capped WARN; the scan still finishes
+✔ @import chains and cycles: a 60-deep chain stops at the 50-sheet limit (INCOMPLETE); a cycle is fetched once and ends
+✔ a chain of 100000 custom properties is resolved in linear time
+ℹ tests 102
+ℹ suites 0
+ℹ pass 102
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+(exit 0)
+
+$ npx -y node@20 tests/run.mjs        (node v20.20.2)
+# tests 102
+# suites 0
+# pass 102
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+(exit 0)
+
+== Earlier cases ==
+
+$ node check.mjs examples/bad.html
+AI-LOOK-CHECK: FAIL  (1 files, 11 fail, 17 warn, 0 waived)
+...
+FAIL serif-display  fraunces  (editorial serif together with a warm ground = the AI default look)  x2
+...
+(exit 1)
+
+$ node check.mjs examples/good.html
+AI-LOOK-CHECK: PASS  (1 files, 0 fail, 0 warn, 0 waived)
+(exit 0)
+
+$ node check.mjs --url file://<skill>/examples/bad.html
+AI-LOOK-CHECK: FAIL  (2 files, 13 fail, 19 warn, 0 waived)
+rendered file://<skill>/examples/bad.html: warm ground 82.9%, clay/peach 1.2%, violet 6.8% of pixels
+...
+FAIL painted-warm-ground  cream/warm-gray 82.9%, clay/peach 1.2% of pixels  (the rendered page sits on a warm cream / warm gray ground)  x1
+FAIL serif-display  fraunces  (editorial serif together with a warm ground = the AI default look)  x3
+...
+(exit 1)
+
+$ node check.mjs --url file://<skill>/examples/good.html
+AI-LOOK-CHECK: PASS  (1 files, 0 fail, 0 warn, 0 waived)
+rendered file://<skill>/examples/good.html: warm ground 0.0%, clay/peach 0.0%, violet 0.0% of pixels
+(exit 0)
+
+$ node check.mjs examples/
+AI-LOOK-CHECK: FAIL  (3 files, 11 fail, 17 warn, 0 waived)
+...
+(exit 1)
+
+$ node check.mjs --text examples/sample.md
+AI-LOOK-CHECK: FAIL  (1 files, 6 fail, 4 warn, 0 waived)
+...
+FAIL text-density  4 distinct stock phrases in 38 words  (each is only a warning, together they read as machine-written (limit 2))  x1
+...
+(exit 1)
+
+$ node check.mjs --json examples/good.html
+{ "verdict": "PASS", "incomplete": false, "files": 1, "problems": 0, "fails": [], "warns": [], "waived": [], "video": [], "render": [] }   (printed one key per line)
+(exit 0)
+
+$ node check.mjs --every nonsense examples/good.html
+--every needs a number of seconds from 0.1 to 1000000 with at most 3 decimals, got: nonsense
+usage: check.mjs <file|dir>... | --url <url> | --text <file|dir> [--channel name] [--allow a,b] [--every seconds] [--waivers file] [--json]
+(exit 2)
+
+$ node check.mjs examples/good.html --allow
+--allow needs a value
+usage: ...
+(exit 2)
+
+$ node check.mjs --url
+--url needs a value
+usage: ...
+(exit 2)
+
+$ node check.mjs --bogus
+unknown option: --bogus
+usage: ...
+(exit 2)
+
+== Exit 2 when nothing was analysed or an input could not be scanned ==
+
+$ node check.mjs /dev/null
+cannot scan /dev/null: not a regular file or directory
+nothing was analysed: no readable input of a supported type
+AI-LOOK-CHECK: INCOMPLETE  (0 files, 0 fail, 0 warn, 0 waived)
+(exit 2)
+
+$ node check.mjs examples/good.html /dev/null
+cannot scan /dev/null: not a regular file or directory
+1 input(s) could not be scanned
+AI-LOOK-CHECK: INCOMPLETE  (1 files, 0 fail, 0 warn, 0 waived)
+(exit 2)
+
+$ node check.mjs examples/good.html <tmp>/missing.html
+cannot scan <tmp>/missing.html: not found
+1 input(s) could not be scanned
+AI-LOOK-CHECK: INCOMPLETE  (1 files, 0 fail, 0 warn, 0 waived)
+(exit 2)
+
+$ node check.mjs --waivers <tmp>/waive.json examples/bad.html examples/good.html     (waive.json: [{"path": "**/*.html"}])
+nothing was analysed: no readable input of a supported type
+AI-LOOK-CHECK: INCOMPLETE  (0 files, 0 fail, 0 warn, 2 waived)
+(exit 2)
+
+$ TMPDIR=<tmp>/ro node check.mjs <tmp>/cream.png        (<tmp>/ro is not writable)
+nothing was analysed: no readable input of a supported type
+AI-LOOK-CHECK: INCOMPLETE  (0 files, 0 fail, 1 warn, 0 waived)
+WARN image-not-checked    (temp dir not writable (<tmp>/ro): EACCES; check this image by eye against the ban list)  x1
+(exit 2)
+
+$ TMPDIR=<tmp>/ro node check.mjs <tmp>/clip.mp4
+nothing was analysed: no readable input of a supported type
+AI-LOOK-CHECK: INCOMPLETE  (0 files, 0 fail, 1 warn, 0 waived)
+WARN video-not-checked    (temp dir not writable (<tmp>/ro): EACCES; check the video by eye against the ban list)  x1
+(exit 2)
+
+$ node check.mjs --url http://127.0.0.1:1/        (nothing listening)
+could not fetch http://127.0.0.1:1/: fetch failed
+nothing was analysed: no readable input of a supported type
+AI-LOOK-CHECK: INCOMPLETE  (0 files, 0 fail, 0 warn, 0 waived)
+(exit 2)
+
+$ node check.mjs <tmp>/cream.png '<tmp>/x[1].png'        (two 64x64 #faf9f5 PNGs; a bracketed name)
+AI-LOOK-CHECK: FAIL  (2 files, 2 fail, 0 warn, 0 waived)
+FAIL image-cream-ground  cream/warm-gray 100.0%, clay/peach 0.0% of pixels  (image sits on a warm cream / paper ground)  x2
+(exit 1)
+
+== Partial scans are INCOMPLETE ==
+
+Partial decode: ffmpeg lavfi clip (320x180, 10 fps, 20 s, #faf9f5 with light noise, libx264, +faststart), then the file cut to half its bytes with node. Without -xerror ffmpeg
+prints "Invalid NAL unit size ... partial file" and still exits 0 after writing 5 frames; check.mjs passes -xerror, so ffmpeg exits 183 after those 5 frames.
+The 5 readable frames are analysed, the decoder error is reported, the scan is INCOMPLETE (exit 2). (Covered by the "truncated mp4" test above.)
+
+FAILs are listed under INCOMPLETE:
+
+$ node check.mjs examples/bad.html /dev/null
+cannot scan /dev/null: not a regular file or directory
+1 input(s) could not be scanned
+AI-LOOK-CHECK: INCOMPLETE  (1 files, 11 fail, 17 warn, 0 waived)
+FAIL default-palette  #faf9f5  (warm cream ground #faf9f5)  x1
+     examples/bad.html:8
+FAIL default-palette  #e8e6dc  (warm light gray #e8e6dc)  x1
+     examples/bad.html:8
+FAIL default-palette  #87867f  (warm gray #87867f)  x1
+(exit 2)
+
+== Serif FAIL needs a warm background ==
+
+$ node check.mjs <tmp>/fraunces-text.css       (p{font-family:Fraunces;color:#faf9f5})
+AI-LOOK-CHECK: FAIL  (1 files, 1 fail, 1 warn, 0 waived)
+FAIL default-palette  #faf9f5  (warm cream ground #faf9f5)  x1
+WARN serif-display  fraunces  (editorial serif: fine if chosen on purpose; pass --allow <font> to accept it)  x1
+(exit 1)
+
+$ node check.mjs <tmp>/fraunces-bg.css       (body{font-family:Fraunces;background:#faf9f5})
+AI-LOOK-CHECK: FAIL  (1 files, 2 fail, 0 warn, 0 waived)
+FAIL default-palette  #faf9f5  (warm cream ground #faf9f5)  x1
+FAIL serif-display  fraunces  (editorial serif together with a warm ground = the AI default look)  x1
+(exit 1)
+
+== Stylesheet elements and <base href> ==
+
+Page served by node http on 127.0.0.1:50173. It has a <link> inside a comment, a <script> string, a <template> and a <textarea>
+(fake-*.css, comment.css), then <base href="/sub/">, then <link rel="stylesheet" href="real.css">.
+
+$ node check.mjs --url http://127.0.0.1:50173/
+AI-LOOK-CHECK: PASS  (2 files, 0 fail, 0 warn, 0 waived)
+rendered http://127.0.0.1:50173/: warm ground 0.0%, clay/peach 0.0%, violet 0.0% of pixels
+(exit 0)
+Server request log for the checker's own fetches: "/" and "/sub/real.css" only. No fake-script.css, fake-template.css, fake-textarea.css or comment.css.
+(Chrome then requested the same two paths for the screenshot; the log shows them twice.)
+
+== Node 20 ==
+
+$ npx -y node@20 --version
+v20.20.2
+(exit 0)
+
+$ npx -y node@20 check.mjs examples/bad.html
+AI-LOOK-CHECK: FAIL  (1 files, 11 fail, 17 warn, 0 waived)
+(exit 1)
+
+$ npx -y node@20 check.mjs examples/good.html
+AI-LOOK-CHECK: PASS  (1 files, 0 fail, 0 warn, 0 waived)
+(exit 0)
+
+$ npx -y node@20 check.mjs --url file://<skill>/examples/good.html
+AI-LOOK-CHECK: PASS  (1 files, 0 fail, 0 warn, 0 waived)
+rendered file://<skill>/examples/good.html: warm ground 0.0%, clay/peach 0.0%, violet 0.0% of pixels
+(exit 0)
+
+== HTTPS render ==
+
+$ node check.mjs --url https://example.com        (Chrome at /Applications/Google Chrome.app/Contents/MacOS/Google Chrome, found by the usual-paths list)
+AI-LOOK-CHECK: PASS  (1 files, 0 fail, 0 warn, 0 waived)
+rendered https://example.com: warm ground 0.0%, clay/peach 0.0%, violet 0.0% of pixels
+(exit 0)
+The "rendered ..." line is printed only when the screenshot was taken and converted (here by sips). With --json the same numbers are in "render".
+
+Screenshot colour scheme, checked with a page that is #fff and #000 under prefers-color-scheme: dark (Chrome, --headless=new), centre pixel:
+  --force-prefers-color-scheme=dark   -> white   (no effect)
+  --force-prefers-color-scheme=light  -> white
+  --blink-settings=preferredColorScheme=0 -> black
+  --blink-settings=preferredColorScheme=1 -> white
+check.mjs passes --blink-settings=preferredColorScheme=1 (the only one of the two that changes the result).
+
+== ImageMagick with sips unavailable ==
+
+<tmp>/bin holds symlinks to node, magick and ffmpeg only. PATH=<tmp>/bin:/bin has no /usr/bin, so no sips (check.mjs runs sips by name, so PATH decides).
+
+$ PATH=<tmp>/bin:/bin sips --help
+command not found: sips
+
+$ PATH=<tmp>/bin:/bin node check.mjs '<tmp>/x[1].png'        (64x64 #faf9f5 PNG)
+AI-LOOK-CHECK: FAIL  (1 files, 1 fail, 0 warn, 0 waived)
+FAIL image-cream-ground  cream/warm-gray 100.0%, clay/peach 0.0% of pixels  (image sits on a warm cream / paper ground)  x1
+(exit 1)
+
+$ PATH=<tmp>/bin:/bin node check.mjs --url file://<skill>/examples/good.html
+AI-LOOK-CHECK: PASS  (1 files, 0 fail, 0 warn, 0 waived)
+rendered file://<skill>/examples/good.html: warm ground 0.0%, clay/peach 0.0%, violet 0.0% of pixels
+(exit 0)
+
+Control, <tmp>/bin2 holds node only (no magick either):
+$ PATH=<tmp>/bin2:/bin node check.mjs '<tmp>/x[1].png'
+nothing was analysed: no readable input of a supported type
+AI-LOOK-CHECK: INCOMPLETE  (0 files, 0 fail, 1 warn, 0 waived)
+WARN image-not-checked    (neither sips nor magick (ImageMagick) is installed; check this image by eye against the ban list)  x1
+(exit 2)
+With sips gone the conversion works only when magick is on PATH, so the PASS/FAIL above came from magick.
+
+== Video ==
+
+<tmp>/clip.mp4: 6 s, 320x180, 3 s of #faf9f5 then 3 s of white (ffmpeg lavfi color sources, concat).
+
+$ node check.mjs <tmp>/clip.mp4 --every 2
+AI-LOOK-CHECK: FAIL  (1 files, 1 fail, 0 warn, 0 waived)
+video <tmp>/clip.mp4: 3 frames analysed at 00:00 00:02 00:04
+FAIL video-warm-card  2/3 sampled frames at 00:00 00:02  (flat warm cream / clay frame: a drawn card, plate or background)  x1
+(exit 1)
+
+$ PATH=<tmp>/bin:/bin node check.mjs <tmp>/clip.mp4 --every 2 --json        (video entry: frames 3, at ["00:00", "00:02", "00:04"])
+(exit 1)
+
+$ node check.mjs --text README.md
+AI-LOOK-CHECK: PASS  (1 files, 0 fail, 3 warn, 0 waived)
+WARN text-28  8 of 33 bullets  (bold inline-header bullets (text tell 28))  x1
+     README.md:1
+WARN text-30  33 of 58 lines  (more than half the lines are list items (text tell 30))  x1
+     README.md:1
+WARN text-36  it  (three sentences in a row open with the same word (text tell 36))  x1
+     README.md:1
+exit 0   (prose rules only: no palette findings from the fenced example)
+
+$ node check.mjs --url http://127.0.0.1:8765/   (local server; page links file:///etc/hosts)
+AI-LOOK-CHECK: INCOMPLETE  (1 files, 0 fail, 1 warn, 0 waived)
+rendered http://127.0.0.1:8765/: warm ground 0.0%, clay/peach 0.0%, violet 0.0% of pixels
+WARN not-fetched    (refused file:///etc/hosts: a page fetched over http(s) may not read local files)  x1
+     file:///etc/hosts
+1 input(s) could not be scanned
+(exit 2)
+
+Install and agent invocation, each from a fresh clone of this repo (commit under test), each agent asked
+"Use the ai-look-check skill to check page.html" in a new empty project folder.
+
+1. Claude Code 2.1.339, local marketplace plugin:
+$ claude plugin validate .
+✔ Validation passed
+$ claude plugin marketplace add <clone> --scope project
+✔ Successfully added marketplace: informramiz-skills (declared in project settings)
+$ claude plugin install ai-look-check@informramiz-skills --scope project
+✔ Successfully installed plugin: ai-look-check@informramiz-skills (scope: project)
+agent ran: node "<clone>/skills/ai-look-check/check.mjs" page.html      (page.html = examples/bad.html)
+AI-LOOK-CHECK: FAIL  (1 files, 11 fail, 17 warn, 0 waived)
+
+2. Claude Code 2.1.339, manual copy to the user skills folder (<config dir>/skills/ai-look-check, i.e. ~/.claude/skills):
+agent ran: node "<config dir>/skills/ai-look-check/check.mjs" page.html   (page.html = examples/good.html)
+AI-LOOK-CHECK: PASS  (1 files, 0 fail, 0 warn, 0 waived)
+
+3. Codex CLI 0.169.0, manual copy to $HOME/.agents/skills/ai-look-check (empty HOME):
+agent ran: node $HOME/.agents/skills/ai-look-check/check.mjs <project>/page.html   (page.html = examples/bad.html)
+AI-LOOK-CHECK: FAIL  (1 files, 11 fail, 17 warn, 0 waived)
+
+Not run: `claude plugin marketplace add informramiz/agent-skills` from GitHub (needs network access to the published repository; not run here).

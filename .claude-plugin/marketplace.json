@@ -1,0 +1,21 @@
+{
+  "name": "informramiz-skills",
+  "owner": {
+    "name": "Ramiz Raja"
+  },
+  "metadata": {
+    "description": "Agent Skills by Ramiz Raja",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "ai-look-check",
+      "description": "Checks websites, UI, images, video frames and text for the AI default look: warm cream and clay palettes, generic AI fonts, violet gradients, the stock landing-page layout and machine-sounding copy.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ai-look-check"
+      ]
+    }
+  ]
+}
