@@ -29,13 +29,14 @@ for (let i = 0; i < args.length; i++) {
   if (ended || !a.startsWith("--")) { files.push(a); continue; }
   if (a === "--") { ended = true; continue; }
   const eq = a.indexOf("="), name = eq < 0 ? a : a.slice(0, eq);
-  if (name !== "--channel") die("", true);
+  if (name !== "--channel") die(`unknown option: ${a}`, true);
   if (channelGiven) die("--channel given more than once", true);
   channelGiven = true;
   const v = eq < 0 ? args[++i] : a.slice(eq + 1); channel = v === undefined ? v : v.toLowerCase();
   if (!CHANNELS.includes(channel)) die(channel === undefined ? "missing channel" : `unknown channel: ${v}`, true);
 }
-if (!files.length || files.length > 2) die("", true);
+if (!files.length) die("no input: give an input file path", true);
+if (files.length > 2) die("too many file arguments (an input and an optional output)", true);
 if (files[0] === "-") die("`-` is not a file path (a file named - is passed as ./-)", true);
 if (files[1] === "-") die("`-` is not a file path: omit the output path to write to standard output (a file named - is passed as ./-)", true);
 if (files.includes("")) die("an empty string is not a file path", true);

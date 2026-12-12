@@ -16,7 +16,8 @@ const integration = (ns, name, attrs) => ns === "svg" ? (name === "foreignobject
 const foreignRules = (cur, name) => !!cur && !cur.html && cur.ip !== "html" && !(cur.ip === "mtext" && name !== "mglyph" && name !== "malignmark") && !(cur.ns === "math" && cur.name === "annotation-xml" && name === "svg");
 const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);
 export function tokenizeHtml(src) {
-  const toks = [], n = src.length, cEnd = commentScanner(src), fstack = []; let i = 0, textFrom = 0;
+  const toks = [], n = src.length, cEnd = commentScanner(src), fstack = [], openN = new Map(); let i = 0, textFrom = 0; // openN: how many open elements carry each name, so an end tag with no open element of its name is ignored without a search
+  const popTo = (k) => { while (fstack.length > k) { const x = fstack.pop(); openN.set(x.name, openN.get(x.name) - 1); } };
   const flush = (to) => { if (to > textFrom) toks.push({ t: "text", s: textFrom, e: to }); };
   while (i < n) {
     const lt = src.indexOf("<", i); if (lt < 0) break;
@@ -35,7 +36,7 @@ export function tokenizeHtml(src) {
     if (!m) { i++; continue; } // a bare "<" is text
     flush(i);
     const tok = { t: "tag", s: i, name: m[2].toLowerCase(), close: !!m[1], attrs: [] }; i += m[0].length;
-    let slash = false;
+    let slash = false; const names = new Set();
     for (;;) {
       slash = false; while (i < n && WS_SLASH.test(src[i])) { slash = src[i] === "/"; i++; }
       if (i >= n) break;
@@ -50,7 +51,8 @@ export function tokenizeHtml(src) {
         if (src[i] === '"' || src[i] === "'") { const q = src[i], e = src.indexOf(q, i + 1); value = src.slice(i + 1, e < 0 ? n : e); i = e < 0 ? n : e + 1; }
         else { UNQUOTED.lastIndex = i; const v = UNQUOTED.exec(src); value = v[0]; i += v[0].length; } // an unquoted value runs to whitespace or ">", at any length
       }
-      tok.attrs.push({ name: an[0].toLowerCase(), value, pos: apos, vpos });
+      const aname = an[0].toLowerCase(); // a repeated attribute name is a parse error and the first one wins: later ones are dropped
+      if (!names.has(aname)) { names.add(aname); tok.attrs.push({ name: aname, value, pos: apos, vpos }); }
     }
     tok.e = i; toks.push(tok); textFrom = i;
     // HTML spec: in foreign content (inside <svg>/<math>) a self-closing tag is closed; in HTML content "/>" on a non-void element is ignored, so <script/> still opens a script.
@@ -59,14 +61,15 @@ export function tokenizeHtml(src) {
     let foreignMode = !tok.close && foreignRules(fstack.at(-1), name);
     // a breakout tag (or an end tag </p>, </br>) leaves foreign content: the open foreign elements are closed (tok.breakout counts them) and the tag is read as HTML
     if ((foreignMode && (BREAKOUT.has(name) || (name === "font" && tok.attrs.some((a) => a.name === "color" || a.name === "face" || a.name === "size")))) || (tok.close && (name === "p" || name === "br"))) {
-      let k = 0; while (fstack.length && !fstack.at(-1).html && !fstack.at(-1).ip) { fstack.pop(); k++; }
+      let k = 0; while (fstack.length && !fstack.at(-1).html && !fstack.at(-1).ip) { popTo(fstack.length - 1); k++; }
       if (k) tok.breakout = k;
       foreignMode = false;
     }
     const ns = tok.close ? null : foreignMode ? fstack.at(-1).ns : name === "svg" || name === "math" ? name : "html";
-    tok.selfClosed = !tok.close && selfSlash && ns !== "html"; // closed at once: it never opens a subtree
-    if (tok.close) { if (fstack.length) { const k = fstack.findLastIndex((x) => x.name === name); if (k >= 0) fstack.length = k; } }
-    else if (!tok.selfClosed && !VOID.has(name) && (fstack.length || ns !== "html")) fstack.push({ name, ns, html: ns === "html", ip: integration(ns, name, tok.attrs) });
+    tok.ns = ns; // "svg" or "math" for a start tag read as foreign content, "html" otherwise (null on an end tag)
+    tok.selfClosed =!tok.close && selfSlash && ns !== "html"; // closed at once: it never opens a subtree
+    if (tok.close) { if (openN.get(name) > 0) popTo(fstack.findLastIndex((x) => x.name === name)); }
+    else if (!tok.selfClosed && !VOID.has(name) && (fstack.length || ns !== "html")) { fstack.push({ name, ns, html: ns === "html", ip: integration(ns, name, tok.attrs) }); openN.set(name, (openN.get(name) || 0) + 1); }
     if (tok.selfClosed) continue;
     // an svg title is foreign content, not RCDATA.
     // textarea is RCDATA: its content runs to the matching end tag and is literal field text (a comment-shaped sequence in it is visible), so it is one text token.

@@ -2889,6 +2889,97 @@ const ZW = String.fromCodePoint(0x200b);
   R("hidden img: a tracking destination is still reported", chk("article", `${P}<img hidden alt=x src="https://x.test/a.png?utm_source=chatgpt.com">`, ".html"), 1, "FAIL text-56@1");
 }
 
+// ---- end tags that match no open foreign element ----
+R("svg: end tags that match no open element are ignored", chk("article", "<svg><g><g></never></never></g></g></svg><p>Boat.</p>", ".html"), 0, "none");
+R("svg: an unmatched end tag does not close an open element", chk("article", "<svg><g></never><text>Delve deeper.</text></g></svg>", ".html"), 1, "FAIL text-1@1");
+
+// ---- input whose only text is invisible characters ----
+{
+  const SHY = "\u00ad", ZWSP = "\u200b";
+  R("html: only a soft hyphen is no copy, the finding stays", chk("article", `<p>${SHY}</p>\n`, ".html"), 2, "WARN text-invisible@1");
+  R("html: only a zero width space is no copy, the finding stays", chk("article", `<p>${ZWSP}</p>\n`, ".html"), 2, "FAIL text-invisible@1");
+  R("html: invisible characters beside real copy still fail", chk("article", `<p>${ZWSP}Boat.</p>\n`, ".html"), 1, "FAIL text-invisible@1");
+  R("html: an image alt of only invisible characters is no copy", chk("article", `<img alt="${ZWSP}">\n`, ".html"), 2, "FAIL text-invisible@1");
+  R("html: a description of only invisible characters is no copy", chk("article", `<meta name="description" content="${SHY}">\n`, ".html"), 2, "WARN text-invisible@1");
+  R("html: an invisible-only heading is no copy", chk("article", `<h1>${SHY}</h1>\n`, ".html"), 2, "WARN text-invisible@1");
+  R("markdown: an invisible-only heading is no copy", chk("article", `# ${SHY}\n`, ".md"), 2, "WARN text-invisible@1");
+  R("markdown: an invisible-only list item is no copy", chk("article", `- ${ZWSP}\n`, ".md"), 2, "FAIL text-invisible@1");
+  R("markdown: an invisible-only quote is no copy", chk("article", `> ${ZWSP}\n`, ".md"), 2, "FAIL text-invisible@1");
+  R("markdown: only invisible characters is no copy", chk("article", `${SHY}\n`, ".md"), 2, "WARN text-invisible@1");
+  R("text: only invisible characters is no copy", chk("article", `${SHY} ${SHY}\n`, ".txt"), 2, "WARN text-invisible@1");
+  R("srt: a cue of only invisible characters is no copy", chk("script", `1\n00:00:00,000 --> 00:00:01,000\n${SHY}\n`, ".srt"), 2, "WARN text-invisible@3");
+  R("vtt: a cue of only invisible characters is no copy", chk("script", `WEBVTT\n\n00:00.000 --> 00:01.000\n${ZWSP}\n`, ".vtt"), 2, "FAIL text-invisible@4");
+  R("ass: a dialogue of only invisible characters is no copy", chk("script", `[Events]\nDialogue: 0,0:00:00.00,0:00:01.00,D,,0,0,0,,${SHY}\n`, ".ass"), 2, "WARN text-invisible@2");
+}
+
+// ---- ASS: the Format line names the fields ----
+{
+  const D1 = "Dialogue: 0,0:00:00.00,0:00:01.00,";
+  R("ass: a short Format line puts the text in the fourth field, commas kept", chk("script", `[Events]\nFormat: Layer, Start, End, Text\n${D1}game-changer, again\n`, ".ass"), 1, "FAIL text-5@3");
+  R("ass: a reordered Format line", chk("script", "[Events]\nFormat: Start, End, Layer, Text\nDialogue: 0:00:00.00,0:00:01.00,0,game-changer, again\n", ".ass"), 1, "FAIL text-5@3");
+  R("ass: Text takes every comma after its position", chk("script", "[Events]\nFormat: Layer, Start, End, Text\nDialogue: 0,0:00:00.00,0:00:01.00,Let’s dive in, again.\n", ".ass"), 1, "FAIL text-8@3");
+  R("ass: a field before Text is not dialogue", chk("script", "[Events]\nFormat: Layer, Start, End, Name, Text\nDialogue: 0,0:00:00.00,0:00:01.00,game-changer,Boat.\n", ".ass"), 0, "none");
+  R("ass: with no Format line the ten-field layout is used", chk("script", `[Events]\n${D1}D,,0,0,0,,It is a game-changer, again\n`, ".ass"), 1, "FAIL text-5@2");
+  R("ass: a Format line in another section is ignored", chk("script", `[V4+ Styles]\nFormat: Name, Fontname, Text\n[Events]\n${D1}D,,0,0,0,,It is a game-changer, again\n`, ".ass"), 1, "FAIL text-5@4");
+  R("ass: the Format times set paragraph breaks", chk("script", "[Events]\nFormat: Layer, End, Start, Text\nDialogue: 0,0:00:01.00,0:00:00.00,Let’s\nDialogue: 0,0:00:11.00,0:00:10.00,dive in.\n", ".ass"), 0, "none");
+}
+
+// ---- SRT and WebVTT: a timing line with no blank line before it starts a cue ----
+{
+  R("srt: a timing line right after a cue starts the next cue", chk("script", "1\n00:00:00,000 --> 00:00:01,000\nLet’s\n2\n00:00:01,000 --> 00:00:02,000\ndive in.\n", ".srt"), 1, "FAIL text-8@3");
+  R("srt: the identifier before such a timing line is not dialogue", chk("script", "1\n00:00:00,000 --> 00:00:01,000\nLet’s\n2\n00:00:01,000 --> 00:00:02,000\ndive in.\n", ".srt"), 1, "what:text-8@3=let's dive in");
+  R("srt: a number inside a cue that is not before a timing line stays dialogue", chk("script", "1\n00:00:00,000 --> 00:00:01,000\nLet’s\n2\ndive in.\n", ".srt"), 0, "none");
+  R("srt: a cue with only an identifier line after it", chk("script", "1\n00:00:00,000 --> 00:00:01,000\n2\n00:00:01,000 --> 00:00:02,000\nLet’s dive in.\n", ".srt"), 1, "FAIL text-8@5");
+  R("vtt: a timing line right after a cue starts the next cue", chk("script", "WEBVTT\n\n00:00.000 --> 00:01.000\nLet’s\n00:01.000 --> 00:02.000\ndive in.\n", ".vtt"), 1, "FAIL text-8@4");
+  R("vtt: a number line inside a cue stays dialogue", chk("script", "WEBVTT\n\n00:00.000 --> 00:01.000\nLet’s\n2\n00:01.000 --> 00:02.000\ndive in.\n", ".vtt"), 0, "none");
+  R("vtt: text that only mentions an arrow is dialogue", chk("script", "WEBVTT\n\n00:00.000 --> 00:01.000\nLet’s dive in.\nwe go --> here\n", ".vtt"), 1, "FAIL text-8@4");
+}
+
+// ---- duplicate attributes: the first one wins ----
+{
+  const P = "<p>Boat.</p>";
+  R("html: a repeated alt keeps the first", chk("article", `${P}<img alt=Boat alt=game-changer>`, ".html"), 0, "none");
+  R("html: a repeated alt keeps the first, which may be the copy", chk("article", `${P}<img alt=game-changer alt=Boat>`, ".html"), 1, "FAIL text-5@1");
+  R("html: an empty alt followed by another is no copy", chk("article", `<img alt="" alt=Boat>`, ".html"), 2);
+  R("html: attribute names repeat without regard to case", chk("article", `${P}<img ALT=Boat Alt=game-changer>`, ".html"), 0, "none");
+  R("html: a repeated hidden is one attribute", chk("article", `${P}<img hidden hidden alt=game-changer>`, ".html"), 0, "none");
+  R("html: a repeated description content keeps the first", chk("article", `${P}<meta name=description content=Boat content=game-changer>`, ".html"), 0, "none");
+  R("html: a repeated href keeps the first", chk("article", `<p>Boat.</p><a href=https://x.test/a href="https://x.test/?utm_source=chatgpt.com">Boat</a>`, ".html"), 0, "none");
+  R("html: a repeated href keeps the first, which may be tracked", chk("article", `<p>Boat.</p><a href="https://x.test/?utm_source=chatgpt.com" href=https://x.test/a>Boat</a>`, ".html"), 1, "FAIL text-56@1");
+}
+
+// ---- SVG and MathML content that is not drawn where it stands ----
+{
+  const P = "<p>Boat.</p>";
+  R("svg: text inside defs is not copy", chk("article", `${P}<svg><defs><text>game-changer</text></defs></svg>`, ".html"), 0, "none");
+  R("svg: text inside symbol is not copy", chk("article", `${P}<svg><symbol id=a><text>game-changer</text></symbol></svg>`, ".html"), 0, "none");
+  R("svg: text inside clipPath is not copy", chk("article", `${P}<svg><clipPath id=a><text>game-changer</text></clipPath></svg>`, ".html"), 0, "none");
+  R("svg: text inside mask, pattern and marker is not copy", chk("article", `${P}<svg><mask><text>game-changer</text></mask><pattern><text>game-changer</text></pattern><marker><text>game-changer</text></marker></svg>`, ".html"), 0, "none");
+  R("svg: text inside a gradient or filter is not copy", chk("article", `${P}<svg><linearGradient><text>game-changer</text></linearGradient><radialGradient><text>game-changer</text></radialGradient><filter><text>game-changer</text></filter></svg>`, ".html"), 0, "none");
+  R("svg: a use element is not followed", chk("article", `${P}<svg><defs><symbol id=a><text>game-changer</text></symbol></defs><use href="#a"/></svg>`, ".html"), 0, "none");
+  R("svg: text outside defs is still copy", chk("article", `${P}<svg><defs><text>Boat.</text></defs><text>game-changer</text></svg>`, ".html"), 1, "FAIL text-5@1");
+  R("svg: text after a closed defs is still copy", chk("article", `<svg><defs></defs><g><text>game-changer</text></g></svg>`, ".html"), 1, "FAIL text-5@1");
+  R("svg: a destination inside defs is still checked", chk("article", `${P}<svg><defs><a href="https://x.test/?utm_source=chatgpt.com"></a></defs></svg>`, ".html"), 1, "FAIL text-56@1");
+  R("html: a defs element outside svg is an ordinary element", chk("article", `<defs>game-changer</defs>`, ".html"), 1, "FAIL text-5@1");
+  R("math: annotation text is not copy", chk("article", `${P}<math><semantics><mi>x</mi><annotation encoding="text/plain">game-changer</annotation></semantics></math>`, ".html"), 0, "none");
+  R("math: text in a math element is still copy", chk("article", `<math><mtext>game-changer</mtext></math>`, ".html"), 1, "FAIL text-5@1");
+}
+
+// ---- a usage error names the problem on stderr, in text and --json modes ----
+{
+  const run = (script, args) => spawnSync(process.execPath, [join(D, script), ...args], { encoding: "utf8" });
+  const named = (name, r, text) => A(name, r.status === 2 && r.stderr.includes(text) && r.stderr.includes("usage:") && r.stderr.trim().split("\n").length === 2, `exit ${r.status} stderr ${JSON.stringify(r.stderr.slice(0, 160))}`);
+  named("check.mjs: no input names the problem on stderr", run("check.mjs", []), "no input");
+  named("check.mjs: no input with --json names the problem on stderr", run("check.mjs", ["--json"]), "no input");
+  const j = run("check.mjs", ["--json"]); let msg = ""; try { msg = JSON.parse(j.stdout).errors[0].message; } catch { /* checked below */ }
+  A("check.mjs: no input with --json puts the same message in the JSON", msg.includes("no input") && j.stdout.length > 0, JSON.stringify(j.stdout.slice(0, 160)));
+  named("check.mjs: an unknown option names the problem", run("check.mjs", ["--bad", "x"]), "unknown option: --bad");
+  named("check.mjs: an unknown option with --json names the problem", run("check.mjs", ["--json", "--bad"]), "unknown option: --bad");
+  named("strip-invisible.mjs: no input names the problem", run("strip-invisible.mjs", []), "no input");
+  named("strip-invisible.mjs: an unknown option names the problem", run("strip-invisible.mjs", ["--bad", "x"]), "unknown option: --bad");
+  named("strip-invisible.mjs: three paths name the problem", run("strip-invisible.mjs", ["a", "b", "c"]), "too many file arguments");
+}
+
 // ---- a failed write to standard output on the usage-error path ----
 {
   const readOnly = openSync(join(D, "examples", "fail-article.md"), "r"); // a descriptor not open for writing: every write fails with EBADF

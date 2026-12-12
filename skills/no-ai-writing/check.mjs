@@ -13,6 +13,8 @@ import { CHANNELS, NO_MD, BLOCK_NAMES, scanProse, scanBatch, applyExempt, findMa
 // Markdown blocks that publish nothing: a closed code fence with no code, a table made only of empty cells and a delimiter row, and a heading, list item or quote marker with no text after it.
 const emptyFence = (text, f) => { if (!f.closed) return false; const r = text.slice(f.s, f.e).split("\n"); return r.length >= 2 && r.slice(1, -1).every((l) => !l.trim()) && /^[ \t>]*(?:`{3,}|~{3,})[ \t]*$/.test(r[r.length - 1]); };
 const PIPE_ROW = /^[ \t|:-]+$/;
+const INVISIBLE_FILL = /[\p{Cf}\u034f\u115f\u1160\u17b4\u17b5\u2800\u3164\uffa0\ufffc]/gu; // format and filler characters: removed before judging whether a block is empty
+const HAS_VISIBLE = /[^\s\p{Cf}\p{Cc}\u034f\u115f\u1160\u17b4\u17b5\u2800\u3164\uffa0\ufffc]/u; // a character a reader can see: whitespace, format, control and filler characters are not
 const emptyBlocks = (s) => {
   const rows = s.split("\n");
   if (rows.some((l) => l.includes("|") && l.includes("-") && PIPE_ROW.test(l))) s = rows.map((l) => (l.includes("|") && PIPE_ROW.test(l) ? "" : l)).join("\n"); // a delimiter row makes the pipe rows a table
@@ -53,6 +55,8 @@ const LI = step(T("li"), LIST_STOP), DTDD = step(T("dt dd"), LIST_STOP), OPTION 
 const CELL = step(T("td th"), T("tr table template")), ROW = step(T("tr"), T("tbody thead tfoot table template")), SECTION = step(T("thead tbody tfoot"), T("table template"));
 const IMPLIED = Object.assign(Object.create(null), { li: [LI], dt: [DTDD], dd: [DTDD], option: [OPTION], optgroup: [OPTION, OPTGROUP], td: [CELL], th: [CELL], tr: [CELL, ROW], thead: [SECTION], tbody: [SECTION], tfoot: [SECTION], rt: [RUBY], rp: [RUBY] }); // keyed by tag names from the input: no inherited names
 const HEADING = /^h[1-6]$/;
+// SVG and MathML elements whose content is never drawn where it stands (a reference may draw it elsewhere, which is not followed): their subtree is not copy.
+const SVG_UNRENDERED = T("defs symbol clippath mask pattern marker lineargradient radialgradient filter metadata"), MATH_UNRENDERED = T("annotation annotation-xml"), NONE = T("");
 const trimEndBlank = (s) => { let e = s.length; while (e > 0 && (s[e - 1] === " " || s[e - 1] === "\t")) e--; return e === s.length ? s : s.slice(0, e); }; // strips trailing spaces and tabs in one backward pass (a regex `[ \t]+$` retries at every space)
 function fromHtml(src) {
   const m = mapped(), attr = mapped(); let line = 1, at = 0, pending = false, hd = null; // hd: the open heading { line, wrote, sp }: its visible text is one collapsed run at the opening tag's line; // pending: an <li> marker waits for the item's first visible text
@@ -62,7 +66,7 @@ function fromHtml(src) {
   // heading text (and an image's alt text inside a heading) is one collapsed run; each fragment keeps its own source line, only the "#" marker sits at the opening tag
   const hdText = (decoded, ln) => {
     const raw = decoded.replace(/\s+/g, " "), d = raw.trim();
-    if (d) { flush(ln); m.hasCopy = true; if (hd.wrote && (hd.sp || raw[0] === " ")) m.push(" ", ln); m.push(d, ln); hd.wrote = true; }
+    if (d) { flush(ln); if (HAS_VISIBLE.test(d)) m.hasCopy = true; if (hd.wrote && (hd.sp || raw[0] === " ")) m.push(" ", ln); m.push(d, ln); hd.wrote = true; }
     hd.sp = !!d ? raw.endsWith(" ") : hd.sp || raw.length > 0;
   };
   const open = [], openBy = new Map(); let hiddenN = 0;
@@ -82,7 +86,7 @@ function fromHtml(src) {
       }
       if (!VOID_TAGS.has(tok.name)) { // a void element has no subtree; an svg/math tag closed by "/>" has none either
         if (tok.close) { const k = openBy.get(tok.name) > 0 ? open.findLastIndex((x) => x.name === tok.name) : -1; if (k >= 0) for (const x of open.splice(k)) drop(x); } // an end tag with no open element of that name is ignored without a search
-        else if (!tok.selfClosed) { const h = tok.name === "template" || tok.attrs.some((a) => a.name === "hidden"); const prev = open.at(-1); open.push({ name: tok.name, hidden: h, near: STEPS.map((s) => (s.targets.has(tok.name) || s.stops.has(tok.name) ? open.length : prev ? prev.near[s.k] : -1)), p: tok.name === "p" ? open.length : prev?.p ?? -1, st: P_SCOPE.has(tok.name) ? open.length : prev?.st ?? -1 }); openBy.set(tok.name, (openBy.get(tok.name) || 0) + 1); if (h) hiddenN++; }
+        else if (!tok.selfClosed) { const h = tok.name === "template" || tok.attrs.some((a) => a.name === "hidden") || (tok.ns === "svg" ? SVG_UNRENDERED : tok.ns === "math" ? MATH_UNRENDERED : NONE).has(tok.name); const prev = open.at(-1); open.push({ name: tok.name, hidden: h, near: STEPS.map((s) => (s.targets.has(tok.name) || s.stops.has(tok.name) ? open.length : prev ? prev.near[s.k] : -1)), p: tok.name === "p" ? open.length : prev?.p ?? -1, st: P_SCOPE.has(tok.name) ? open.length : prev?.st ?? -1 }); openBy.set(tok.name, (openBy.get(tok.name) || 0) + 1); if (h) hiddenN++; }
       }
     }
     if (tok.t === "text" && hiddenN) { /* text inside a hidden element is not shown */ }
@@ -92,7 +96,7 @@ function fromHtml(src) {
       const rows = src.slice(tok.s, tok.e).split("\n");
       rows.forEach((row0, k) => { const row = k < rows.length - 1 ? trimEndBlank(row0) : row0; let d = tok.raw ? row : decode(row);
            // source-only trailing spaces before a newline are not a Markdown hard break in HTML
-           if (d.trim()) { flush(line + k); m.hasCopy = true; } if (!pending) m.push(d, line + k); if (k < rows.length - 1) m.push("\n", line + k); });
+           if (d.trim()) { flush(line + k); if (HAS_VISIBLE.test(d)) m.hasCopy = true; } if (!pending) m.push(d, line + k); if (k < rows.length - 1) m.push("\n", line + k); });
     } else if (tok.t === "tag") {
       const { name, close } = tok;
       let cp = tok.s, cl = line; const attrLine = (p) => { cl += p >= cp ? nl(cp, p) : -nl(p, cp); cp = p; return cl; }; // the source line of an attribute value: counted from the previous attribute, not from the start of the tag, so a tag with thousands of attributes stays linear
@@ -102,14 +106,14 @@ function fromHtml(src) {
       else if (/^h[1-6]$/.test(name)) { hd = close ? null : { line, wrote: false, sp: false }; if (!close) m.headings.push(m.text.length + 2); m.push(close ? "\n\n" : "\n\n" + "#".repeat(+name[1]) + " ", line); } // real h1-h6 record the output offset of their "#"; any other "#" text is literal
       else if (name === "img" && !close && !tok.attrs.some((a) => a.name === "hidden")) { // an image with its own hidden attribute shows no alt text; otherwise the image's accessible name is reader-facing copy: its own paragraph, at the line of the attribute value
         for (const a of tok.attrs) if (a.name === "alt" && decode(a.value).trim() && hd) { const rows = a.value.split("\n"), b0 = attrLine(a.vpos); rows.forEach((row, k) => hdText(" " + decode(row) + (k === rows.length - 1 ? " " : ""), b0 + k)); } // each physical row keeps its own source line
-        else if (a.name === "alt" && decode(a.value).trim()) { m.hasCopy = true; const base = attrLine(a.vpos); m.push("\n\n", base); const a0 = m.text.length; decode(a.value).split("\n").forEach((row, k) => { if (k) m.push("\n", base + k); m.push(row, base + k); }); m.alts.push([a0, m.text.length]); m.push("\n\n", base); }
+        else if (a.name === "alt" && decode(a.value).trim()) { if (HAS_VISIBLE.test(decode(a.value))) m.hasCopy = true; const base = attrLine(a.vpos); m.push("\n\n", base); const a0 = m.text.length; decode(a.value).split("\n").forEach((row, k) => { if (k) m.push("\n", base + k); m.push(row, base + k); }); m.alts.push([a0, m.text.length]); m.push("\n\n", base); }
       }
       else if (name === "br") m.push("\n", line); // a soft break: folded to a space in the phrase stream, kept as a line boundary for line-anchored rules
       else if (name === "li" && !close) { flush(line); pending = true; }
       else if (BLOCK.has(name)) { if (!pending) m.push("\n\n", line); }
       else if (name === "td" || name === "th") { if (!pending) m.push(" ", line); } // adjacent cells never fuse into one word
       // a page description is published copy (search results, link previews): its own paragraph, at the line of the attribute value
-      if (name === "meta" && !close && !hiddenN) { const nm = tok.attrs.find((a) => a.name === "name" || a.name === "property"), c = tok.attrs.find((a) => a.name === "content"); if (nm && c && /^(?:og:|twitter:)?description$/i.test(decode(nm.value).trim()) && decode(c.value).trim()) { m.hasCopy = true; const base = attrLine(c.vpos); m.push("\n\n", base); decode(c.value).split("\n").forEach((row, k) => { if (k) m.push("\n", base + k); m.push(row, base + k); }); m.push("\n\n", base); } }
+      if (name === "meta" && !close && !hiddenN) { const nm = tok.attrs.find((a) => a.name === "name" || a.name === "property"), c = tok.attrs.find((a) => a.name === "content"); if (nm && c && /^(?:og:|twitter:)?description$/i.test(decode(nm.value).trim()) && decode(c.value).trim()) { if (HAS_VISIBLE.test(decode(c.value))) m.hasCopy = true; const base = attrLine(c.vpos); m.push("\n\n", base); decode(c.value).split("\n").forEach((row, k) => { if (k) m.push("\n", base + k); m.push(row, base + k); }); m.push("\n\n", base); } }
       // link and image destinations go to the attribute stream for the tool-trace rule (text-56); their source line is the line of the attribute
       // A value that spans lines keeps the line of each row (the URL parser drops the line breaks, so the rows join with nothing between them).
       for (const a of tok.attrs) if (a.name === "href" || a.name === "src" || (a.name === "srcset" && (name === "img" || name === "source"))) { // srcset candidates are image destinations too
@@ -140,15 +144,28 @@ function stripOverrides(s) {
 }
 function fromSubs(src, ext) {
   const m = mapped(), rows = src.split(/\r?\n/); let state = ext === ".vtt" && /^WEBVTT(?:[ \t]|$)/.test((rows[0] || "").replace(/^\uFEFF/, "")) ? "header" : "idle"; // idle | cue | block | header
-  let prevEnd = null;
+  let prevEnd = null, section = "", ti = 9, si = 1, ei = 2; // ass: the current [Section] and the Text, Start and End positions from its Format line (resolved once per Format line, not per row)
   const gapTo = (start, end, line) => { if (prevEnd !== null && start - prevEnd > GAP) m.push("\n\n", line); prevEnd = Math.max(prevEnd ?? 0, end); };
   rows.forEach((row, i) => {
     let t = row;
-    if (ext === ".ass") { if (!/^Dialogue:/i.test(t)) return; const f = t.split(","); if (f.length > 9) gapTo(secs(f[1]), secs(f[2]), i + 1); t = (f.length > 9 ? f.slice(9).join(",") : f.length > 1 ? f[f.length - 1] : t.replace(/^Dialogue:[ \t]*/i, "")); t = stripOverrides(t); } // a short (malformed) row is still shown by a player: its last field is read as the text
+    if (ext === ".ass") {
+      const sec = /^\[([^\]]*)\][ \t]*$/.exec(t); if (sec) { section = sec[1].trim().toLowerCase(); return; }
+      if (section === "events" && /^Format:/i.test(t)) { const fmt = t.replace(/^Format:/i, "").split(",").map((x) => x.trim().toLowerCase()); ti = fmt.includes("text") ? fmt.indexOf("text") : 9; si = fmt.indexOf("start"); ei = fmt.indexOf("end"); return; } // the [Events] Format line names the fields; the Text field takes the rest of the row, commas included
+      if (!/^Dialogue:/i.test(t)) return;
+      const body = t.replace(/^Dialogue:[ \t]*/i, "");
+      const f = []; let p = 0; for (let k = 0; k < ti; k++) { const c = body.indexOf(",", p); if (c < 0) break; f.push(body.slice(p, c)); p = c + 1; }
+      if (f.length === ti) { if (si >= 0 && ei >= 0 && si < ti && ei < ti) gapTo(secs(f[si]), secs(f[ei]), i + 1); t = body.slice(p); }
+      else { const g = body.split(","); t = g.length > 1 ? g[g.length - 1] : body; } // a short (malformed) row is still shown by a player: its last field is read as the text
+      t = stripOverrides(t);
+    }
     else {
       if (!t.trim()) { state = "idle"; return; }
       if (state === "header" && CUE_TIME.test(t)) state = "idle"; // WebVTT parsing: a header line containing "-->" ends the header and is read as the first cue timing, blank line or not
       if (state === "block" || state === "header") return;
+      if (state === "cue") { // a timing line with no blank line before it starts the next cue; in srt a bare number just before it is that cue's identifier, not dialogue
+        if (CUE_TIME.test(t)) state = "idle";
+        else if (ext === ".srt" && /^\d+\s*$/.test(t) && CUE_TIME.test(rows[i + 1] || "")) return;
+      }
       if (state === "idle") {
         if (CUE_TIME.test(t)) { state = "cue"; const c = CUE_PAIR.exec(t); if (c) gapTo(secs(c[1]), secs(c[2]), i + 1); return; }
         if (ext === ".vtt" && /^(NOTE|STYLE|REGION)(?:[ \t]|$)/.test(t)) { state = "block"; return; }
@@ -342,7 +359,7 @@ for (let i = 0; i < args.length; i++) {
 }
 if (files.includes("-")) usageFail("`-` is not a file path: use --stdin to read standard input (a file named - is passed as ./-)");
 if (files.includes("")) usageFail("an empty string is not a file path");
-if (!files.length && !stdin) usageFail("");
+if (!files.length && !stdin) usageFail("no input: give a file path or --stdin");
 
 class InputError extends Error {}
 const bail = (msg) => { throw new InputError(msg); };
@@ -361,7 +378,7 @@ const scanOne = (input) => {
   const { file, raw: raw0 } = input;
   if (!raw0.trim()) { for (const f of invisibleFindings(file, raw0)) findings.push(f); bail(`empty input: ${file}`); } // odd spaces are whitespace to trim(); they are still reported
   // An input whose every non-blank character is an invisible one has no visible text in any format or channel: it is refused like an empty one, and the invisible-character findings stay in the report. The cheap test first skips every input that holds a visible character.
-  if (!/[^\s\p{Cf}\p{Cc}\u034f\u115f\u1160\u17b4\u17b5\u2800\u3164\uffa0\ufffc]/u.test(raw0)) {
+  if (!HAS_VISIBLE.test(raw0)) {
     let rest = "", p = 0; for (const h of invisibleHits(raw0)) { rest += raw0.slice(p, h.i); p = h.i + String.fromCodePoint(h.cp).length; } rest += raw0.slice(p);
     if (!rest.trim()) { for (const f of invisibleFindings(file, raw0)) findings.push(f); bail(`empty input: only invisible characters: ${file}`); }
   }
@@ -391,8 +408,8 @@ const scanOne = (input) => {
   // Such an input exits 2, but the scan still runs below: destination findings (a tracking link) and raw invisible characters are kept in the report.
   let emptyMsg = null;
   if (!codeOnly && !markers.length) {
-    let rest = text; if (o.html || keepComments) rest = o.html ? "x" : text; else { const tk0 = mdTokenize(text, { code: false }), cut = (rs) => maskRanges(text, rs.sort((a, b) => a.s - b.s).map((c) => [c.s, c.e]), (x) => " ".repeat(x.length)), efs = tk0.fences.filter((f) => emptyFence(text, f)); rest = cut([...tk0.comments]); if (rest.trim() && !phrases && !NO_MD.includes(ch) && !cut([...tk0.comments, ...tk0.defs]).trim()) { rest = ""; defsOnly = true; } else if (rest.trim() && !phrases && !NO_MD.includes(ch) && !emptyBlocks(maskRanges(cut([...tk0.comments, ...tk0.tags, ...efs]), tk0.del, () => " ")).replace(/\[[ \t]*\]\((?:[^()\s]|\([^()]*\))*(?:[ \t]+(?:"[^"]*"|'[^']*'))?[ \t]*\)/g, "").replace(/^[ \t>]*[-*_][-*_ \t]*$/gm, (l) => l.replace(/[^-*_]/g, "").length >= 3 ? "" : l).replace(/\p{Cf}/gu, "").trim()) noVisible = true; } // an image, a line break, bare tags, a horizontal rule or a link with an empty label publish no text // in a rendering channel a definition row publishes nothing; its destination is still checked before exit 2
-    if (!rest.trim() && !defsOnly) emptyMsg = `empty input after comment removal: ${file}`;
+    let rest = text; if (o.html || keepComments) rest = o.html ? "x" : text; else { const tk0 = mdTokenize(text, { code: false }), cut = (rs) => maskRanges(text, rs.sort((a, b) => a.s - b.s).map((c) => [c.s, c.e]), (x) => " ".repeat(x.length)), efs = tk0.fences.filter((f) => emptyFence(text, f)); rest = cut([...tk0.comments]); if (rest.trim() && !phrases && !NO_MD.includes(ch) && !cut([...tk0.comments, ...tk0.defs]).trim()) { rest = ""; defsOnly = true; } else if (rest.trim() && !phrases && !NO_MD.includes(ch) && !emptyBlocks(maskRanges(cut([...tk0.comments, ...tk0.tags, ...efs]), tk0.del, () => " ").replace(INVISIBLE_FILL, "")).replace(/\[[ \t]*\]\((?:[^()\s]|\([^()]*\))*(?:[ \t]+(?:"[^"]*"|'[^']*'))?[ \t]*\)/g, "").replace(/^[ \t>]*[-*_][-*_ \t]*$/gm, (l) => l.replace(/[^-*_]/g, "").length >= 3 ? "" : l).replace(/\p{Cf}/gu, "").trim()) noVisible = true; } // an image, a line break, bare tags, a horizontal rule or a link with an empty label publish no text // in a rendering channel a definition row publishes nothing; its destination is still checked before exit 2
+    if (!HAS_VISIBLE.test(rest) && !defsOnly) emptyMsg = `empty input after comment removal: ${file}`;
   }
   // --code-only is valid only when the whole submission is code (closed fences or indented blocks) with nothing but whitespace outside it.
   if (codeOnly && (o.html || phrases || NO_MD.includes(ch))) { bail(`--code-only accepts only complete Markdown code blocks in a Markdown-rendering channel (not HTML, subtitle files or ${NO_MD.join("/")}): ${file}`); }

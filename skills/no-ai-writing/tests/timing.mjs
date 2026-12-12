@@ -107,6 +107,8 @@ function layer(kind, dir) {
       "open definition, many inline elements, then terms and definitions": [".html", () => "<dl><dd>" + "<b>".repeat(Math.floor(n / 6)) + "<dt></dt><dd></dd>".repeat(Math.floor(n / 36)) + "ok words"],
       "open option, many inline elements, then options and groups": [".html", () => "<select><optgroup><option>" + "<b>".repeat(Math.floor(n / 6)) + "<option></option><optgroup>".repeat(Math.floor(n / 54)) + "ok words"],
       "open cell, many inline elements, then rows and cells": [".html", () => "<table><tr><td>" + "<b>".repeat(Math.floor(n / 6)) + "<tr><td></td>".repeat(Math.floor(n / 26)) + "ok words"],
+      "nested svg elements, then end tags that match no open element": [".html", () => { const k = Math.floor(n / 15); return "<svg>" + "<g>".repeat(k) + "</never>".repeat(k) + "</g>".repeat(k) + "</svg><p>Boat.</p>"; }],
+      "ass format line with many fields, then many dialogue rows": [".ass", () => { const k = Math.floor(n / 18); return "[Events]\nFormat: " + "X,".repeat(k) + "Text\n" + "Dialogue: Boat.\n".repeat(k); }],
       "open ruby text, many inline elements, then ruby text": [".html", () => "<ruby><rb>a<rt>" + "<b>".repeat(Math.floor(n / 6)) + "<rb>a<rt></rt>".repeat(Math.floor(n / 28)) + "ok words"],
     });
     for (const [label, n, limit] of [["200 KB", SIZE, LIMIT_MS], ["1 MB", 1_000_000, 5000]]) for (const [name, [ext, build]] of Object.entries(sized(n))) cases.push({ group: `cli shape ${label} ${name}`, name: `check.mjs shape | ${label} ${name}`, limit, run: () => {

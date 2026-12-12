@@ -2,7 +2,7 @@ macOS. Command, date and output of the final run on the final tree. <skill> is t
 
 == Date ==
 
-2026-12-12
+2026-12-13
 
 == Command ==
 
@@ -14,9 +14,9 @@ TEST PASS  (1658 checks passed, 0 problems; 2351 fixture, doc and example runs; 
 
 fixtures run:      bad 616, good 365, overcorrected 2, invisible 52
 rules:             167 (ids unique, regexes compile, levels valid, each has a BAN-LIST.md row)
-CLI cases:         3395/3395 passed (tests/cli-cases.mjs, exit code and rule@line findings)
+CLI cases:         3453/3453 passed (tests/cli-cases.mjs, exit code and rule@line findings)
 not ok lines:      0
-run time:          381 s on Node 22.22.2, 345 s on Node 24.23.0, 561 s on Node 26.13.1 (one after another, same machine)
+run time:          374 s on Node 22.22.2, 328 s on Node 24.23.0, 566 s on Node 26.13.1 (one after another, same machine)
 
 What the runner covers: the rule list itself; every fixture in tests/fixtures (bad must FAIL on the named rules, or stay at its pinned status when it records a by-eye tell; good must not FAIL; over-corrected must warn on rhythm); one-sentence tests per rule and branch; mutation checks that disable each rule, channel override, severity hook, escalation and head pattern in turn and require a test to notice; CLI cases (exit codes, --json, HTML and subtitle conversion, source lines, markers, fences, quotes, entity decoding); the invisible-character fixtures and strip-invisible.mjs; the examples shown in README.md; and this skill's own docs through the gate (docs run with --allow-exempt because they quote tells in marker blocks).
 
@@ -25,7 +25,7 @@ What the runner covers: the rule list itself; every fixture in tests/fixtures (b
 
 ok      167 rules compile, ids unique, levels valid
 ok      SKILL.md: PASS (2 warn)
-ok      README.md: PASS (3 warn)
+ok      README.md: PASS (4 warn)
 ok      by-eye.md: PASS (9 warn)
 ok      WRITE-HUMAN.md: PASS (19 warn)
 ok      BAN-LIST.md: PASS (16 warn)
@@ -35,8 +35,8 @@ LV MUTATION 3/3
 ESCALATE MUTATION 2/2
 HEAD MUTATION 4/4
 HITLV MUTATION 16/16
-ok      cli-cases.mjs: every case asserts (3395/3395 passed)
-CLI-CASES 3395/3395
+ok      cli-cases.mjs: every case asserts (3453/3453 passed)
+CLI-CASES 3453/3453
 ok      examples/fail-article.md: exit 1, 6 fail, 3 warn
 ok      examples/pass-article.md: exit 0, no findings
 ok      examples/zero-width.txt: exit 1, 1 fail, 2 warn
@@ -45,24 +45,24 @@ ok      SKILL.md: frontmatter has name and description
 
 == Timing (node tests/timing.mjs, run after the suites on the same tree) ==
 
-Each case fails above 1 s (5 s for the 1 MB structural shapes). Cases: rule 38385, scan 3429, cli 1445.
+Each case fails above 1 s (5 s for the 1 MB structural shapes). Cases: rule 38385, scan 3429, cli 1449.
 
-Node 26.13.1: TIMING PASS, 594 s wall time.
-  slowest rule:  43 ms   rule 56 | unit "?utm_source="
-  slowest scan:  542 ms  scan ticket | run "\n"
-  slowest cli:   908 ms  check.mjs shape | 1 MB open paragraph, many inline elements, then paragraphs (5 s limit)
-  slowest 200 KB case: 638 ms check.mjs .txt | unit "Mr. "
+Node 26.13.1: TIMING PASS, 577 s wall time.
+  slowest rule:  45 ms   rule 56 | unit "?utm_source="
+  slowest scan:  449 ms  scan ticket | a + run "\n" + y
+  slowest cli:   913 ms  check.mjs shape | 1 MB open paragraph, many inline elements, then paragraphs (5 s limit)
+  slowest 200 KB case: 654 ms check.mjs .vtt | unit "a\n"
 
-Node 22.22.2: TIMING PASS, 799 s wall time, load average about 4.7 from other work on the machine.
-  slowest rule:  112 ms  rule r2-emoji3 | run of an emoji
-  slowest scan:  668 ms  scan script | unit "a\n"
-  slowest cli:   1051 ms check.mjs shape | 1 MB open paragraph, many inline elements, then paragraphs (5 s limit)
-  slowest 200 KB case: 668 ms scan script | unit "a\n"
+Node 22.22.2: TIMING PASS, 790 s wall time, load average about 4 to 5 from other work on the machine.
+  slowest rule:  247 ms  rule r2-emoji3 | run of an emoji
+  slowest scan:  774 ms  scan caption | unit "\n\n"
+  slowest cli:   1001 ms check.mjs shape | 1 MB open paragraph, many inline elements, then paragraphs (5 s limit)
+  slowest 200 KB case: 774 ms scan caption | unit "\n\n"
 
 == Docs through the gate, docs channel (node check.mjs <doc> --channel docs --allow-exempt) ==
 
 $ node check.mjs README.md --channel docs --allow-exempt
-NO-AI-WRITING: PASS  (1 files, 0 fail, 2 warn)   [exit 0]   (WARN lines left out)
+NO-AI-WRITING: PASS  (1 files, 0 fail, 3 warn)   [exit 0]   (WARN lines left out)
 
 $ node check.mjs SKILL.md --channel docs --allow-exempt
 NO-AI-WRITING: PASS  (1 files, 0 fail, 1 warn)   [exit 0]   (WARN lines left out)
@@ -77,13 +77,13 @@ $ node check.mjs BAN-LIST.md --channel docs --allow-exempt
 NO-AI-WRITING: PASS  (1 files, 0 fail, 15 warn)   [exit 0]   (WARN lines left out)
 
 $ node check.mjs CREDITS.md --channel docs --allow-exempt
-NO-AI-WRITING: PASS  (1 files, 0 fail, 6 warn)   [exit 0]   (WARN lines left out)
+NO-AI-WRITING: PASS  (1 files, 0 fail, 7 warn)   [exit 0]   (WARN lines left out)
 
 The repository's root README.md (0 warn) and root CREDITS.md (1 warn) also pass with the same flags.
 
 == Also covered ==
 
-Invisible and bidi characters are reported in code fences, inline code, HTML comments, script, style, pre, code, indented .txt lines and --code-only input, and strip-invisible removes them there (21 cases, each checked with the checker and the stripper). Capped reports through a slow pipe keep every byte (six files with 24,000 FAIL and 18 WARN findings; 5,000 shown and 19,018 omitted under the 1,000-per-file and 5,000-per-run caps, all four totals checked in text and --json; plus strip-invisible on a 3 MB file). Repeated Setext underlines, unterminated anchors, unclosed and closed speech quotes, repeated tracking keys, stray backticks and many link definitions run in about linear time (200 KB and 1.6 MB). Also covered: a meta description in HTML, Unicode hyphens, .markdown frontmatter, an unclosed fence in an email, and a comment opener or script tag inside a quoted HTML attribute.
+Invisible and bidi characters are reported in code fences, inline code, HTML comments, script, style, pre, code, indented .txt lines and --code-only input, and strip-invisible removes them there (21 cases, each checked with the checker and the stripper). Capped reports through a slow pipe keep every byte (six files with 24,000 FAIL and 18 WARN findings; 5,000 shown and 19,018 omitted under the 1,000-per-file and 5,000-per-run caps, all four totals checked in text and --json; plus strip-invisible on a 3 MB file). Repeated Setext underlines, unterminated anchors, unclosed and closed speech quotes, repeated tracking keys, stray backticks and many link definitions run in about linear time (200 KB and 1.6 MB). Also covered: deeply nested SVG followed by thousands of unmatched end tags (200 KB and 1 MB, linear); HTML, Markdown and subtitle files whose only text is invisible characters (exit 2, findings kept); the ASS [Events] Format line; SRT and WebVTT cues with no blank line between them; duplicate attributes (first wins); SVG defs, symbol and other never-rendered content; a meta description in HTML, Unicode hyphens, .markdown frontmatter, an unclosed fence in an email, and a comment opener or script tag inside a quoted HTML attribute.
 
 == Claims in README.md and SKILL.md ==
 

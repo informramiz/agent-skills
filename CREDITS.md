@@ -34,14 +34,14 @@ What it learned from, and what it took. No third-party code is copied in, with o
 
 # no-ai-writing
 
-What it learned from, and what it took. Licences are as stated in each repository's LICENSE file, read on 2026-12-11. No third-party code is copied in (the character reference table in `entities.mjs` is derived data, see the last row), and no source text is copied except rule 71's three trigger phrases, taken word for word from marketingskills (MIT notice in the skill's CREDITS.md). Per-rule sources are in the skill's [BAN-LIST.md](skills/no-ai-writing/BAN-LIST.md); the full list with notes is in [skills/no-ai-writing/CREDITS.md](skills/no-ai-writing/CREDITS.md).
+What it learned from, and what it took. Licences are as stated in each repository's LICENSE file, read on 2026-12-11. No third-party code is copied in (the character reference table in `entities.mjs` is derived data, see the last row), and no source text is copied except rule 71's three trigger phrases, taken word for word from marketingskills (MIT notice in the skill's CREDITS.md); the longer example sentences for that rule are our own adaptations. Per-rule sources are in the skill's [BAN-LIST.md](skills/no-ai-writing/BAN-LIST.md); the full list with notes is in [skills/no-ai-writing/CREDITS.md](skills/no-ai-writing/CREDITS.md).
 
 | Source | Link | What we took |
 |---|---|---|
 | Wikipedia, "Signs of AI writing" (CC BY-SA) | https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing | The catalogue of phrasing tells, as rule categories. No wording copied. |
 | humanizer, blader (MIT) | https://github.com/blader/humanizer | Patterns compared against ours; the idea for the arguing-with-no-one rule (an invented opponent, then a rebuttal). |
 | stop-slop, Hardik Pandya (MIT) | https://github.com/hardikpandya/stop-slop | Phrase and structure lists, compared against ours. |
-| marketingskills, Corey Haines (MIT) | https://github.com/coreyhaines31/marketingskills/blob/main/skills/copywriting/references/ai-tells.md | Categories for the marketing rules 66-80; the regexes are ours. Rule 71's three trigger phrases are its examples, verbatim; MIT notice in [skills/no-ai-writing/CREDITS.md](skills/no-ai-writing/CREDITS.md#licence-notices). |
+| marketingskills, Corey Haines (MIT) | https://github.com/coreyhaines31/marketingskills/blob/main/skills/copywriting/references/ai-tells.md | Categories for the marketing rules 66-80; the regexes are ours. Rule 71's three trigger phrases are its three examples word for word (file read 2026-12-13, latest commit on that path 211e93cf9823e52fb7d12075ab9e42ce1bb13ec1); our longer example sentences are our own adaptations; MIT notice in [skills/no-ai-writing/CREDITS.md](skills/no-ai-writing/CREDITS.md#licence-notices). |
 | watermarks-remover, guillaumemeyer (MIT) | https://github.com/guillaumemeyer/watermarks-remover | The idea of invisible-Unicode classes to report and strip (`text-invisible`, `strip-invisible.mjs`). No code taken. |
 | slop-score, sam-paech (MIT, with a separate licence for one bundled component) | https://github.com/sam-paech/slop-score | The idea of cross-sentence negation patterns. |
 | vale-ai-tells, tbhb (MIT) | https://github.com/tbhb/vale-ai-tells | Consultant verbs, pseudo-clefts, mic-drop closers, shell nouns. |
