@@ -208,6 +208,7 @@ class RobustnessTest(unittest.TestCase):
 
         data = json.loads(self.cli("--json").stdout, parse_constant=reject)
         self.assertEqual(data["arms"]["a"]["skipped_lines"], 3)
+        self.assertEqual(data["arms"]["a"]["per_run"][0]["stream_state"], "invalid_result")
 
     def test_output_without_per_call_usage_is_flagged(self):
         self.write(result(500))
@@ -311,8 +312,56 @@ class RobustnessTest(unittest.TestCase):
         self.assertEqual(self.only_run()["stream_state"], "error")
         self.assertEqual(proc.returncode, 1)
         self.assertIn("PARTIAL", proc.stdout)
-        self.write(call(input_tokens=5), {"type": "result", "is_error": False})
+        self.write(call(input_tokens=5), {"type": "result", "is_error": False, "usage": {"output_tokens": 1}})
         self.assertEqual(self.cli().returncode, 0)
+
+    def test_last_result_without_usage_makes_the_stream_partial(self):
+        self.write(call(input_tokens=5, output_tokens=10), result(50), {"type": "result"})
+        run = self.only_run()
+        self.assertEqual((run["stream_state"], run["tokens"]["output"]), ("invalid_result", 10))
+        self.assertEqual(self.cli().returncode, 1)
+
+    def test_last_result_with_a_non_boolean_is_error_makes_the_stream_partial(self):
+        bad = {"type": "result", "is_error": "true", "usage": {"output_tokens": 99}}
+        self.write(call(input_tokens=5, output_tokens=10), result(50), bad)
+        run = self.only_run()
+        self.assertEqual((run["stream_state"], run["tokens"]["output"]), ("invalid_result", 10))
+        self.assertEqual(self.cli().returncode, 1)
+
+    def test_last_result_that_cannot_be_parsed_makes_the_stream_partial(self):
+        self.write(call(input_tokens=5, output_tokens=10), result(50), '{"type": "result", "usage": {')
+        run = self.only_run()
+        self.assertEqual(
+            (run["stream_state"], run["tokens"]["output"], run["skipped_lines"]), ("invalid_result", 10, 1)
+        )
+        self.assertEqual(self.cli().returncode, 1)
+
+    def test_a_valid_last_result_replaces_an_invalid_earlier_one(self):
+        self.write(call(input_tokens=5, output_tokens=10), {"type": "result"}, result(50))
+        run = self.only_run()
+        self.assertEqual((run["stream_state"], run["tokens"]["output"]), ("complete", 50))
+
+    def test_conflicting_models_for_one_message_keep_the_first_and_are_reported(self):
+        self.write(call(key="m", input_tokens=100), call("other", key="m", input_tokens=100), result(10))
+        run = self.only_run()
+        self.assertEqual((run["model_conflicts"], run["unpriced_models"]), (1, []))
+        self.assertAlmostEqual(run["usd"], (100 * 2 + 10 * 10) / 1e6)
+        self.assertIn("two different models", self.cli().stdout)
+
+    def test_hard_linked_stream_files_are_one_stream(self):
+        row2 = "a\t1\tu\t0\tpass\t1\ta/u.jsonl\n"
+        self.write(call(input_tokens=7), result(0), ledger=HEADER + ROW + row2)
+        os.link(self.out / "a" / "t.jsonl", self.out / "a" / "u.jsonl")
+        self.assertEqual(summarize.summarize(self.out)["bad_ledger_lines"], [3])
+
+    def test_files_whose_names_differ_only_in_case_are_two_streams(self):
+        (self.out / "a" / "t.jsonl").write_text("x")
+        (self.out / "a" / "T.jsonl").write_text("y")
+        if len(os.listdir(self.out / "a")) != 2:
+            self.skipTest("case-insensitive filesystem: the names are one file")
+        rows = HEADER + ROW + "a\t1\tT\t0\tpass\t1\ta/T.jsonl\n"
+        (self.out / "ledger.tsv").write_text(rows)
+        self.assertEqual(summarize.summarize(self.out)["bad_ledger_lines"], [])
 
     def test_line_that_is_not_an_object_is_skipped_and_counted(self):
         self.write("null", "5", '"text"', call(input_tokens=1), result(0))

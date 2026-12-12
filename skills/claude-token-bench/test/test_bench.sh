@@ -400,9 +400,48 @@ expect "one header with two arms starting together" test "$(grep -c '^arm	' "$tm
 expect "all rows kept with two arms starting together" test "$(wc -l <"$tmp/together/ledger.tsv" | tr -d ' ')" -eq 5
 expect "lock folder removed" test ! -e "$tmp/together/.ledger.lock"
 
+# inherited git configuration and paths are dropped, including the GIT_CONFIG_COUNT protocol.
+rc=0
+GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=protocol.file.allow GIT_CONFIG_VALUE_0=never \
+  GIT_CONFIG_GLOBAL=/nonexistent GIT_EXEC_PATH=/nonexistent \
+  bash "$bench" "${fresh[@]}" --out "$tmp/gitconf" --arm a >/dev/null 2>&1 || rc=$?
+expect "inherited GIT_CONFIG_* and GIT_EXEC_PATH are ignored" test "$rc" -eq 0
+
+# a waiter stopped while the ledger lock is held by another arm must leave that lock alone.
+mkdir -p "$tmp/held/.ledger.lock"
+bash "$bench" "${fresh[@]}" --out "$tmp/held" --arm waiter >/dev/null 2>&1 &
+pid_w=$!
+sleep 1
+kill -TERM "$pid_w"
+rc=0
+wait "$pid_w" || rc=$?
+expect "interrupted waiter exits 143" test "$rc" -eq 143
+expect "interrupted waiter leaves the other arm's lock" test -d "$tmp/held/.ledger.lock"
+rmdir "$tmp/held/.ledger.lock"
+
+# a failed cleanup is recorded as failed, after the cleanup, and never as complete.
+if [[ "$(id -u)" -ne 0 ]]; then
+  run "${fresh[@]}" --out "$tmp/cleanup" --arm a --setup 'chmod 500 "$TMPDIR"'
+  chmod -R u+rwx "$TMPDIR"
+  expect "cleanup failure exits 2" test "$rc" -eq 2
+  expect "cleanup failure leaves the marker failed" grep -qx failed "$tmp/cleanup/a/.status"
+  expect "cleanup failure is said" says "could not remove"
+  rm -rf "${TMPDIR:?}"/*
+else
+  echo "skip cleanup-failure test: running as root"
+fi
+
+# a marker that cannot be written makes the run fail.
+run "${fresh[@]}" --out "$tmp/marker" --arm m \
+  --setup "rm -f '$tmp/marker/m/.status'; ln -s '$tmp/marker/elsewhere' '$tmp/marker/m/.status'"
+expect "unwritable arm marker exits 2" test "$rc" -eq 2
+expect "unwritable arm marker is said" says "could not write the arm marker"
+expect "nothing written through the marker symlink" test ! -e "$tmp/marker/elsewhere"
+
 # the help states the limits.
 help=$(bash "$bench" --help)
-for text in "no sandbox" "git 2.28" "without leading zeros" "gtimeout" "can also exit with it"; do
+for text in "no sandbox" "git 2.28" "without leading zeros" "gtimeout" "can also exit with it" \
+  "KILL 10 seconds later" "KILL after 5 seconds"; do
   expect "help mentions: $text" grep -qF "$text" <<<"$help"
 done
 

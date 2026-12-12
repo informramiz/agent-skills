@@ -4,7 +4,7 @@
 Usage: summarize.py OUT_DIR [--json]
 Reads OUT_DIR/ledger.tsv and the stream-json files it lists.
 Exits 1 if a run failed, did not finish, has no usage data or a partial stream (no result
-event, or a result with is_error true), an arm did not finish, a ledger row is bad, or there
+event, a result with is_error true, or a last result with no usable usage), an arm did not finish, a ledger row is bad, or there
 is nothing to report.
 """
 import argparse
@@ -33,6 +33,7 @@ SPLIT_FIELDS = ("ephemeral_5m_input_tokens", "ephemeral_1h_input_tokens")
 LEDGER_COLUMNS = ("arm", "rep", "task", "rc", "check", "wall_s", "stream")
 MAX_COUNT = 10 ** 15  # anything larger is not a token count
 MAX_REPS = 1000  # as in bench.sh
+RESULT_TEXT = re.compile(r'"type"\s*:\s*"result"')
 ARM_NAME = re.compile(r"[A-Za-z0-9_][A-Za-z0-9._-]*")  # as in bench.sh
 
 
@@ -76,6 +77,20 @@ def clean_usage(value):
     return clean
 
 
+def clean_result(event):
+    """(output tokens, is_error, valid) of a result event. Valid needs a usable usage object
+    and an is_error that is absent or a boolean."""
+    failed = event.get("is_error")
+    try:
+        if failed is not None and not isinstance(failed, bool):
+            raise ValueError("unexpected type")
+        if event.get("usage") is None:
+            raise ValueError("no usage")
+        return clean_usage(event["usage"])["output_tokens"], bool(failed), True
+    except ValueError:
+        return 0, True, False
+
+
 def clean_event(line):
     """The parts of one stream line that are used; a ValueError if they have the wrong types."""
     event = json.loads(line)
@@ -87,11 +102,7 @@ def clean_event(line):
             return "init", len(expect(event.get("tools"), list))
         return ("compact_boundary" if event.get("subtype") == "compact_boundary" else None), None
     if kind == "result":
-        failed = event.get("is_error")
-        if failed is not None and not isinstance(failed, bool):
-            raise ValueError("unexpected type")
-        output = 0 if event.get("usage") is None else clean_usage(event["usage"])["output_tokens"]
-        return "result", (output, bool(failed))
+        return "result", clean_result(event)
     if kind == "assistant":
         message = expect(event.get("message"), dict)
         key, model = expect(message.get("id"), str), expect(message.get("model"), str)
@@ -118,9 +129,15 @@ def read_events(path, skipped, problems):
                     continue
                 seen = True
                 try:
-                    yield clean_event(line)
+                    event = clean_event(line)
                 except (ValueError, RecursionError):
                     skipped.append(number)
+                    if RESULT_TEXT.search(line):  # a result line that cannot be read
+                        yield "result", (0, True, False)
+                    continue
+                if event[0] == "result" and not event[1][2]:
+                    skipped.append(number)
+                yield event
         if not seen:
             problems.append("empty")
     except (OSError, ValueError):  # the run has no usage data
@@ -159,6 +176,8 @@ def parse_stream(path):
     compactions = 0
     result_output = 0
     result_seen = result_error = False
+    result_valid = True
+    conflicts = 0
     skipped, problems = [], []
     for kind, value in read_events(path, skipped, problems):
         if kind == "init" and tools_loaded is None:
@@ -166,13 +185,16 @@ def parse_stream(path):
         elif kind == "compact_boundary":
             compactions += 1
         elif kind == "result":
-            result_output, result_error = value  # the last result event wins
+            result_output, result_error, result_valid = value  # the last result event wins
             result_seen = True
         elif kind == "call":
             key, model, usage, is_subagent = value
             if key in calls:
                 usage = merge_usage(calls[key][1], usage)
-                model = model or calls[key][0]  # a partial repeat keeps the known model
+                known = calls[key][0]
+                if known and model and known != model:
+                    conflicts += 1  # two explicit models for one message: keep the first
+                model = known or model  # a partial repeat keeps the known model
             calls[key] = (model, usage, is_subagent)
 
     used = []  # (model, counts) for every call that reports tokens
@@ -221,9 +243,13 @@ def parse_stream(path):
         "usd": usd,
         "unpriced_models": sorted(unpriced),
         "skipped_lines": len(skipped),
+        "model_conflicts": conflicts,
         "stream_problem": problems[0] if problems else None,
         # Counts of a stream with no terminal result, or with an error result, are partial.
-        "stream_state": None if problems else "error" if result_error else "complete" if result_seen else "no_result",
+        "stream_state": (
+            None if problems else "no_result" if not result_seen else "invalid_result" if not result_valid
+            else "error" if result_error else "complete"
+        ),
     }
 
 
@@ -237,8 +263,9 @@ def aggregate(rows):
         "incomplete": len(rows) - len(runs),
         "failed": sum(r["rc"] != 0 for r in runs),
         "runs_without_data": sum(not r["has_data"] for r in runs),
-        "partial_streams": sum(r.get("stream_state") in ("no_result", "error") for r in runs),
+        "partial_streams": sum(r.get("stream_state") in ("no_result", "invalid_result", "error") for r in runs),
         "skipped_lines": sum(r["skipped_lines"] for r in runs),
+        "model_conflicts": sum(r["model_conflicts"] for r in runs),
         "passed": sum(r["check"] == "pass" for r in checked),
         "checked": len(checked),
         "mean_first_request": round(sum(firsts) / len(firsts)) if firsts else None,
@@ -287,6 +314,16 @@ def parse_row(header, fields, out_dir):
     return row
 
 
+def file_identity(path):
+    """Device and inode of an existing file (what os.path.samefile compares), else its path.
+    Names that differ only in case are one file only if the filesystem says so."""
+    try:
+        info = os.stat(path)
+        return (info.st_dev, info.st_ino)
+    except OSError:
+        return str(path)
+
+
 def read_ledger(out_dir):
     """Plain tab-separated text, no quoting. Returns (rows, numbers of the bad lines)."""
     with open(out_dir / "ledger.tsv", encoding="utf-8-sig", errors="replace", newline="") as handle:
@@ -297,7 +334,7 @@ def read_ledger(out_dir):
         if missing:
             raise ValueError("ledger.tsv header lacks: " + ", ".join(missing))
         raise ValueError("ledger.tsv header has extra or reordered columns")
-    rows, bad, seen, streams = [], [], set(), set()
+    rows, bad, seen, streams = [], [], set(), set()  # streams: identities of the files used
     for number, line in enumerate(lines[1:], 2):
         if not line:
             continue
@@ -307,7 +344,7 @@ def read_ledger(out_dir):
             if key in seen:
                 raise ValueError("duplicate row")
             if "path" in row:
-                stream = str(row["path"]).lower()
+                stream = file_identity(row["path"])
                 if stream in streams:
                     raise ValueError("stream file already used by another row")
                 streams.add(stream)
@@ -412,7 +449,7 @@ def notes_for(summary):
     if failed:
         notes.append("Failed claude runs (124 = timed out, 137 = killed): " + ", ".join(failed))
     per_arm("INCOMPLETE, runs that did not finish (not counted above)", "incomplete")
-    per_arm("PARTIAL, streams with no result event or an error result (counts above are partial)", "partial_streams")
+    per_arm("PARTIAL, streams with no result event, an error result or an unusable last result (counts above are partial)", "partial_streams")
     unfinished = [f"{name}: {a['status']}" for name, a in arms.items() if a["status"] not in (None, "complete")]
     if unfinished:
         notes.append("ARM DID NOT FINISH, status marker says: " + ", ".join(unfinished))
@@ -427,6 +464,7 @@ def notes_for(summary):
         if found:
             notes.append(f"Stream file {problem}: " + ", ".join(found))
     per_arm("Unreadable or malformed stream lines skipped", "skipped_lines")
+    per_arm("Messages with two different models (the first is priced)", "model_conflicts")
     if summary["bad_ledger_lines"]:
         numbers = ", ".join(map(str, summary["bad_ledger_lines"]))
         notes.append("Bad ledger.tsv rows left out, at line: " + numbers)

@@ -56,11 +56,10 @@ For each rep, and each task in it, `bench.sh`:
 
 1. makes a new git repository in a temp folder holding only the repo's `HEAD` commit: no
    remotes, tags, other branches or earlier history. `HEAD` is read once at the start, so every
-   run of every rep uses the same commit even if the repo moves meanwhile. `GIT_DIR`,
-   `GIT_WORK_TREE`, `GIT_INDEX_FILE`, `GIT_OBJECT_DIRECTORY`,
-   `GIT_ALTERNATE_OBJECT_DIRECTORIES`, `GIT_COMMON_DIR`, `GIT_NAMESPACE` and
-   `GIT_CEILING_DIRECTORIES` are unset first, so inherited values cannot point git at another
-   repository;
+   run of every rep uses the same commit even if the repo moves meanwhile. Every
+   environment variable starting with `GIT_` is unset first (`GIT_TERMINAL_PROMPT` is kept), so
+   inherited values such as `GIT_DIR`, `GIT_CONFIG_COUNT` or `GIT_EXEC_PATH` cannot point git at
+   another repository or change its configuration;
 2. runs `claude -p --output-format stream-json --verbose` plus your flags, prompt on stdin;
 3. runs `check.sh` in that copy (`bash /path/to/task/check.sh`);
 4. saves `<out>/<arm>/<task>-r<rep>.jsonl` and adds a row to `<out>/ledger.tsv`.
@@ -88,7 +87,9 @@ again.
 
 **Files `bench.sh` writes** (the ledger, the logs and streams, the status marker and the kept
 files) are refused when the destination is a symlink or is not a regular file. This is checked
-just before each write, so a path swapped for a symlink in between is not caught (a race).
+just before each write, and the file is then opened by path, not through a directory handle. A
+path swapped for a symlink between the check and the write is therefore not caught (a race);
+only someone who can write to your results folder while it runs can do that.
 
 **No write confinement.** `--setup`, `check.sh`, `--after-rep` and the `claude` CLI itself can
 write anywhere your user can, for example through an absolute path or `~`. The copy is a clean
@@ -119,8 +120,9 @@ example because it ignored the time limit's first signal". Both are only the exi
 command can also exit with that number itself, and `bench.sh` cannot tell the difference.
 
 Every command (git steps, `--setup`, claude, `check.sh`, `--after-rep`) runs in its own process
-group. When it ends, times out or `bench.sh` is stopped, the whole group gets TERM, then KILL
-after 5 seconds, so background children do not outlive the run. The signal handlers are
+group. The time limit sends TERM when it runs out, then KILL 10 seconds later. Separately, once
+a command has ended, timed out or `bench.sh` is stopped, the runner sends whatever is left of
+its group TERM, then KILL after 5 seconds, so background children do not outlive the run. The signal handlers are
 installed before the temp folder is made. If removing the temp copy fails, `bench.sh` gives the
 owner full rights back and retries; if that fails too it exits nonzero.
 
@@ -129,9 +131,11 @@ in the ledger, and `summarize.py` reports them. Each arm also has `<out>/<arm>/.
 holding `started`, then `complete` (all runs were made, even if some failed) or `failed`
 (stopped early). `kill -9` on `bench.sh` skips both and leaves the temp folder behind and the
 status at `started`. Closing `bench.sh`'s output (for example `| head`) does not stop it:
-the runs go on and are recorded. The ledger is created under a lock (`<out>/.ledger.lock`), so
-arms started together do not overwrite each other's header; a lock left by a killed run is
-reported and must be removed by hand.
+the runs go on and are recorded. The ledger header and every row are written under one lock
+(`<out>/.ledger.lock`), so arms started together do not overwrite each other; only the run that
+took the lock removes it. A lock left by a killed run is reported and must be removed by hand.
+The arm marker is written last, after the temp copy is removed: a failed cleanup leaves
+`failed`, and a marker that cannot be written makes `bench.sh` exit 2.
 
 `summarize.py` exits 1 without tables if there is no `ledger.tsv`, it cannot be read, its header
 is wrong, or stdout is closed or cannot be written. Otherwise it prints the tables, and exits 1
@@ -157,11 +161,11 @@ A reader that stops early (`| head`) does not change the exit code either.
 The stream repeats an assistant message once per content block, so calls are deduplicated by
 message id, taking the largest count of each field. Cache writes are split into 5 minute and
 1 hour, capped at the message's total cache writes; writes with no split are priced as 5 minute.
-If one id appears with two models, the last non-empty one is used; a repeat with no model keeps
-the known one. Per-message output counts can be
+If one id appears with two different models, the first is used and a note counts the conflict;
+a repeat with no model keeps the known one. Per-message output counts can be
 partial, so when the last `result` event reports more output, its total is used (the last
-`result` event wins, even one without usage). A stream with no `result` event, or whose last
-one has `is_error` true, is **partial**: its counts are kept, labelled as partial in a note, and
+`result` event wins). A stream with no `result` event, or whose last one has `is_error` true,
+no usable `usage` object, a non-boolean `is_error` or cannot be parsed, is **partial**: its counts are kept, labelled as partial in a note, and
 `summarize.py` exits 1. The extra output is
 shared among the calls in proportion to their streamed output (equally if they streamed none)
 and each share is priced at that call's model. With models at different prices this share is
@@ -229,6 +233,8 @@ Unreadable or malformed stream lines skipped: stock: 1
   dependencies do not (use `--setup` for dependencies), and submodules are not initialised. This
   limits what the copy holds, not what a run can reach: there is no sandbox (see "No write
   confinement" above).
+- Output files are opened by path after the symlink check (no directory handles in bash), so a
+  swap in that gap is not caught; see "Files `bench.sh` writes".
 - A child that moves itself into another session or process group is not stopped with the run.
 - A run that fails or times out stays in the ledger and in the totals. An arm name cannot be
   reused in the same `--out`, also after a run that stopped early.

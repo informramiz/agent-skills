@@ -2,9 +2,15 @@
 # Run a folder of tasks through `claude -p` for one setup ("arm") and save every stream.
 set -euo pipefail
 unset CDPATH
-# Inherited git variables would point git at another repository, index or object store.
-unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES \
-  GIT_COMMON_DIR GIT_NAMESPACE GIT_CEILING_DIRECTORIES
+# Inherited git variables would point git at another repository, index, object store or
+# config (GIT_DIR, GIT_CONFIG_COUNT, GIT_EXEC_PATH and the rest). Drop them all.
+for name in $(compgen -e); do
+  case "$name" in
+    GIT_TERMINAL_PROMPT) ;;
+    GIT_*) unset "$name" ;;
+  esac
+done
+unset name
 # A closed stdout or stderr must not stop a benchmark halfway. The signal is caught, not
 # ignored, so that claude, check.sh and the other children still get the default.
 trap ':' PIPE
@@ -42,12 +48,14 @@ check failed or timed out; 2 bad arguments, stopped early, or the temp copy coul
 removed; 129, 130, 143 stopped by SIGHUP, SIGINT, SIGTERM. A claude or check exit status of
 124 or 137 is reported as "timed out" or "killed", but the command can also exit with it itself.
 
-Limits: needs git 2.28 or newer. Each command runs in its own session; when it ends or is
-stopped, its whole process group gets TERM, then KILL after 5 seconds. There is no sandbox:
+Limits: needs git 2.28 or newer. Each command runs in its own session; the time limit
+sends TERM, then KILL 10 seconds later. Once a command has ended or is stopped, the runner sends
+what is left of its process group TERM, then KILL after 5 seconds. There is no sandbox:
 --setup, check.sh, --after-rep and claude can write anywhere your user can, so isolation needs
 a container. A committed symlink under .claude that leads outside the copy is refused. Files
 bench.sh itself writes (ledger, logs, kept files) are refused when the target is a symlink or
-not a regular file; this is checked just before the write, so a swap in between is not caught.
+not a regular file; this is checked just before the write, so a swap in between is not caught
+(files are not opened relative to a directory handle).
 EOF
 }
 
@@ -92,15 +100,41 @@ remove_tree() {
   rm -rf -- "$1"
 }
 
+# Fails when the marker could not be written.
 write_status() { # started, complete or failed
-  if [[ -n "$status_file" ]] && writable_dest "$status_file"; then
-    printf '%s\n' "$1" >"$status_file" 2>/dev/null || true
+  [[ -n "$status_file" ]] || return 0
+  writable_dest "$status_file" || return 1
+  printf '%s\n' "$1" >"$status_file" 2>/dev/null
+}
+
+# One lock guards the ledger header and every row. owns_lock is set only after this
+# process made the folder, so only the owner ever removes it.
+owns_lock=0
+lock_take() {
+  local tries
+  for ((tries = 0; tries < 100; tries++)); do
+    if mkdir "$lock_dir" 2>/dev/null; then
+      owns_lock=1
+      return 0
+    fi
+    sleep 0.1
+  done
+  return 1
+}
+lock_drop() {
+  if [[ "$owns_lock" -eq 1 ]]; then
+    owns_lock=0
+    rmdir "$lock_dir" 2>/dev/null || true
   fi
 }
 
 ledger_add() { # one row, as printf arguments
+  local rc=0
   writable_dest "$ledger" || return 1
-  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$@" >>"$ledger"
+  lock_take || return 1
+  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$@" >>"$ledger" 2>/dev/null || rc=1
+  lock_drop
+  return "$rc"
 }
 
 # On every exit: stop leftovers, mark the runs that never finished, then remove the copy.
@@ -108,20 +142,27 @@ finish() {
   local status=$? i tasks_n=${#task_dirs[@]} dir
   trap '' INT TERM HUP
   kill_group "$child"
-  if [[ -n "$lock_dir" ]]; then rmdir "$lock_dir" 2>/dev/null || true; fi
+  lock_drop
   if [[ -n "$ledger" ]]; then
     for ((i = recorded; i < planned; i++)); do
       dir="${task_dirs[i % tasks_n]}"
       ledger_add "$arm" "$((i / tasks_n + 1))" "${dir##*/}" - incomplete 0 - 2>/dev/null || true
     done
   fi
-  if [[ "$completed" -eq 1 ]]; then write_status complete; else write_status failed; fi
-  # Only a copy this run made is removed: it holds the owner marker.
+  # Only a copy this run made is removed: it holds the owner marker. The final marker is
+  # written after that, so a failed cleanup is recorded as failed.
+  local final=failed
+  if [[ "$completed" -eq 1 ]]; then final=complete; fi
   if [[ -n "$root" && -f "$root/.owner" && "$(cat "$root/.owner" 2>/dev/null)" == "$$" ]]; then
     if ! remove_tree "$root"; then
       warn "could not remove $root"
+      final=failed
       [[ "$status" -ne 0 ]] || status=2
     fi
+  fi
+  if ! write_status "$final"; then
+    warn "could not write the arm marker $status_file"
+    [[ "$status" -ne 0 ]] || status=2
   fi
   # Anything that stopped the script early, including a failed command, is exit 2.
   if [[ "$completed" -eq 0 && "$status" -lt 128 ]]; then exit 2; fi
@@ -312,28 +353,16 @@ kept="$arm_out/.keep"
 mkdir -p "$arm_out"
 [[ ! -L "$arm_out" ]] || die "refusing to write into a symlink: $arm_out"
 status_file="$arm_out/.status"
-write_status started
+write_status started || die "cannot write the arm marker $status_file"
 
 # Create the ledger once, even when several arms start together into the same --out.
 lock_dir="$out/.ledger.lock"
-got=0
-for ((tries = 0; tries < 100; tries++)); do
-  if mkdir "$lock_dir" 2>/dev/null; then
-    got=1
-    break
-  fi
-  sleep 0.1
-done
-if [[ "$got" -eq 0 ]]; then
-  lock_dir=""
-  die "cannot lock $out/.ledger.lock (left over from a killed run? remove it)"
-fi
+lock_take || die "cannot lock $lock_dir (left over from a killed run? remove it)"
 if [[ ! -e "$ledger" ]]; then
   safe_dest "$ledger"
   printf 'arm\trep\ttask\trc\tcheck\twall_s\tstream\n' >"$ledger"
 fi
-rmdir "$lock_dir"
-lock_dir=""
+lock_drop
 planned=$((reps * ${#task_dirs[@]}))
 
 # Run a command in $cwd, in its own session, wait for it, then stop anything it left behind.
@@ -459,7 +488,7 @@ for ((rep = 1; rep <= reps; rep++)); do
     fi
 
     ledger_add "$arm" "$rep" "$task" "$rc" "$check" "$wall" "$arm/$tag.jsonl" ||
-      die "refusing to write to a symlink or a file that is not regular: $ledger"
+      die "cannot append to $ledger (a symlink, not a regular file, or locked)"
     recorded=$((recorded + 1))
     say "$arm $tag rc=$rc check=$check wall=${wall}s"
     if [[ "$rc" -ne 0 ]]; then

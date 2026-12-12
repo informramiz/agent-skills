@@ -8,7 +8,8 @@
 
 TokenEconomizer is a Microsoft plugin. Install and configuration are documented at
 https://github.com/microsoft/TokenEconomizer (nothing from it is copied here). This recipe was
-tested with plugin revision `7993da5`. The plugin itself needs Python 3.10 or newer, while
+tested with plugin revision `7993da5`. The Claude Code version is not pinned; this was tested
+with the version current on 2026-12-12. The plugin itself needs Python 3.10 or newer, while
 `bench.sh` and `summarize.py` run on 3.9, so check the `python3` the plugin will use.
 
 ## Setup
@@ -64,28 +65,33 @@ again after Claude Code updates.
 "$TE/scripts/te" --host claude toolprune refresh-catalog
 ```
 
-Set the toolprune mode to **proposal mode** before running arm C. `toolprune apply`, which the
-recipe below runs after each rep, is the command for proposal mode. In the default automatic
-mode the plugin waits for an idle period (60 minutes) before it prunes, so a benchmark run would
-never see the change. Set it once, in the same config every run of arm C uses:
+Run arm C in **proposal mode**. `toolprune apply`, which the recipe below runs after each rep,
+is the command for proposal mode. In the default automatic mode the plugin waits for an idle
+period (60 minutes) before it prunes, so a benchmark run would never see the change.
+TokenEconomizer's README says a setting can be given as an environment variable: `TE_` plus its
+name in capitals. `config set` would only change the repository you run it in, not the copy
+`bench.sh` makes, so export `TE_TOOLPRUNE=propose` for the arm C command; the plugin, the
+`--after-rep` command and every other child inherit it. The `--after-rep` command applies the
+proposal, then copies the kept settings file to `C-settings-after-rep-1.json`, `-2.json` and so
+on in the out folder, so you can see the deny list rep 2 started with (the copy after rep 1).
 
 ```bash
-"$TE/scripts/te" --host claude config set toolprune=propose
-```
-
-```bash
-"${RUN[@]}" --arm C \
+OUT=/tmp/bench-out
+AFTER="'$TE/scripts/te' --host claude toolprune apply && cp .claude/settings.local.json \
+  '$OUT'/C-settings-after-rep-\$(( \$(ls '$OUT'/C-settings-after-rep-* 2>/dev/null | wc -l) + 1 )).json"
+TE_TOOLPRUNE=propose "${RUN[@]}" --arm C \
   --keep .claude/settings.local.json \
-  --after-rep "'$TE/scripts/te' --host claude toolprune apply" \
+  --after-rep "$AFTER" \
   -- "${COMMON[@]}" "${PERMS[@]}" --plugin-dir "$TE"
 ```
 
 Tool pruning acts only after it has seen enough sessions and prompts (see the settings table in
 TokenEconomizer's README), so use enough tasks in the first rep to get past that, then compare
 rep 1 with rep 2. It writes its deny list to `.claude/settings.local.json`; `--keep` carries that
-file into the next fresh copy. Before reading rep 2 as pruned, open that kept file (in
-`<out>/C/.keep/.claude/settings.local.json`) and check that it holds a deny list. With the one sample task you will see the harness work, but you
-should not expect any pruning.
+file into the next fresh copy. Before reading rep 2 as pruned, open
+`C-settings-after-rep-1.json` (the file rep 2 started with) and check that it holds a deny
+list. With the one sample task you will see the harness work, but you should not expect any
+pruning.
 
 TokenEconomizer keeps what it learns under `~/.tokeneconomizer`, keyed on the repository path.
 The same `--out` and `--arm` names give the same path again, so use a new `--out` to start clean.
