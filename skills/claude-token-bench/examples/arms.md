@@ -67,8 +67,11 @@ again after Claude Code updates.
 Set the toolprune mode to **proposal mode** before running arm C. `toolprune apply`, which the
 recipe below runs after each rep, is the command for proposal mode. In the default automatic
 mode the plugin waits for an idle period (60 minutes) before it prunes, so a benchmark run would
-never see the change. Find the exact setting name in the settings table of TokenEconomizer's
-README at the revision above, and set it in the same place for every run of arm C.
+never see the change. Set it once, in the same config every run of arm C uses:
+
+```bash
+"$TE/scripts/te" --host claude config set toolprune=propose
+```
 
 ```bash
 "${RUN[@]}" --arm C \
