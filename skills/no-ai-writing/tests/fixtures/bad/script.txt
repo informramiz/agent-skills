@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Watch the tail of this basilisk. The feet get most of the attention when it runs across water, but the tail is doing work too. It steadies the lizard while each foot pushes down and back.

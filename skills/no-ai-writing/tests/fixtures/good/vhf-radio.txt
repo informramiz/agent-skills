@@ -1,0 +1,6 @@
+<!-- channel: listing -->
+<!-- status: PASS -->
+Used VHF radio. The clip has a crack.
+- MODEL: IC-M25
+- SERIAL: 6300-A7
+- BATTERY: BP-282

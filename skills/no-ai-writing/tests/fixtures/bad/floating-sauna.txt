@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: WARN -->
+A floating sauna changes how you experience the water. The heat inside makes the cold feel sharper, while the movement of the lake gives each visit a slightly different character. People often come for the contrast and stay for the stillness.

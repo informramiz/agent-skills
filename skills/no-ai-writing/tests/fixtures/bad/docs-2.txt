@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Set the exposure delay before starting a phosphor plate scan. A short delay keeps the workflow moving, while a longer delay gives you more time to position the plate.

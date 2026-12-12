@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+When a pipe organ is tuned, the room becomes part of the instrument. Temperature affects how air moves through each pipe, which means a note that sounds right during setup can drift by the time the audience arrives. The work is as much about listening to the building as it is about listening to the organ.

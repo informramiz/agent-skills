@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Watch what happens when I lift this strip of whalebone. The whole collar springs back into place. That little movement explains how a piece of clothing could hold its shape through an entire evening.

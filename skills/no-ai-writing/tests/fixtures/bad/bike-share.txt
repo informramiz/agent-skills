@@ -1,0 +1,8 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Unlocking a bike-share bike at the Mill Street dock. In this quick walkthrough, we cover the app, the dock light and the return. Check the timestamps below to jump straight to the part you need.
+
+0:00 The app
+1:10 The dock light
+2:30 Returning the bike

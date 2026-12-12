@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+We opened a walk-in podcast booth at the community center today. The first recordings were messy, funny, and full of surprises. Here’s to more people hearing their own voices played back.

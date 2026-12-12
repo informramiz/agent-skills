@@ -1,0 +1,2 @@
+<!-- channel: email -->
+The total is 4 * 3 * 2 plates.

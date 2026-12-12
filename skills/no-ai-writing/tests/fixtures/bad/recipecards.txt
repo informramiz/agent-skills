@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+The community kitchen is hosting a recipe-card exchange on Sunday. Bring a recipe you make often, pick up a new one, or stop by to see what people are cooking. We’ll have blank cards and pens at the door.

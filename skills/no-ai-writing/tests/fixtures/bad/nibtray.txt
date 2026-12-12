@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: listing -->
+<!-- status: PASS -->
+Walnut tray for calligraphy nibs. Keep your nibs sorted and ready, and the divided compartments make it easy to see what you have at a glance.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+A rooftop full of sheets and a breeze that refused to quit. Some afternoons make an ordinary chore feel like the whole reason to go outside.

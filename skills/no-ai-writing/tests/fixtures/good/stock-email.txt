@@ -1,0 +1,5 @@
+<!-- channel: email -->
+<!-- status: PASS -->
+Mina, the stock count is 14.
+--
+Jo

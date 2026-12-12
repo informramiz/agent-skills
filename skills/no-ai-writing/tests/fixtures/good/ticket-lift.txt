@@ -1,0 +1,3 @@
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The lift stopped between floors at 07:14. Miro found a torn glove in the track and pulled it out with pliers.

@@ -1,0 +1,2 @@
+<!-- channel: ticket -->
+The label printer drops the left edge of every label after the roll change. I moved the guide in by two notches and the edge came back.

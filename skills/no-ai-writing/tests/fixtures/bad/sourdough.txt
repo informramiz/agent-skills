@@ -1,0 +1,6 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Feeding schedule
+
+Regular feeding plays an important part in keeping the starter healthy. Discard half of the starter, add equal weights of flour and water, and stir. A neglected starter can regain its vigor and produce reliable loaves once the routine is restored.

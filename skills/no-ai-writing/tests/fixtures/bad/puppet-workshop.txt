@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+A peek behind the curtain at the puppet workshop. A few scraps of fabric, a handful of buttons, and suddenly a character starts to take shape.

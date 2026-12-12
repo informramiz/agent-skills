@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: Replacing the bladder in a bagpipe
+We follow a repairer as she opens an old pipe bag, checks the seams and fits a new bladder. Listen for the change in the drone after the first test.

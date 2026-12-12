@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+If you’ve ever watched an antlion trap collapse, you’ve seen how little it takes to turn solid ground into a slide. The sand is already close to slipping. One misplaced step is enough to set it moving.

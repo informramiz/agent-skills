@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Dip just the tip of a dry brush into water and watch what happens. The water climbs into the bristles on its own. Those narrow gaps give it a path upward, even though gravity is pulling it in the opposite direction.

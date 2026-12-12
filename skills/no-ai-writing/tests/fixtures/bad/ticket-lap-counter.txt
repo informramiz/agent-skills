@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: PASS -->
+I took another look at the lap counter issue and narrowed it down to the reset step. The counter keeps its old value after a reset, so the next run starts from the wrong number. The next step is to check whether the reset signal reaches the board.

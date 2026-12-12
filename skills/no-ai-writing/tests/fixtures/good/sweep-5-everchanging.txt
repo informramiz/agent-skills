@@ -1,0 +1,3 @@
+<!-- channel: article -->
+<!-- expect: text-5b:WARN -->
+The ever-changing tide board at the pier said 14:10 when we got there.

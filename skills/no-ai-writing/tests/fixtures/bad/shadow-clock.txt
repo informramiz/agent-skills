@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How an Egyptian shadow clock tells time
+A stick, a scale, and sunlight are enough to divide a day. This episode shows how the clock is set up, why you turn it at noon, and where the method starts to break down.

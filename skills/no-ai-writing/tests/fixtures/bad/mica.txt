@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+A curling sheet of mica looks solid until you catch the edge with a fingernail. Thin layers peel away because the bonds between those layers are weaker than the bonds within them. That’s what gives this mineral its distinctive feel.

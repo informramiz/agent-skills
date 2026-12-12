@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: Why a Wartenberg Wheel Clicks
+What starts as a look at a small steel wheel turns into a closer look at how its pins contact the skin.

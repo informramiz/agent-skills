@@ -1,0 +1,6 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Hi Ines,
+Thank you so much for all your work on the mural mockups. I wanted to check whether the blue on the second version works for you.
+Dario

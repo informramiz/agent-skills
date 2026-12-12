@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Select the font family before exporting the kerning pairs. Keep the glyph names in the output so you can match each pair to its source. This makes it easier to compare revisions when spacing changes.

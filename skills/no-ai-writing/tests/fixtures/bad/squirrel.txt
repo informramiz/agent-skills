@@ -1,0 +1,8 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Subject: Change to the squirrel census meeting point
+Hi everyone,
+We'll meet at the west kiosk on Friday so the grounds crew can finish clearing the main path. Please bring your tally sheets and allow a few extra minutes to get there.
+Thanks for being flexible,
+Mara

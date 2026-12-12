@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: WARN -->
+That little flap above the pufferfish’s teeth does more than you might expect. Look at what happens when the fish takes a bite. The flap folds back just far enough to let the teeth meet.

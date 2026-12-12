@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The badge reader stopped registering taps after the lunch break. A restart restored service, and the reader is responding as expected. I’ll keep an eye on it this afternoon in case the problem returns.

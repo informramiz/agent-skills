@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+The occultation starts at 21:14 on Friday and the moon covers the star for about an hour. Just bring your curiosity and a closer look at a sky we all share.

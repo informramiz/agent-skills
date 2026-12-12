@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+The little grooves on the edge of a coin are easy to overlook. They date back to a time when people shaved metal off the sides and spent what was left. A patterned edge made the missing metal easier to spot.

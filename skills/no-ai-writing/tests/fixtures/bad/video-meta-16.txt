@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: Why thunder sounds different in snow
+A burst of thundersnow sounds familiar at first. Listen again and you can hear what the snow changes about the sound before it reaches the mic.

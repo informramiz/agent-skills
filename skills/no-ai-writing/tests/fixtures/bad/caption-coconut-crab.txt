@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+One coconut crab, one very determined climb. Those oversized claws do more than crack open a meal; they also give this island giant a surprisingly good grip.

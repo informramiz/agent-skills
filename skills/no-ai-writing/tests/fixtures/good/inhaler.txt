@@ -1,0 +1,3 @@
+<!-- channel: email -->
+<!-- status: WARN -->
+It's important to remember your blue inhaler. The one in my bag expired in May.

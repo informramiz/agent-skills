@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Set the render worker memory limit with the `--max-mem` flag. Workers that pass the limit are stopped after the current frame is written. This keeps partial output intact while giving the scheduler a chance to hand the job to another worker.

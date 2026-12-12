@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+There’s a quiet logic to the way a frost flower forms on dead plant stems. Water moves through small cracks and freezes as it reaches the air, pushing the ice farther out. The result is a delicate ribbon that only lasts until the ground warms up.

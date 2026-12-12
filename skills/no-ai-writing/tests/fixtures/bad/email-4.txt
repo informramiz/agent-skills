@@ -1,0 +1,6 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Hi Mora,
+I hope the week is treating you well. I'm checking whether you've had a chance to look over the reed organ's tuning chart. If Friday still works for you, I'll bring the spare bellows then.
+Sam

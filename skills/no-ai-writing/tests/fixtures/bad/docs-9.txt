@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Set `bleed_mm` to 3 before exporting the risograph master. This keeps the edges clean and gives you more room to work with when trimming the print.

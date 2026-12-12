@@ -1,0 +1,6 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Subject: Choir piano pickup
+
+I wanted to follow up about moving the choir piano. The truck is booked for 9 June. Let me know and we can find a window that suits everyone.

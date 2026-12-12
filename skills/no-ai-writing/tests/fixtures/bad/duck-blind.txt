@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+Morning light through the slats of the duck blind. Some days the best part of getting up early is having nowhere else to be.

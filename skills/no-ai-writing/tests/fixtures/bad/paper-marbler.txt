@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How a paper marbler gets a feather pattern
+The pattern starts with drops of paint floating on a shallow tray. Follow the colors as they're pulled into stripes, then see what a second pass with the comb does to each stripe.

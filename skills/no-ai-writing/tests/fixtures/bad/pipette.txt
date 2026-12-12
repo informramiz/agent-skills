@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Before calibrating the pipette, allow the water and the instrument to reach room temperature. Record the mass of each dispense, then compare the average with the target volume. If the readings vary widely, check the tip fit and repeat the measurements.

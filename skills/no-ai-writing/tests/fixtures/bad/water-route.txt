@@ -1,0 +1,8 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Subject: Monday's water sampling route
+Hi team,
+Monday's route has been adjusted to account for the bridge closure. Please use the south gate for the first stop and allow a little extra time between sites. Thanks for helping us keep the morning running smoothly.
+Best,
+Field operations

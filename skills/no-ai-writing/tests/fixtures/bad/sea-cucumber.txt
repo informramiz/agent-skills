@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+A sea cucumber can leave part of itself behind when a predator gets too close. While the predator deals with the distraction, the animal slips away. Over time, it can grow those missing parts back.

@@ -1,0 +1,3 @@
+<!-- channel: docs -->
+<!-- status: PASS -->
+The two screws under the rubber feet at the back hold the base plate. Pry the feet up with a thumbnail first; they are glued only at the rim.

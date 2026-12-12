@@ -1,0 +1,9 @@
+<!-- channel: email -->
+Subject: Invoice 118
+
+Hi Dana,
+
+I attached invoice 118. It covers the March work only; April goes out on the 3rd. Let me know if the PO number is wrong and I'll reissue it today.
+
+Thanks,
+Sam

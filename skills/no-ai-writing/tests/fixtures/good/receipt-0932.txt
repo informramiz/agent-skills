@@ -1,0 +1,3 @@
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The receipt for order 0932 shows 4170 where the till log has 4710. Two digits look transposed. Can you check the till log for that date?

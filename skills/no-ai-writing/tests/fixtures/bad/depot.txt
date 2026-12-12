@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+The depot after the last bus, one light on over the wash bay. A little reminder that the places we pass every day have a quiet side too.

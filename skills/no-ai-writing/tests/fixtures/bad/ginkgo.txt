@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+Ginkgo seeds along the curb after the storm. A little reminder that even a walk around the block can turn up something worth slowing down for.

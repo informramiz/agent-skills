@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+A Zamboni may look simple, but there is more going on under that blade. In this video we ride along, look at how the water is laid down, and see why the last lap matters.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+A slinky does something strange when you let go of it. The top starts falling right away, but the bottom hangs in the air for a moment. To understand why, we need to follow the change in tension as it moves down the spring.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: WARN -->
+Slide the retinoscopy sleeve over the handle until the notch lines up. A snug fit keeps the sleeve from shifting while you work, so you can focus on the exam.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- status: PASS -->
+<!-- channel: social -->
+We spent Saturday sorting donated eyeglasses, and one detail stuck with me. A pair can sit in a drawer for years and still be useful to someone else. If you have an old pair at home, bring it to the collection box next time you stop by.

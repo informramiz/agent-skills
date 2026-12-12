@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Ptarmigans don’t have to outrun winter. They wear it. As the snow settles, the same bird that stood out against bare rock starts to disappear into the hillside.

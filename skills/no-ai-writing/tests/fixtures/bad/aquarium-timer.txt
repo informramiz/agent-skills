@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The aquarium timer displays the new schedule, but the outlet continues to switch at the previous time. The issue persists after restarting the controller. Please confirm whether the saved schedule is being applied to the relay.

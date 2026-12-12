@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+Evening light on the cranberry bog. The water catches the last of the pink sky, and for a moment everything feels still.

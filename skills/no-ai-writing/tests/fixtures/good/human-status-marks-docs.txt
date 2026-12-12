@@ -1,0 +1,4 @@
+<!-- channel: docs -->
+<!-- status: PASS -->
+✓ Passed at 12 V.
+✗ Failed at 9 V.

@@ -1,0 +1,4 @@
+<!-- expect: text-r2-whether:WARN -->
+<!-- channel: email -->
+<!-- status: WARN -->
+Al, can you confirm whether you're taking the van or the trailer? The trailer has the spare jack.

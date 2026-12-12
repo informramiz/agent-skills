@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+Ink still on the brayer, paper still on the table. A small glimpse of the work that goes into a linocut before the first print comes off the block.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+Morning light on the eelgrass beds. For a few minutes, the water was still enough to see every blade.

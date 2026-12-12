@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+A hurdy-gurdy sounds like several instruments playing at once. Turning the crank keeps a wheel moving across the strings, while the keys change the notes. Listen closely and you can hear the drone underneath the melody.

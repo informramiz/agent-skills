@@ -1,0 +1,3 @@
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The badge reader on door 3 timed out at 08:12 and 08:14. The control badge opened it both times, so the reader works and the first badge is the problem.

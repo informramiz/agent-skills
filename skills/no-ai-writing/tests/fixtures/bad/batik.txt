@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+The first night of the community batik class was a small reminder of what can happen when people make room for each other. A few pots of wax, a table of borrowed tools, and plenty of reasons to come back.

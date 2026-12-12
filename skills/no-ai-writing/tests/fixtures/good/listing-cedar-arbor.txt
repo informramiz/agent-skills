@@ -1,0 +1,6 @@
+<!-- channel: listing -->
+<!-- status: PASS -->
+Cedar arbor, $20. I can help carry it down the stairs.
+- HEIGHT: 5 ft
+- WIDTH: 3 ft
+- DEPTH: 2 ft

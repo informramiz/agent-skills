@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How a Pan Flute Makes Its Sound
+Description: A closer look at how a pan flute makes its sound. We walk through the pipes, the breath and the stopped ends. If you’ve ever wondered why each pipe has its own note, this is a good place to start.

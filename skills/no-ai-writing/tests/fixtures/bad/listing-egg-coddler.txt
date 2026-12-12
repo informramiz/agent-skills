@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: listing -->
+<!-- status: PASS -->
+Porcelain egg coddler, white. The screw-top lid keeps the water out, and the small loop makes it easy to lift the pot when breakfast is ready.

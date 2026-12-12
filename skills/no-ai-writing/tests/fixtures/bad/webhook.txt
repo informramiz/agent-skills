@@ -1,0 +1,6 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+1. Generate a new webhook secret in the dashboard.
+2. Deploy the new secret to the receiver. This gives you a chance to confirm that both secrets validate.
+3. Remove the old secret to complete the transition.

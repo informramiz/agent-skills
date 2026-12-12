@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+A barometer can tell you a lot about what's happening outside before you even open the door. When the pressure starts to fall, the air around you is already changing. It's a simple way to see the signs of a weather system moving in.

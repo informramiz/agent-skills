@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+We started the bicycle map with a few notes about where kids felt comfortable crossing. The conversations since then have shown us how differently people see the same street. If there's a crossing you wish we'd looked at, we'd love to hear about it.

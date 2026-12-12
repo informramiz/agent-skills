@@ -1,0 +1,15 @@
+<!-- channel: social -->
+<!-- expect: text-r2-li:FAIL, text-r2-bait:FAIL -->
+After 8 years in product management, I've learned one thing: great products aren't built in boardrooms. They're built in conversations with customers.
+
+Here's what nobody tells you about PM:
+
+1. Listening is a skill you must actively practice
+2. Data tells a story, but customers tell the truth
+3. Saying no is the most important word in your vocabulary
+
+The best PMs I know are curious, humble, and relentlessly focused on outcomes.
+
+What's the biggest lesson your career has taught you? Drop it in the comments 👇
+
+#ProductManagement #Leadership #CareerGrowth

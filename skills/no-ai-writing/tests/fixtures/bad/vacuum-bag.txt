@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+A pinhole in a vacuum bag can be surprisingly hard to spot. The leak may be too small to see, but over time it lets enough air in for the bag to lose its shape. Finding the source starts with paying attention to where the change happens first.

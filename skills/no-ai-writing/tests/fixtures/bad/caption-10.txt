@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+Dawn at the oxbow, before the water settles. Some mornings are worth arriving early for.

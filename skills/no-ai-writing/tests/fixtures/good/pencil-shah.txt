@@ -1,0 +1,4 @@
+<!-- expect: text-22:WARN -->
+<!-- channel: article -->
+<!-- status: WARN -->
+I used a pencil from Dr. Shah’s desk, highlighting the cold-water line.

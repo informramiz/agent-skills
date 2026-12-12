@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Pickup moves to Thursday starting 14 January. Keeping contaminants out of the stream helps the facility turn your scraps into usable compost. Thank you for helping keep our neighborhood program running smoothly.

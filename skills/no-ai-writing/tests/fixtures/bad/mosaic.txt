@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+To restore a mosaic color palette, open the project settings and select Import Palette. Choose the saved palette file and confirm the import. The new colors appear in the swatch panel without changing any tiles already placed in the design.

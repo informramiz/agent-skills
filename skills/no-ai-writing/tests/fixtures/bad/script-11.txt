@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Watch the flame on this miner's lamp. I'll lower it into the jar and let it burn for a minute. The change happens right at the edge.

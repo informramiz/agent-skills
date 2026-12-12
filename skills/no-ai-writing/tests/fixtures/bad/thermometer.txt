@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Before configuring the Bluetooth thermometer, make sure the probe is awake and within range. Select it from the device list, then wait for a reading to appear. If the list stays empty, restarting the probe is a good first step.

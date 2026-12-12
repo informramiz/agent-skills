@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How a Jacquard Loom Reads a Pattern
+Watch the punch cards move through the loom and see how each row of holes controls the threads above the shuttle.

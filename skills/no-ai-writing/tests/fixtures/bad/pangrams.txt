@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+From the outside, a pangram is just a sentence that uses every letter of the alphabet. But look closer. The shortest English ones run to about 28 letters, and the old typewriter test line is 35.

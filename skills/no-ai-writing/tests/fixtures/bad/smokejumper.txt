@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How a smokejumper packs a gear bag
+Follow the packing process from laying out the equipment to closing the bag. Along the way, see how the order of the gear affects what can be reached first.

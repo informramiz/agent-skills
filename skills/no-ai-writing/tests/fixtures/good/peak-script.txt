@@ -1,0 +1,3 @@
+<!-- channel: script -->
+<!-- status: WARN -->
+Based on the available data, the peak was 6.2 amps at 07:14. We lost the 07:15 sample when the breaker opened.

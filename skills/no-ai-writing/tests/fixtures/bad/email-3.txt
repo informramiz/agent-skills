@@ -1,0 +1,7 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Hi Inez,
+I wanted to check where things stand with the pearwood blocks for our end-grain class. A quick update would help us plan the cutting layout for next week.
+Thanks,
+Nico

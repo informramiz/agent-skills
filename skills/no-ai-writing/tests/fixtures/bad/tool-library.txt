@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+Ever needed a drill for one shelf without wanting to buy one? Our tool library lets members borrow tools for a week at a time. Come by on Saturday and see what we have.

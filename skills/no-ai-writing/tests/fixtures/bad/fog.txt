@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+When a coastal fog bank moves inland, the change can feel almost immediate. Streets that were bright minutes earlier take on a softer light, and the temperature begins to drop. For people who live near the shore, it is a familiar part of the daily rhythm.

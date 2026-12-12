@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Watch the wheel on the far right. Each time it completes a turn, it moves the next wheel one step. It’s a simple mechanism, but it explains how a handful of moving parts can keep track of thousands of miles.

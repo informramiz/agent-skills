@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+A jacana can walk across a lily pad without sinking. The trick is in its feet. Long, spread toes carry its weight over a wide area, while a heavy bird would simply break through.

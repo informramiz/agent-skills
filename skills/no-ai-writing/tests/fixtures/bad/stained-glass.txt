@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+A stained-glass window changes with the light around it. As clouds move past, colors that seemed muted can suddenly come forward. The result is a piece of art that feels different each time you look at it.

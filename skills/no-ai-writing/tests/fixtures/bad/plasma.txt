@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How a plasma globe works
+A touch on the glass sends the glowing strands in a new direction. Follow the electricity from the center electrode to your fingertip, and see why the pattern changes each time.

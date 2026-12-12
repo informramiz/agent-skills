@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: Why squash balls need warming up
+A squash ball behaves differently after a few minutes on court. We look at what happens to the rubber as it warms and why a cold ball can make the opening rally feel so different.

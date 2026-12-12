@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Enter the crystal cut and thickness before fitting a conoscopic interference figure. Keep the original image alongside the fitted result so you can compare the rings if the fit drifts.

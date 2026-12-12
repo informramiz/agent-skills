@@ -1,0 +1,3 @@
+<!-- channel: ticket -->
+<!-- expect: text-22:WARN -->
+I checked both oxygen gauges at 6:42. The pressure dropped, highlighting a leak at the brass elbow. I shut valve 4. Spare elbow's in Dina's locker.

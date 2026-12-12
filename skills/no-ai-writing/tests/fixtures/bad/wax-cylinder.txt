@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+A wax cylinder begins as a blank. But listen closely to the way the machine cuts the groove. What sounds like a faint scrape is the moment the recording takes shape.

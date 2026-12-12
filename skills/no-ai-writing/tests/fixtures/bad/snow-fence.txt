@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+A snow fence works by slowing the wind. As air moves through the gaps, it loses some of its speed, and the snow drops out on the other side. Put the fence in the right spot, and the drift forms before the wind reaches the road.

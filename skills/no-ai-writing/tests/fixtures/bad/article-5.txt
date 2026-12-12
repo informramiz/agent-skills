@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Across the tidal flats of the Wash, medieval fish weirs tell a story of adaptation. Their stakes show how communities worked with the rhythms of the tide, drawing food from a place where the ground itself could change by the hour.

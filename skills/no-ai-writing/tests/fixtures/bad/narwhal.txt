@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: WARN -->
+You might think a narwhal's tusk is just a giant tooth. And you'd be right, up to a point. But the real surprise is what that tooth can tell the whale about the water around it.

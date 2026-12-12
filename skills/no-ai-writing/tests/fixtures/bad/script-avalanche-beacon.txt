@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Picture an avalanche beacon buried under a meter of snow. From the surface, there’s nothing to see. But beneath your boots, a small device is sending out a signal that can mean the difference between life and death.

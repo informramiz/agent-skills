@@ -1,0 +1,3 @@
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The latch on bay 17 sticks when it is cold. I sprayed the spring with dry lube and it now clicks shut.

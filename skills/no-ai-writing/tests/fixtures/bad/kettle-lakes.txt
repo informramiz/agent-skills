@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Kettle lakes form when a block of ice breaks off a retreating glacier and gets buried in sand and gravel. As the ice melts, the ground above it sinks and fills with water. The Wisconsin kettles are a few hundred metres across and up to 12 m deep. Each one is a lasting imprint of a process that ended thousands of years ago.

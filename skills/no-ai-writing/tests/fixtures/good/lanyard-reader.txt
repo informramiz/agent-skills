@@ -1,0 +1,3 @@
+<!-- channel: ticket -->
+<!-- status: PASS -->
+I swapped the lanyard reader at 11:20. The old one is in Bess's bottom drawer with a note on it.

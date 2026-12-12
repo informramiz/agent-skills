@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Before running a checksum comparison, confirm that both files were exported from the same revision. Save the checksum alongside each export so it can be checked later. This makes it easier to identify where a mismatch was introduced.

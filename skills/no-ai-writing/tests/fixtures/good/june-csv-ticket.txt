@@ -1,0 +1,2 @@
+<!-- channel: ticket -->
+Re-ran the June export. The CSV has 14 rows, not 12: two refunds from 3 June were filed under the wrong account. I moved them and regenerated the file. Row 9 still shows a negative total, which is right for a refund. Can you check it against the bank statement before I close this?

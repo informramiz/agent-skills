@@ -1,0 +1,4 @@
+<!-- channel: docs -->
+Paste this command into the terminal.
+
+    echo Delve deeper.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+We tried a quieter check-in at our first silent disco. No announcements, no shouting across the room. Just a table by the door where people could ask for what they needed. Sometimes the smallest change makes the biggest difference.

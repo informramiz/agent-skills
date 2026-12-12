@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+The rooftop apiary will be closed on Thursday while the frames are inspected. Thanks for your patience while the work is underway.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Sand cats leave shallow prints on loose dunes, and the pads of their feet are covered in dense fur that keeps them from sinking. Built for a world that rarely sits still, they hunt at night and shelter in burrows by day. Together, these adaptations make life in the open desert a little more manageable.

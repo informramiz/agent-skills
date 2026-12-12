@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: WARN -->
+Title: How a mechanical postal scale weighs a letter
+A closer look at the springs and levers inside a mechanical postal scale. From the first push on the tray to the final reading, every part has a role to play.

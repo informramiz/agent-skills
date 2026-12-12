@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+## Priming the pump
+Before you begin, make sure the tubing is seated on both barbs. Start the pump at its lowest speed and confirm that liquid is moving as expected. If it is, raise the speed one step at a time.

@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: Why snow squeaks under your boots
+That sound on a cold morning comes from tiny ice grains moving against each other. We compare fresh powder and packed snow so you can hear the difference.

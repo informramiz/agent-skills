@@ -1,0 +1,6 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Subject: Thursday’s piano tuning appointments
+Hi everyone,
+We’ve moved the Thursday tuning appointments to the west practice rooms. Please check the schedule before arriving and leave a few minutes to find the new room. Thanks for bearing with us while the east wing is being painted.

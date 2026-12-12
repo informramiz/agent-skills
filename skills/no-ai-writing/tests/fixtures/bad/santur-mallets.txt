@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+We left a box of spare santur mallets outside the practice room last week. By Friday it had turned into a swap. It's funny how quickly a small gesture can become something people look forward to.

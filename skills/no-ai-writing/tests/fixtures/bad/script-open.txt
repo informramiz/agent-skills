@@ -1,0 +1,5 @@
+<!-- expect: text-r2-script-open:FAIL, text-r2-79:FAIL, text-8:FAIL -->
+<!-- channel: script -->
+In today's video we are testing a pocket recorder. Without further ado, let's get to it.
+
+The first minute went fine. Then everything changed when the battery light came on.

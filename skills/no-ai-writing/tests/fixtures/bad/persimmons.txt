@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+The first persimmons of the season, in all their orange glory. A quiet celebration of the shorter days and slower mornings ahead.

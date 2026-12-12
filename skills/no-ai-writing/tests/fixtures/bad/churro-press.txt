@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Watch the end of this churro press. The dough comes out in a star, and those little ridges are where the oil gets to work. That’s where the crunch comes from.

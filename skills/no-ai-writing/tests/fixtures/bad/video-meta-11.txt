@@ -1,0 +1,6 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: What a Herschel wedge does to sunlight
+
+The bright spot on the back is easy to miss.

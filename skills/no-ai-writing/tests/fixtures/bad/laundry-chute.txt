@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+A laundry chute gives the upstairs landing a second life. But the real magic happens when the washing stops piling up where you have to look at it. One small change and the whole house feels lighter.

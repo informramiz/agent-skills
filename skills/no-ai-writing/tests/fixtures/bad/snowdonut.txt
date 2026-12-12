@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- status: PASS -->
+<!-- channel: article -->
+A snow donut begins with a small clump of snow and a gust of wind. As it rolls, it gathers a thin layer with each turn, often leaving a hollow center. The result looks surprisingly deliberate for something the weather made on its own.

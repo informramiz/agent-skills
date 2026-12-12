@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+That little hole in a padlock has a job. Water can get in around the shackle, and the hole gives it somewhere to drain. Without it, rain could sit inside the lock long after the weather clears.

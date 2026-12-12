@@ -1,0 +1,3 @@
+<!-- channel: ticket -->
+<!-- status: PASS -->
+@dana the sump pump kept running with no water in the pit. The float switch had slid down its rod and was stuck in the on position. I moved it back up, tightened the clamp and poured in a bucket to test it. The pump now cuts out at about 9 inches.

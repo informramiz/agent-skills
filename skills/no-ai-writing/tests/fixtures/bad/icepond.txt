@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- status: PASS -->
+<!-- channel: caption -->
+A small window into the world beneath the ice. These bubbles hold a record of a pond that was still moving as it froze.

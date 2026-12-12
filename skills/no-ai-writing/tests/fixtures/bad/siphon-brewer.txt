@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+At first glance, a siphon brewer looks more like lab equipment than something you'd use to make coffee. Heat pushes water into the upper chamber, where it mixes with the grounds. Once you remove the heat, the brewed coffee flows back down through the filter.

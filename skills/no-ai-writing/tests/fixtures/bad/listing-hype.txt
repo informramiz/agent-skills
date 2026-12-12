@@ -1,0 +1,8 @@
+<!-- expect: text-r2-listing-hype:FAIL, text-r2-90:WARN, text-44:WARN -->
+<!-- channel: listing -->
+Experience the ultimate phone stand for your desk.
+
+- Perfect for video calls
+- Perfect for reading recipes
+- Perfect for watching shows
+- Breathtaking build quality

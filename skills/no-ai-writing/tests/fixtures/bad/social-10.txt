@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+We took the old crokinole board out at lunch. By three, people from two floors had stopped to play. Funny how a board with a few round holes can change the way a room feels.

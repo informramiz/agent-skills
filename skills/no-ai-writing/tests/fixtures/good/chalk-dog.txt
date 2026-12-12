@@ -1,0 +1,3 @@
+<!-- channel: caption -->
+<!-- status: PASS -->
+Biscuit found the chalk box on the pavement and now has a blue nose.

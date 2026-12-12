@@ -1,0 +1,6 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Hi all,
+
+A quick note: the kiln is closed for maintenance until Thursday 12 March. Thanks for bearing with us while we get everything back up and running.

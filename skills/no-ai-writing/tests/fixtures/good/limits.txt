@@ -1,0 +1,6 @@
+<!-- channel: listing -->
+<!-- status: PASS -->
+Single bracket, 17 mm wide.
+- LOWER LIMIT: -12 °C
+- UPPER LIMIT: +55 °C
+- SUPPLY: 12 V

@@ -1,0 +1,2 @@
+<!-- channel: ticket -->
+The compressor in the back surgery trips the breaker about twice a day, usually after the second patient. I swapped the 16 A breaker for a 20 A one on Tuesday and it still tripped at 11:40. Can someone look at the wiring before Friday?

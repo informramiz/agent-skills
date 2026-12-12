@@ -1,0 +1,3 @@
+<!-- channel: script -->
+<!-- expect: text-8:FAIL, text-13:WARN, text-20:FAIL, text-r2-77:FAIL -->
+Want to know the secret to perfect sleep? Here's the thing: it's not about the mattress. It's about your routine. Let's dive in. First, keep a consistent schedule. Second, avoid screens before bed. Third, keep your room cool. Follow these tips and you'll wake up refreshed. Don't forget to like and subscribe!

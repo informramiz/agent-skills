@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Lava tubes form when the outside of a lava flow cools while molten rock keeps moving underneath. Once the flow drains away, it leaves an empty tunnel behind. These formations offer a glimpse into the processes that continue to shape volcanic landscapes.

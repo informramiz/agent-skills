@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Select the MIDI input you want to route, then assign it to the destination track. This gives you more control over which instruments respond to each device. Once the routing is in place, play a few notes to check that everything is working as expected.

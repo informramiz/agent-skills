@@ -1,0 +1,3 @@
+<!-- channel: docs -->
+<!-- status: PASS -->
+The preview wraps each line as an AI assistant can render it in chat. The PDF uses the page width instead.

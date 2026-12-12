@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: listing -->
+<!-- status: PASS -->
+A compact holder that keeps spare yo-yo strings ready to use. The sliding lid keeps the ends tucked away, while the shallow tray makes it easy to see what’s left. Slip it into your bag before you head out.

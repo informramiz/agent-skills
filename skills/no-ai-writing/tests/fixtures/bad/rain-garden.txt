@@ -1,0 +1,4 @@
+<!-- expect: text-r2-b3-diff:WARN -->
+<!-- channel: article -->
+<!-- status: WARN -->
+A rain garden gives stormwater somewhere to go. By collecting runoff from roofs and driveways, these shallow planted areas help reduce pressure on drains while supporting local wildlife. With a little planning, even a small yard can make a meaningful difference.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+A pinhole in a camera obscura does more than admit light. It turns the street outside into a moving picture, upside down and surprisingly sharp. The smaller the hole, the more detail comes through, up to a point.

@@ -1,0 +1,14 @@
+<!-- channel: email -->
+<!-- expect: text-7:FAIL, text-r2-filler:FAIL, text-r2-announce:FAIL, text-r2-offer:FAIL, text-r2-whether:FAIL -->
+Subject: Unlock Your Potential with Our Summer Sale! 🌞
+
+Hi there,
+
+We hope this email finds you well! Summer is here, and we're excited to share something special just for you. For a limited time, enjoy up to 40% off our best-selling products.
+
+Whether you're looking to refresh your wardrobe or treat yourself, we've got you covered. Don't miss out on this incredible opportunity!
+
+Shop now and discover the difference.
+
+Best regards,
+The Team

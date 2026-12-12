@@ -1,0 +1,3 @@
+<!-- channel: docs -->
+<!-- status: PASS -->
+On the first screen, select the printer named FRONT DESK. Don't select FRONT DESK OLD. It's still on the list, but we took it out in May.

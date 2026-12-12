@@ -1,0 +1,6 @@
+<!-- channel: listing -->
+<!-- status: PASS -->
+Old hose coupling, $3.
+- INLET: 1/2 in
+- OUTLET: 3/4 in
+- LENGTH: 2 in

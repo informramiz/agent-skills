@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+A closer look at a gila monster. The beaded scales, the pink and black bands and that slow, steady walk all come together in a pattern that’s hard to miss.

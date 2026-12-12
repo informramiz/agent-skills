@@ -1,0 +1,3 @@
+<!-- channel: docs -->
+<!-- status: PASS -->
+To compute the double factorial, enter 7!! in the formula field. The preview should show 105.

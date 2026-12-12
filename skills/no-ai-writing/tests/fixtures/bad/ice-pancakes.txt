@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Ice pancakes form when small pieces of ice bump into one another on moving water. Each collision rounds the edges a little more, creating the circular shapes you sometimes see drifting downstream.

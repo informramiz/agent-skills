@@ -1,0 +1,7 @@
+<!-- channel: listing -->
+<!-- expect: text-25:FAIL, text-r2-blurb:FAIL, text-r2-cta-buy:FAIL -->
+In a world where nothing is as it seems, one woman must confront her past to save her future.
+
+When Sarah Mitchell returns to her hometown, she never expects to uncover a secret that will change everything. As dark forces close in, she must navigate a web of lies, betrayal, and long-buried truths.
+
+A gripping, heart-pounding thriller that will keep you on the edge of your seat until the very last page. Perfect for fans of psychological suspense. Grab your copy today!

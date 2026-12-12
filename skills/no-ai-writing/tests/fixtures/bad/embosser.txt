@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+The braille embosser accepts one job at a time. This approach keeps the process predictable while giving operators a clear path to recover from an interrupted run.

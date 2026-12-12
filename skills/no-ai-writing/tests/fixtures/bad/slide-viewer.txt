@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: listing -->
+<!-- status: PASS -->
+This slide viewer runs on two AA batteries and takes standard 35 mm mounts. Slip a slide into the top slot and press down to light it up. The angled lens makes it comfortable to use at a desk.

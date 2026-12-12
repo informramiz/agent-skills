@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Set the observation window before you calibrate the star tracker. Choosing a window that includes several clear frames gives the tracker more points to work with and helps keep the calibration consistent across sessions. Once the window is set, save the profile so it can be reused later.

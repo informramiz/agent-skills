@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Seat the magnetostrictive probe against the witness mark before you zero it. That gives you a fixed starting point if you need to compare readings later.

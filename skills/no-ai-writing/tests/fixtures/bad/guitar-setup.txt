@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: PASS -->
+@maya the setup on the acoustic is done. I lowered the action to 2 mm at the 12th fret and cut a new nut slot for the B string. Let us know if you notice any remaining fret rattle and we can take another look.

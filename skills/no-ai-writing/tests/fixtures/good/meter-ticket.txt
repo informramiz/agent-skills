@@ -1,0 +1,3 @@
+<!-- channel: ticket -->
+<!-- status: WARN -->
+No heat, no water, just a red light on the meter. I took a photo at 7:12.

@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: What happens inside a worm bin
+A handful of bedding can tell you how a worm bin is doing. This video follows the changes you can see and smell as scraps turn into compost.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: WARN -->
+The parcel locker is now accepting pickup codes again. The issue was traced to a stale configuration that prevented the keypad from syncing after a restart. The new configuration is in place and the unit has been verified on site.

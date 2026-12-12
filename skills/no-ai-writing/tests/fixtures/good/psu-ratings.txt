@@ -1,0 +1,6 @@
+<!-- channel: listing -->
+<!-- status: PASS -->
+Used power supply. The plug is cracked.
+- AC INPUT: 100–240 V
+- DC OUTPUT: 12 V / 2 A
+- MAINS FREQ: 50/60 Hz

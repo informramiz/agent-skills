@@ -1,0 +1,3 @@
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The epigraph on page 39 is cut off in the PDF export. The last line, attributed to Rilke, is missing, and the page number shifts to 40.

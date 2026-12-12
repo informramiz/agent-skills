@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Bismuth crystals get their staircase shape as the outside edges grow faster than the center. The colors come from a thin oxide layer that forms as the metal cools. Together, these two processes give each crystal its distinctive appearance.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The ticket kiosk returns to the start screen after a contactless payment, but the receipt does not print. The transaction still appears in the payment log. Please check whether the receipt service is receiving the confirmation event.

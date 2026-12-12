@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+The last of the cardoons catching the evening light. A little bit of summer holding on.

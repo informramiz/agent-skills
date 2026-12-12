@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+The first frost on the allotment, turning every leaf into a tiny work of art. A quiet moment before the day begins.

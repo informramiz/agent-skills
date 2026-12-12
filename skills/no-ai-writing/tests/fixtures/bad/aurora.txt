@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Picture this: you're standing under an aurora, and the entire sky is moving. Here's the cool part. Those colors tell you which gases the solar particles hit.

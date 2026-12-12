@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Before you export the seismic traces, choose a time range that includes the event you want to review. Keep the original sample rate whenever possible. This preserves the detail in the recording and makes it easier to compare results across stations.

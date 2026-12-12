@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Trapdoor spiders spend most of their lives out of sight. Their burrows offer a useful reminder that some of the busiest places in nature look completely still from the surface.

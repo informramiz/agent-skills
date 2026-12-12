@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+A moment of calm at the wash station, with a few soft reflections on the water. Glaze buckets rinsed out Tuesday at 4 pm.

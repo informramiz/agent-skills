@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+I fitted a maple spile yesterday and spent ten minutes watching a single drop. It felt slow until I remembered how rarely I give anything ten minutes without asking it to be faster.

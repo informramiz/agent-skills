@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Before exporting a court transcript, check that the speaker labels are consistent throughout. If a name changes halfway through the file, update the earlier entries too. That way, anyone reviewing the export can follow the conversation without having to guess who is speaking.

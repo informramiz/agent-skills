@@ -1,0 +1,6 @@
+<!-- expect: text-46:FAIL -->
+<!-- channel: email -->
+Subject: Result from pathology
+Hi Nia,
+No malignancy was found. I hope this helps.
+Ruth

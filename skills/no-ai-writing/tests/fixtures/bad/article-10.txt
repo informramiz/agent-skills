@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+A yakhchal kept ice through the summer long before mechanical cooling. Its thick walls slowed the heat, while the sunken chamber kept the ice away from the warmest air. The shape above ground is only part of the design.

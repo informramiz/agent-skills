@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+The fog lifted just long enough for the lighthouse to show itself. Some mornings are worth getting up early for.

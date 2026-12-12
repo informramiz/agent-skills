@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: Where pneumatic mail went
+Follow a carrier from the moment it leaves the counter to the moment it reaches the sorting room. You'll see how air pressure moves the canister and why timing matters when several stations share the same tube.

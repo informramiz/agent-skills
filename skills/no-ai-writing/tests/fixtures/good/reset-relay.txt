@@ -1,0 +1,3 @@
+<!-- channel: docs -->
+<!-- status: PASS -->
+Press and hold RESET until the amber light goes out. The relay clicks twice. If it clicks a third time, check pin 6.

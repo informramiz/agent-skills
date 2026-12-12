@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How a fax machine reads a page
+A fax machine turns marks on paper into a signal it can send over a phone line. We follow one page from the scanner to the receiving printer and listen to the sounds the machines make as they connect.

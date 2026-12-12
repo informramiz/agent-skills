@@ -1,0 +1,3 @@
+<!-- channel: article -->
+<!-- status: PASS -->
+On the Sten 4 the feed roller sat 0.3 mm too high, so the sheets skated over it. I loosened the two side screws, dropped the roller until a strip of newspaper pulled through with light drag, and tightened them again. It has fed cleanly since Tuesday.

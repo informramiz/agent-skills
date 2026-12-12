@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Set the barcode verifier to the same symbology as the printed label. Save the scan report with the artwork file so the press operator can compare the measured grade with the approved proof.

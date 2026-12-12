@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+For a quartz crystal microbalance, record the baseline frequency before adding the sample. Once the reading settles, save it as a reference for comparing changes during the run.

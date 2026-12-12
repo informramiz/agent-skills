@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: WARN -->
+Second batch out of the lichen pot. There's something satisfying about watching a muted batch turn this rich shade of purple.

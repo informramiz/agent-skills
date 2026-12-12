@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+With their distinctive silhouettes and remarkable ability to survive in harsh conditions, baobabs have long captured the imagination. But their role in the landscape goes far beyond their appearance. For animals and people alike, the tree offers food, water, and shelter.

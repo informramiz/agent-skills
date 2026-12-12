@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Square watermelons start out round. As the fruit grows, a clear mold guides it into a shape that stacks neatly. The result is a familiar summer fruit with an unexpected twist.

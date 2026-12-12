@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+Our first curbside astronomy night started with one borrowed telescope. By the time we packed up, neighbors were taking turns pointing out what they could see. We’re doing it again next month, and there’s room for a few more chairs.

@@ -1,0 +1,3 @@
+<!-- channel: docs -->
+<!-- status: PASS -->
+If the chain skips under load, check the quick link first. Remove the link, flex each neighbouring roller, and replace any that stay stiff. Then refit the chain with a new quick link and spin the crank by hand.

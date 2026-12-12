@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Before archiving the embroidery files, group them by machine format. Keep a copy of the original design alongside the exported file so the two can be matched later. This helps prevent confusion when the same design is used on different machines.

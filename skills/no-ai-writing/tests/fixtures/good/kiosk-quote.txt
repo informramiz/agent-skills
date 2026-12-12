@@ -1,0 +1,4 @@
+<!-- expect: text-77b:WARN -->
+<!-- channel: ticket -->
+<!-- status: WARN -->
+The kiosk shows “Great question!” after every search, even when the box is empty. Steps: open Search, tap the box, tap Go. Seen on kiosks 2 and 5.

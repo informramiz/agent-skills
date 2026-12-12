@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+The first cup from my ibrik always goes a little cold while I wait for the grounds to settle. Some things are worth taking slow.

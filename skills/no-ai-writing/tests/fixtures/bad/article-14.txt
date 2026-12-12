@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Salt deposits form around battery vents when a cell leaks a little electrolyte and the moisture dries off. The white crust builds up layer by layer, and each layer traps a bit more of the next leak. Keeping an eye on the vents is a small habit that pays off over time.

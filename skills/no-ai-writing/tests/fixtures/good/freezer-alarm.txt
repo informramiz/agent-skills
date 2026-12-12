@@ -1,0 +1,3 @@
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The freezer alarm showed E7 at 5:16. Faisal heard the fan stop. The peas went into the chest freezer upstairs.

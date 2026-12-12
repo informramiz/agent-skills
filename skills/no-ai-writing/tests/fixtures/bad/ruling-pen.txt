@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Before swapping the nib on a ruling pen, wipe away any dried ink. Keep the adjustment screw loose until both blades sit evenly. This gives you more control over the width of the line.

@@ -1,0 +1,9 @@
+<!-- expect: by-eye -->
+<!-- status: PASS -->
+<!-- channel: email -->
+Hi Mina,
+
+Thanks for sending the draft otter survey schedule. The morning slots look good on our end. Could you confirm whether the north bank is still included? Once we have that detail, we can send the schedule to the volunteers.
+
+Best,
+Sam

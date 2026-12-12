@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Hold a tuning fork against the table and listen to what happens. The sound gets louder because the table gives those vibrations a larger surface to travel through. You're hearing the same note, just with a little more room to move.

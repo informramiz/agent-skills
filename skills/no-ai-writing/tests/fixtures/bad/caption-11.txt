@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+The first tray of smoke-fired beads came out grey and uneven. The kiln left its own little signature.

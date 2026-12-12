@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The print preview resets to portrait after a page-size change. The orientation selector still shows landscape, so the preview and the settings disagree. Update the preview when the new page size is applied and check that the exported file matches.

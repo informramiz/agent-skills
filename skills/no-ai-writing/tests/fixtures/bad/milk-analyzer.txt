@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: PASS -->
+@dana the milk analyzer drift may be a rinse issue. A longer rinse may give the sensor time to settle. After that, check whether the pause makes a difference to the readings.

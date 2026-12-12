@@ -1,0 +1,6 @@
+<!-- channel: listing -->
+<!-- status: PASS -->
+Used ballast. The studs are sound.
+- INPUT VOLTAGE: 230 VAC
+- CURRENT DRAW: 350 mA
+- LAMP POWER: 36 watts

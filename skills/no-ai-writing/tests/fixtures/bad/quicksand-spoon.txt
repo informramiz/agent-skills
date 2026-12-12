@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Picture a spoon standing upright in a bowl of quicksand. Pull slowly and it comes free. Yank it, and the grains grip the spoon as the water struggles to move back into the space it leaves behind.

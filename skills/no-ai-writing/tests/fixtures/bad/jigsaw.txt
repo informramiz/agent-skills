@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+We put a free jigsaw shelf in the bus shelter last month. Since then, neighbors have filled it with puzzles, spare pieces, and handwritten notes. It's been lovely to see how quickly a small idea can become part of a neighborhood's routine.

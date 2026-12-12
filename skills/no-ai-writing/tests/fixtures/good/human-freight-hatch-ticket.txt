@@ -1,0 +1,3 @@
+<!-- channel: ticket -->
+<!-- status: PASS -->
+Freight hatch on bay 3 stops at about 40 cm open and the drive trips with fault E14. It happens only when the load is above 80 kg. Reset clears it, then it repeats on the next cycle. Cable looks intact at the lower hinge.

@@ -1,0 +1,5 @@
+<!-- channel: article -->
+<!-- status: PASS -->
+Maria said: “Delve deeper.”
+
+[The gate is open today.](https://example.org)

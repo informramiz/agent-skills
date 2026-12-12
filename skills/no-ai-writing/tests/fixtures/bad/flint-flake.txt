@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+That little flake on the ground might not look like much. But pay attention to where it broke off. Once you see how the force travels through the stone, the shape of the finished tool starts to make sense.

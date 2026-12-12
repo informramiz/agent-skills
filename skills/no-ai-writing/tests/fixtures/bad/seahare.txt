@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Sea hares are easy to overlook. Their soft bodies blend into the rocks, while the folds along their backs give them an almost leaflike shape. Look closely at a patch of seaweed and you may find one grazing there.

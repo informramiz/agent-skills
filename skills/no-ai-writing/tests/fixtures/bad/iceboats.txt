@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How iceboats turn into the wind
+Watch a turn from the driver's seat and see what happens to the runners along the way. By the end, you'll have a clearer picture of what makes an iceboat feel so different.

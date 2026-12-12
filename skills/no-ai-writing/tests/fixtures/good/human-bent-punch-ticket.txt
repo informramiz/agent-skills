@@ -1,0 +1,3 @@
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The punch on station 3 has a bent tip. It leaves a half-moon dent in every ticket and the last 40 tickets of the roll are unreadable. I swapped in the spare and the dent is gone. The bent one is in the drawer under the till.

@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: Why a Sarrus Linkage Moves in a Straight Line
+The two hinges look like they should fight each other. Watch what happens when both start to fold.

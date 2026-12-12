@@ -1,0 +1,5 @@
+<!-- channel: caption -->
+<!-- expect: text-r2-cap2:FAIL, text-r2-emoji3:FAIL -->
+Sunday vibes ☀️ Nothing beats a slow morning with a good cup of coffee and great company. Taking a moment to slow down and appreciate the little things in life. Grateful for days like this 🤍 What's your perfect Sunday? Tell us below! 👇
+
+#sundayvibes #coffeelover #slowliving #gratitude #goodvibesonly

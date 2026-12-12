@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Watch the top of the spinning gyroscope. It looks like it should fall, but instead it traces a circle. That motion has a name: precession. And once you see what the weight is doing, the circle starts to make sense.

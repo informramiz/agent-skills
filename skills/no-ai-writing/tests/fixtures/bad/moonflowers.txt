@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+A little patience goes a long way when you're growing moonflowers. Once the sun sets, those tightly curled buds open into white blooms that seem to glow in the dark.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+Our instrument exchange started with a spare clarinet and a folding table. Now people bring cases they haven’t opened in years, and someone else gets to take home the sound they’ve been missing. The next exchange is on Saturday.

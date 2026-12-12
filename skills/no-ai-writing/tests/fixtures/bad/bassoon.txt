@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+A bassoon reed starts as a piece of cane. The player soaks it, then makes small adjustments to the blades to change how easily they vibrate. A tiny scrape can make a noticeable difference in how the next note starts.

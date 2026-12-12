@@ -1,0 +1,11 @@
+<!-- channel: social -->
+<!-- expect: text-13:FAIL, text-25:FAIL, text-r2-bait:FAIL, text-r2-thread:FAIL -->
+1/ Most people get productivity wrong. Here's what 10 years of building startups taught me about getting more done 🧵
+
+2/ Lesson 1: Focus is a superpower. In a world full of distractions, the ability to concentrate is your greatest asset.
+
+3/ Lesson 2: It's not about working harder, it's about working smarter. Prioritize ruthlessly.
+
+4/ Lesson 3: Consistency beats intensity. Small daily habits compound over time.
+
+5/ The bottom line? Success isn't a destination, it's a journey. Follow me for more insights! Like and retweet if this resonated 🚀

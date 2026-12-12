@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How a snow flea jumps
+A closer look at the tiny insects you might mistake for pepper on melting snow. We slow down the jump to show how a spring-like part of the body gets them off the ground.

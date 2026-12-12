@@ -1,0 +1,3 @@
+<!-- channel: article -->
+<!-- expect: text-40:WARN -->
+The bakery may possibly reopen on 14 March.

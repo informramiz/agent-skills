@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How a hagoromo chalk holder grips
+A loose stick looks like a small problem until it snaps halfway through a line. We open the holder to see what keeps the chalk in place.

@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How a wire drawplate works
+A closer look at how wire gets thinner one pass at a time. You’ll see how the holes guide the metal and why a little wax can make the next pull easier.

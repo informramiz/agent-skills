@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+I watched a farrier take one last pass with the rasp before setting the shoe. It took four seconds. I've been thinking about that all week.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+At our first spoon-carving meetup, three people brought the same hook knife and all three held it differently. We ended up learning more from passing the handles around than from the demonstration we’d planned.

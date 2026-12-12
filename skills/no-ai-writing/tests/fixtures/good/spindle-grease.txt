@@ -1,0 +1,3 @@
+<!-- channel: docs -->
+<!-- status: PASS -->
+Pump two shots of lithium grease into the spindle nipple every 40 hours. Wipe the nipple first, and stop pumping when the old grease shows at the seam.

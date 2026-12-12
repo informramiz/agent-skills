@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Use the witness mark on the torsion collar to check whether it has shifted. This small check helps prevent avoidable rework and gives the next technician a clear starting point.

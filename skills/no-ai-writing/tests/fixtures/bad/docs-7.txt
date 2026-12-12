@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Set `log_format` to `tsv`, then restart the guillotine counter. This keeps each shift’s records in the same format and makes it easier to compare totals later.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: listing -->
+<!-- status: PASS -->
+These ceramic cleats keep loose cables in place without drawing attention to the hardware. The low profile gives each run a tidy finish, while the open channel makes it easy to lift a cable out when you need to.

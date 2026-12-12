@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: Why old windows have wavy glass
+Those ripples are part of how the glass was made. We follow a sheet from the furnace to the window frame and compare it with a modern pane.

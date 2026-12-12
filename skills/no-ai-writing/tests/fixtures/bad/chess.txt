@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+What started as a few spare chess sets in the laundrette has grown into a weekly gathering. Some people stay for a single game, while others bring a friend and settle in for the evening. It's proof that a place to sit can be the start of something bigger.

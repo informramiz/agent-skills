@@ -1,0 +1,4 @@
+<!-- channel: script -->
+So this one's from Tuesday. I was on the 7:42 train, phone at 9%, and the Pixel just died. Not shut down, died. Held the power button for 30 seconds, nothing.
+
+Turns out it's a known bug with the March update. Google's issue tracker has 2,400 stars on it. The fix is boring: plug it in for ten minutes before you try anything. I'll show you the exact steps at 2:10, and then the fuse thing the support rep told me about, which I haven't been able to verify.

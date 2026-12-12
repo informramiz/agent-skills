@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Permafrost keeps more than soil frozen. It also stores the remains of plants and animals that would otherwise break down. As temperatures rise, that long pause begins to end, with consequences that reach well beyond the Arctic.

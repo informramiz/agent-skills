@@ -1,0 +1,3 @@
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The stairwell sensor on level 3 stopped reporting at 02:10. I swapped the battery and it came back at 02:25. Reading holds at 61% humidity.

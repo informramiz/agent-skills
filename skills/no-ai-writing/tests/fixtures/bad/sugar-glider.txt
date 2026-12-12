@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+Sugar glider mid-leap between two gum branches. A split second that makes the whole forest feel still.

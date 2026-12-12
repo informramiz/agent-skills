@@ -1,0 +1,3 @@
+<!-- channel: docs -->
+<!-- expect: text-r2-72:WARN -->
+It isn't a relay. It's a fuse. The 3 A spare is clipped to the inside of the panel.

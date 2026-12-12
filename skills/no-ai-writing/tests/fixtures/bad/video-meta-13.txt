@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Why does a swinging pendulum look like it moves in a circle? Wearing one dark lens, it does. We cover the delay in the eye, the plane of the swing and how to build the rig.

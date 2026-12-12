@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+We’re holding a paper-bridge contest at the youth club on Saturday. Bring a teammate, see how much weight your bridge can carry, and stick around to find out which designs hold up.

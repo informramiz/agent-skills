@@ -1,0 +1,2 @@
+<!-- channel: docs -->
+Set robust to true for the fit. The seam is open; if you need a seamless join, overlap the ends by 3 mm.

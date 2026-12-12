@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Set `dwell_ticks` to 18 on the pneumatic tube diverter. This gives the carrier enough time to clear the fork before the gate swings back.

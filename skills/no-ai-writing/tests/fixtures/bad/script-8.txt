@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+At first glance, a spiny mouse looks like any other mouse. But look a little closer and you'll notice something unusual about its tail. The skin can tear away, leaving a predator with a mouthful of fur and the mouse with a chance to escape.

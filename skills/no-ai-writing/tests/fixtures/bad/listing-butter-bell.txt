@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: listing -->
+<!-- status: PASS -->
+This ceramic butter bell brings a touch of everyday charm to your kitchen. Its compact shape fits neatly on the counter, keeping butter soft and ready whenever you need it.

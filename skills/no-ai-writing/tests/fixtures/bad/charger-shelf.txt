@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+Our neighborhood now has a place to leave spare phone chargers and pick one up when you need it. The charger shelf started with a single box at the fire station. A few weeks later, it already looks like something the whole street helped build.

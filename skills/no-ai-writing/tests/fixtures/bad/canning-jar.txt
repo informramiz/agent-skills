@@ -1,0 +1,4 @@
+<!-- expect: text-r2-b3-teaser:WARN, text-density:FAIL -->
+<!-- channel: script -->
+<!-- status: FAIL -->
+That little metal ring on a canning jar does more than you might think. As the jar cools, the lid pulls down and forms a seal. So the next time you hear that little pop, you'll know exactly what's happening.

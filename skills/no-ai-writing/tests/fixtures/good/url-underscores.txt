@@ -1,0 +1,2 @@
+<!-- channel: email -->
+The map is at https://example.org/_maps_/ward_6/ today.

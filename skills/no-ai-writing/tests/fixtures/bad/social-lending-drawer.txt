@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+We finally put a lending drawer in the apartment lobby. The small win? Neighbors can borrow a hex key without buying a whole set. Sometimes the simplest ideas make the biggest difference.

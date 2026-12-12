@@ -1,0 +1,5 @@
+<!-- expect: text-19:FAIL, text-r2-89:FAIL -->
+<!-- channel: caption -->
+New desk setup is done — cables hidden, lamp on the left.
+
+Thoughts?

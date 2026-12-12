@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+The neighborhood coat exchange is back this Saturday. Bring a coat you no longer wear or stop by to pick one up. The idea is simple: put the warm layers already in our closets back into circulation before the coldest weeks arrive.

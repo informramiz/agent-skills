@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+To reset the piezo igniter counter, open the service menu and select Reset Count. This will clear the stored total and allow the controller to begin tracking ignition attempts from zero.

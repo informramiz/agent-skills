@@ -1,0 +1,8 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Subject: Saturday’s handbell pickup
+Hi all,
+The handbells will be ready for pickup Saturday morning. Please bring a bag and stop by the side entrance between 9 and 11. Thanks for making time to collect them before practice.
+Best,
+Mira

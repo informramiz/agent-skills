@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+A compass points toward magnetic north, which can sit several degrees away from the north printed on your map. That gap changes depending on where you are. Once you know how much to adjust for it, the same compass can put you back on the right trail.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Lightning inside an ash plume starts when colliding particles pick up opposite charges. Small grains gather negative charge and larger ones positive, and the plume separates them until the air breaks down. It's a striking reminder of just how much can happen inside a single cloud of ash.

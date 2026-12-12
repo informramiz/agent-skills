@@ -1,0 +1,2 @@
+<!-- channel: docs -->
+Run `AUDIT_INSERT_ROW` after the import. It writes the event ID to column 6.

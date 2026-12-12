@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+That little dimple on the bottom of a vintage glass bottle has a name: the punt. There's no single explanation for why it's there. A feature that started with the way bottles were made ended up sticking around long after the tools changed.

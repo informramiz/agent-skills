@@ -1,0 +1,3 @@
+<!-- channel: docs -->
+<!-- status: PASS -->
+Use the double factorial 9!! for the odd factors from 1 to 9. The test expects 945.

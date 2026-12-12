@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+Salt crystals along the edge of a tidal pool, catching the last light as the water pulls away. For a moment, the shoreline looks dusted with sugar.

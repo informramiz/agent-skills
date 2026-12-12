@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+We took a box of broken pitot tubes to the trade school on Friday. By lunch, students who had barely spoken were comparing which ones still held pressure. A good project gives people a reason to listen to each other.

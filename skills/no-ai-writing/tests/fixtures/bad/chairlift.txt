@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How a chairlift grips the cable
+A chair comes through the terminal at walking speed, then leaves much faster. The camera follows the grip through one pass so you can see where the cable lets go and how it catches again.

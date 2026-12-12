@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+In a dry-stacked ice cellar, every layer has a job. The stone holds back the earth, the sawdust slows the thaw, and the drain gives meltwater somewhere to go. Together, they show how a building can do the work of a machine.

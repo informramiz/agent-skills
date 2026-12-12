@@ -1,0 +1,7 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Hi Rae,
+I wanted to check in about the window film installation. Tuesday and Thursday both work on our end, and we can adjust the timing to minimize disruption. If either day looks good, I can get it on the calendar.
+Best,
+Leena

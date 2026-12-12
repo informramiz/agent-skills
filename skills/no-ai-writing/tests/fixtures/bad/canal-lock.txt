@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How a canal lock works
+A boat can climb several metres without ever leaving the water. Watch the gates, paddles and chamber work together to raise a narrowboat, and find out what happens when the water levels on either side match.

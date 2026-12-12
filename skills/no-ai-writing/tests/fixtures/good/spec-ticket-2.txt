@@ -1,0 +1,3 @@
+<!-- channel: ticket -->
+<!-- status: PASS -->
+Dispatch 4471: the truck for Dock 6 left at 07:40 with 12 pallets. Driver Aziz called at 09:15 to say the ramp at Hale Street was closed, so he is rerouting through Pier Road. New arrival: about 10:30.

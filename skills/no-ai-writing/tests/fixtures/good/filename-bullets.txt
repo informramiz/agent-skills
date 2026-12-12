@@ -1,0 +1,7 @@
+<!-- channel: docs -->
+<!-- status: WARN -->
+The readings are in the files below.
+
+- **Inlet:** `inlet-17.csv`
+- **Outlet:** `outlet-18.csv`
+- **Ambient:** `ambient-19.csv`

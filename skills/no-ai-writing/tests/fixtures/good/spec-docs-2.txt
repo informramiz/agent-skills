@@ -1,0 +1,3 @@
+<!-- channel: docs -->
+<!-- status: PASS -->
+Set the oven to 180 °C and the probe alarm to 72 °C. Press Temp twice to switch between the two. If the display shows E4, the probe is not seated; push it in until it clicks.

@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Hi Tara,
+I'm checking in about the tactile library map proof. If you have a chance to send your notes this week, we can keep the print run on schedule. Thanks for taking the time to look it over.

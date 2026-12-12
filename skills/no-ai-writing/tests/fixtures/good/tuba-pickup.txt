@@ -1,0 +1,5 @@
+<!-- channel: email -->
+<!-- status: PASS -->
+Subject: Tuba pickup
+
+The tuba is ready. Pick it up from the back door of the music room on Thursday before 4 pm.

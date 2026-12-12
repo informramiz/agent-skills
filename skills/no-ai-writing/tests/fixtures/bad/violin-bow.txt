@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: Why violin bows use horsehair
+The sound starts with a detail most listeners never see. This episode follows a bow from the workbench to the rehearsal room and explains why a fresh ribbon of hair can change how it feels to play.

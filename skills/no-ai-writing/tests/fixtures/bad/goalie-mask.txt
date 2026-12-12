@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+A goalie’s mask can take a hit that would send most of us straight to the dentist. But the shape matters just as much as the material. A curved surface gives the puck somewhere to go, so less of that force ends up going straight back into the goalie’s face.

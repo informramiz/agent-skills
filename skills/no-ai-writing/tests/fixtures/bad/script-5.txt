@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+You'd think the little tube on a snorkel fountain pen is there to let air out. The answer is a little stranger. It reaches through the feed so the pen can draw ink without dipping the nib.

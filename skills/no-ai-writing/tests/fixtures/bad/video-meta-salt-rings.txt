@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: FAIL -->
+Title: Why Salt Leaves Rings on a Clay Pot
+From the first damp patch to the final white crust, we follow the path salt takes through clay. Along the way, you’ll see what changes when the pot dries from the inside out.

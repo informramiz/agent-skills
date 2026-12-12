@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+A municipal tree inventory gives cities a clearer picture of what grows along their streets. Recording each tree’s species, size, and condition helps crews plan maintenance while giving planners a starting point for future planting. Over time, the inventory can also show where shade is unevenly distributed.

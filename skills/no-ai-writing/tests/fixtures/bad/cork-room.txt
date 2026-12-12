@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Picture a room made entirely of cork. Every footstep sounds softer, and the walls feel warm to the touch. But what gives cork these properties? The answer lies in the millions of tiny air pockets packed into every piece.

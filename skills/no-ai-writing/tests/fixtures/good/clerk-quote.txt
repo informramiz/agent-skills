@@ -1,0 +1,3 @@
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The clerk at the counter quoted 40 minutes for the repair and then said the part was on back order. I have asked for the quote in writing.

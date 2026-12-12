@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+When a museum removes an object from its collection, the decision rarely ends at the storage-room door. It raises a larger question about what institutions owe the people who donated those objects and the communities that made them.

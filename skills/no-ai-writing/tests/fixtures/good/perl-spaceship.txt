@@ -1,0 +1,2 @@
+<!-- channel: docs -->
+The spaceship operator, `<=>`, returns -1, 0 or 1 depending on whether the left side is less than, equal to or greater than the right. Use it as the comparison in `sort` when you want numeric order.

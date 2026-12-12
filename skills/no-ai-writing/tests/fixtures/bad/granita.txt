@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+A spoonful of blueberry granita on a hot afternoon. The kind of dessert that makes you want to linger at the table a little longer.

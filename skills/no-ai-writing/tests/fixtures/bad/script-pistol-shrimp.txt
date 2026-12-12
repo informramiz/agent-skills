@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Watch what happens when the shrimp snaps its claw. A jet of water shoots out, a bubble forms and collapses, and the crab next to it stops moving. Quite a party trick for an animal the size of a thumb.

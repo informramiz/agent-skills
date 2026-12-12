@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: WARN -->
+Use the shutter release socket to trigger the camera without touching the body. This keeps the process straightforward and helps prevent blur from small movements.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Watch the gills on this axolotl. Those feathery stalks wave in the water even when the animal sits still. The occasional trip to the surface is for a gulp of air, and the gills pick up the rest of the oxygen from the tank.

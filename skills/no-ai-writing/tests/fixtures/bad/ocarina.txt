@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+The little hole in the side of an ocarina can change the sound more than you might expect. Cover it partway and the note starts to slide. That gives the player some room to shape the sound between notes.

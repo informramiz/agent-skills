@@ -1,0 +1,3 @@
+<!-- channel: article -->
+<!-- expect: text-5b:WARN -->
+The ink left an indelible mark on the cuff of my white shirt.

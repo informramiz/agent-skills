@@ -1,0 +1,3 @@
+<!-- channel: ticket -->
+<!-- status: PASS -->
+Freezer 2 tripped again at 03:10. The relay clicked twice and held for about a minute. I swapped it with the spare from shelf B and logged the old one; the coil reads 0 ohms.

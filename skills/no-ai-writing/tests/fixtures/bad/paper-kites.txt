@@ -1,0 +1,4 @@
+<!-- expect: text-r2-b3-remind:WARN -->
+<!-- channel: caption -->
+<!-- status: WARN -->
+A little color on a gray day. These paper kites are a reminder that sometimes the simplest things bring the most joy.

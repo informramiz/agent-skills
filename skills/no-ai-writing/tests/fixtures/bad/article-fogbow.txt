@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Fogbows form when light passes through tiny droplets suspended in fog. Their muted color gives them an almost ghostly appearance, turning a familiar weather event into something unexpectedly striking.

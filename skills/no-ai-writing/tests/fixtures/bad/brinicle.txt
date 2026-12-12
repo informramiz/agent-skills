@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+A brinicle forms where very cold, salty water sinks from sea ice into the water below. It is a striking example of how a simple process can shape an entire environment, from the seabed to the creatures that live on it.

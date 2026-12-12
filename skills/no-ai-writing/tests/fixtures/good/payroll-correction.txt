@@ -1,0 +1,3 @@
+<!-- channel: email -->
+<!-- status: PASS -->
+I paid you for 38 hours in March, but the sheet shows 41. The extra three hours will be in the April payroll on the 28th.

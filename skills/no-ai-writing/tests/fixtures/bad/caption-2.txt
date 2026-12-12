@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+A red enamel colander catching the last of the kitchen light. Some things get better with a few chips.

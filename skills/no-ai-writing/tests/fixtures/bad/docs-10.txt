@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Set `max_inflight` before enabling the CoAP queue. Start with 8, then raise the value in small increments while monitoring retries. This gives you room to adjust the queue as traffic patterns change.

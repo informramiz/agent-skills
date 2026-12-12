@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The issue appears to be related to how the braille label queue handles jobs after a restart. I’ve added a check to prevent the same job from being sent twice. Please retry the print and confirm that the output matches what you expected.

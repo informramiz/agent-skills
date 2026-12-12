@@ -1,0 +1,3 @@
+<!-- channel: docs -->
+<!-- status: PASS -->
+The two coordinates are (𝑥₁, 𝑦₂). Round each to 3 places.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+A glass sponge can spend centuries on the seabed, building a skeleton from silica drawn out of the water. The result is a delicate lattice that looks far too fragile for the deep ocean. Yet its shape helps it stand up to currents that never really stop.

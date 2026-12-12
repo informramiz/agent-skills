@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Set the refractometer on a level surface before zeroing it. Add enough distilled water to cover the prism, then close the plate and wait for the reading to settle. Zeroing with water gives later readings a consistent starting point.

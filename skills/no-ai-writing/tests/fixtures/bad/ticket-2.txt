@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The chladni plate controller now keeps the last frequency when the USB connection drops. The remaining work is to check what happens across a full power cycle so the next test can start from a consistent baseline.

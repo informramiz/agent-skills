@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+A meteorite can look surprisingly ordinary. The clues are usually small: a dark outer crust, a little more weight than expected, and a shape that tells part of the story. For a collector, that uncertainty is part of the appeal.

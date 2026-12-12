@@ -1,0 +1,4 @@
+<!-- channel: docs -->
+See [Name][field] for the column schema.
+
+[field]: /reference/name

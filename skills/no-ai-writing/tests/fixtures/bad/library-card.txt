@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+A library card can open doors even when you can't leave the house. Our home delivery volunteers bring books to neighbors who would otherwise struggle to make it to a branch. If you know someone who could use the service, pass the word along.

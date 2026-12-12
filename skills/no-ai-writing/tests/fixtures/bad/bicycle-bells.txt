@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+A box of old bicycle bells was all it took to get the neighborhood making music together. Some rang high, some rang low, and everyone found a place in the rhythm. Turns out, you don't need much to make a little noise together.

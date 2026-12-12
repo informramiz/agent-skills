@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Set the badge printer’s peel sensor to On before loading the new roll. Give the first label a moment to clear the slot before sending another job. That way, you can check the feed without wasting the rest of the roll.

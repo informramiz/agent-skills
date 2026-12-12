@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: WARN -->
+I spent my Tuesday sorting skee-ball lane tokens by year. Somewhere between the first tray and the last, I started to appreciate how much work goes into making a game feel effortless.

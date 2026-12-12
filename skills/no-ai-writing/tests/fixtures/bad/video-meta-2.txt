@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: Why This Slime Mold Takes the Long Way
+We put oat flakes on opposite sides of a dish and filmed what happened next. Watch the whole route take shape before we zoom in on the turns.

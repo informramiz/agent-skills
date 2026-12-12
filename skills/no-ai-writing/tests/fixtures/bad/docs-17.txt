@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Set the stereoplotter to read the left plate first. Once the crosshair settles, bring the right plate into view. Taking a moment to line them up here can save you from chasing a moving target later.

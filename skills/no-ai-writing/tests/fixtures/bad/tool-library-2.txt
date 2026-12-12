@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: WARN -->
+Our neighborhood tool library started with one borrowed drill. Today, it helps people repair what they own and try projects they might otherwise put off. Every return is another chance for someone to get started.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+Freshly burnished pyx lids drying by the window. A quiet moment between making and ritual.

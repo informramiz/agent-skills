@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Before rotating a signing key, make sure your application can recognize both the old and new keys. Once the new key is active, allow enough time for existing tokens to expire before removing the old one. This helps prevent unnecessary interruptions.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Hi Ines, the glass floats are packed and ready for collection. If that timing poses a problem, we can find an arrangement that works for you.

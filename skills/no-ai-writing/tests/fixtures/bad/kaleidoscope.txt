@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Watch what happens when I tilt the kaleidoscope. The pieces are the same, but the pattern shifts with every turn. The mirrors do the work of repeating what you see.

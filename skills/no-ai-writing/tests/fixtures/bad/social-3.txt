@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+Our first community shoeshine table had two brushes and a wobbly chair. By noon, people were bringing their own polish and pulling up seats for strangers. I left thinking about how easily a small invitation can turn into something shared.

@@ -1,0 +1,9 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Hi Priya,
+
+I wanted to follow up on the batch of agar slants. It would be helpful to know where things stand so we can plan the next round.
+
+Thanks,
+Matt

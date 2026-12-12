@@ -1,0 +1,3 @@
+<!-- channel: article -->
+<!-- expect: text-5b:WARN -->
+A cornerstone of the old school came loose during the flood. Bill found it in the ditch on Monday, with 1906 still legible.

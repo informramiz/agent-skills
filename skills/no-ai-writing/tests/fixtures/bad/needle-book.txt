@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: listing -->
+<!-- status: PASS -->
+Wool-felt needle book with six pockets and a brass snap. The felt holds each needle so it does not rust or snag, and the pockets keep sizes apart. A practical companion for everyday repairs. Closed size 9 x 6 cm; holds up to 24 needles.

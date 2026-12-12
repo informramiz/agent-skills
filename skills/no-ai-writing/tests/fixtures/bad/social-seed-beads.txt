@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+I used to think seed bead weaving was all about patience. Turns out it’s about the next row. There’s probably a lesson in there somewhere.

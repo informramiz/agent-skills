@@ -1,0 +1,2 @@
+<!-- channel: docs -->
+On the green terminal, press F6 twice. The first press opens the shift menu. The second prints the till total. Keep the slip with the cash bag.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Wait for the reading to settle before setting the zero point. This gives you a consistent starting point for the next set of measurements.

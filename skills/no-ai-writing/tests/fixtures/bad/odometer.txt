@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How a mechanical odometer rolls over
+We follow the movement from the drive cable to the numbered drums, showing what happens when one digit advances the next. You’ll also see why several wheels can turn at once.

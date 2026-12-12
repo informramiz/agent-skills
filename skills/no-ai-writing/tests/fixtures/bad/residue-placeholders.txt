@@ -1,0 +1,7 @@
+<!-- expect: text-55b:FAIL, text-55c:FAIL -->
+<!-- channel: article -->
+The bakery opens at nine [citation needed].
+
+TODO: add the opening hours.
+
+Lorem ipsum dolor sit amet.

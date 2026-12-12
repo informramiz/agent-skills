@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+A flywheel stores energy by spinning. The heavier the wheel and the faster it turns, the more energy it can hold. When the machine slows down, that stored energy helps keep everything moving at a steadier pace.

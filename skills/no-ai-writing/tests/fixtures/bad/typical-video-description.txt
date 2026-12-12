@@ -1,0 +1,13 @@
+<!-- channel: video-meta -->
+<!-- expect: text-8:FAIL, text-r2-filler:FAIL, text-r2-offer:FAIL, text-r2-whether:FAIL -->
+In this video, we dive into the Pixel 10 and explore everything you need to know about its camera, battery life, and performance. Whether you're considering upgrading or just curious, this comprehensive review has you covered.
+
+🔔 Subscribe for more tech content!
+👍 Like this video if you found it helpful!
+
+Timestamps:
+0:00 Intro
+1:20 Design
+3:45 Camera
+
+#Pixel10 #TechReview #Android #Google

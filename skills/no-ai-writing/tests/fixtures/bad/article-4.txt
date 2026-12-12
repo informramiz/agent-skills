@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+A qanat can carry water for miles without a pump. Its gentle slope does the work, while the shafts above tell you where generations of diggers stopped to clear the rubble.

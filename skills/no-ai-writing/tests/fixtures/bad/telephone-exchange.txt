@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: Why did telephone exchanges use relays?
+Follow a call through a mechanical telephone exchange, from the first dial click to the moment the receiver rings. The close-up footage shows how each movement triggers the next.

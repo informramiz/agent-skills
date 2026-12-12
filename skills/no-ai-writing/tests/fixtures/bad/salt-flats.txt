@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Across the salt flats, survey crews work in pairs so one person can watch the horizon while the other checks the instruments. The work rewards patience. A reading is useful only if the crew can return to the same spot and take it again.

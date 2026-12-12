@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+Last winter, three of us tried log rolling for the first time. We spent more time in the water than on the log. By the end of the session we were calling out tips to each other, which turned out to be half the fun.

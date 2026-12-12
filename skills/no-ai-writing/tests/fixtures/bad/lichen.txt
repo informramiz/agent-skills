@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+Our first lichen walk ended with everyone looking at the same fence post. We’d passed it on the way in without a second glance. Funny how much is hiding in the places we think we already know.

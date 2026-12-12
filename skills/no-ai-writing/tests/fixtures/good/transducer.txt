@@ -1,0 +1,3 @@
+<!-- channel: docs -->
+<!-- status: WARN -->
+Mount the transducer with the cable facing down. The housing is robust enough for outdoor use, but keep the connector dry. Tighten the two clamp bolts to 4 Nm.

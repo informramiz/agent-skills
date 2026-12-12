@@ -1,0 +1,7 @@
+<!-- expect: text-r2-82:FAIL, text-r2-89:FAIL, text-r2-77:FAIL -->
+<!-- channel: social -->
+Ever wondered why your Wi-Fi drops at 9 pm?
+
+Most people don't know the router restarts itself on a schedule.
+
+Agree?

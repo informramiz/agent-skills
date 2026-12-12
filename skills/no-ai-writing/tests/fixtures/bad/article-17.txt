@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+A kistvaen can look like four slabs with a lid. Spend a little time with one, though, and the way the stones fit starts to feel deliberate. The joins give us a small glimpse of the care that went into building it.

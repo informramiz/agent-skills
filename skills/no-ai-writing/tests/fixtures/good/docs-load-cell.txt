@@ -1,0 +1,3 @@
+<!-- channel: docs -->
+<!-- status: PASS -->
+Type the number shown on the load cell. For example, set the threshold to 3 * 4 kN if the plate has four feet.

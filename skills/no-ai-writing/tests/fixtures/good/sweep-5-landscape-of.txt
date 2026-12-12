@@ -1,0 +1,3 @@
+<!-- channel: article -->
+<!-- expect: text-5b:WARN -->
+The tide gauge sits in the landscape of dunes behind the 1950s lifeboat shed.

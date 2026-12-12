@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Here’s something you might have missed about a horseshoe magnet. Everyone looks at the curve, but the real story is happening at the tips.

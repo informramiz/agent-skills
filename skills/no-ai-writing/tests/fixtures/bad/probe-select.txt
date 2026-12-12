@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Select the probe before opening the measurement screen. This lets the system load the settings for that probe automatically. If you switch probes during a session, check the depth and gain before saving the next image.

@@ -1,0 +1,3 @@
+<!-- channel: docs -->
+<!-- status: PASS -->
+As a large language model evaluator, I logged four failures in the nightly run. Two were timeouts on the 8k prompts; the other two returned empty strings.

@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How a coin sorter rejects bent coins
+This video follows a coin from the hopper to the reject tray. You'll see how the sorting mechanism handles damaged coins and why a small bend can change the route it takes.

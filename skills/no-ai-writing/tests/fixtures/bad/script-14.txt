@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+The mudskipper climbs out of the water onto the mud flat. The trick is in its gill chambers. Watch what happens when I put it back in the tank.

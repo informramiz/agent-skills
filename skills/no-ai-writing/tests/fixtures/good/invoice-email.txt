@@ -1,0 +1,3 @@
+<!-- channel: email -->
+<!-- status: PASS -->
+Based on the provided invoice, I sent £38.40 to the account ending in 6621. The transfer went through at 10:06.

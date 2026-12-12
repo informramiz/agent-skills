@@ -1,0 +1,8 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Subject: Friday costume fittings
+Hi everyone,
+Friday's fittings will start 30 minutes later than planned. Please keep the same order and check in at the wardrobe desk when you arrive. Thanks for helping us make the most of the time we have together.
+Best,
+Wardrobe

@@ -1,0 +1,3 @@
+<!-- channel: article -->
+<!-- expect: text-5b:WARN -->
+A beacon of red light blinked on the mast all night.

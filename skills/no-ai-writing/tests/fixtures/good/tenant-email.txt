@@ -1,0 +1,3 @@
+<!-- channel: email -->
+<!-- status: WARN -->
+Can you confirm whether you're a tenant or a landlord? I need to send the right form for flat 4.

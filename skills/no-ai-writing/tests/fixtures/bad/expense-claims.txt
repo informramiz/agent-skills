@@ -1,0 +1,7 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Subject: Expense claims for the June trip
+Hi team,
+Please submit your expense claims by Friday so we can process them before the end of the month. If you’re waiting on a receipt, send through the rest of your claim in the meantime.
+Thanks for your help!

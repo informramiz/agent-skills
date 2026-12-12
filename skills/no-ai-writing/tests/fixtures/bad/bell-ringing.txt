@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Before importing the bell-ringing schedule, check that each row includes a tower name and a start time. The importer uses those fields to group sessions. If a row is missing either value, correct it in the original spreadsheet and upload the file again.

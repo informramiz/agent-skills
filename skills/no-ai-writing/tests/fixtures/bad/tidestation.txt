@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- status: PASS -->
+<!-- channel: docs -->
+To register a new tide station, enter its station ID and select a vertical datum. The datum gives the readings a consistent reference point. If you change it later, existing records keep their original values, so check the setting before you start an import.

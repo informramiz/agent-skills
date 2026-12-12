@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+We thought a tool swap would be about clearing out our sheds. What stayed with us was how quickly someone else's spare became the thing a neighbor had been looking for.

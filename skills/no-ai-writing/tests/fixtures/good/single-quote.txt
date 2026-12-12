@@ -1,0 +1,5 @@
+<!-- channel: article -->
+<!-- status: PASS -->
+Maria said: 'Delve deeper into the ledger.'
+
+The board voted at noon to open the 2019 books to the public.

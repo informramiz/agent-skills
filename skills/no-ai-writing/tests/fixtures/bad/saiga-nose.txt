@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: The saiga nose
+Explore how the saiga antelope nose filters dust in summer and warms air in winter. The same feature does a different job in each season. Filmed on the Kalmyk steppe in 2024.

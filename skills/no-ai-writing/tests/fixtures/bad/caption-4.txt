@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+Three bicycle reflectors drying on the radiator. Even the smallest repairs can change how a ride feels.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+Flour on the counter, crumbs on the cutting board, and that first slice still warm. Some mornings are worth slowing down for.

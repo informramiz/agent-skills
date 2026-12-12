@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+Morning light on the rollers of a laundry wringer. Even the smallest details can change how we see a familiar object.

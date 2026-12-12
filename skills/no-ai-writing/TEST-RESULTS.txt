@@ -1,0 +1,101 @@
+macOS. Command, date and output of the final run on the final tree. <skill> is the skill folder.
+
+== Date ==
+
+2026-12-12
+
+== Command ==
+
+$ cd <skill> && node tests/run.mjs        (exit 0 on Node v22.22.2, v24.23.0 and v26.13.1)
+
+== Counts, from that run (identical on all three Node versions) ==
+
+TEST PASS  (1658 checks passed, 0 problems; 2351 fixture, doc and example runs; 167 rules)
+
+fixtures run:      bad 616, good 365, overcorrected 2, invisible 52
+rules:             167 (ids unique, regexes compile, levels valid, each has a BAN-LIST.md row)
+CLI cases:         3362/3362 passed (tests/cli-cases.mjs, exit code and rule@line findings)
+not ok lines:      0
+run time:          375 s on Node 22.22.2, 321 s on Node 24.23.0, 532 s on Node 26.13.1 (one after another, same machine)
+
+What the runner covers: the rule list itself; every fixture in tests/fixtures (bad must FAIL on the named rules, or stay at its pinned status when it records a by-eye tell; good must not FAIL; over-corrected must warn on rhythm); one-sentence tests per rule and branch; mutation checks that disable each rule, channel override, severity hook, escalation and head pattern in turn and require a test to notice; CLI cases (exit codes, --json, HTML and subtitle conversion, source lines, markers, fences, quotes, entity decoding); the invisible-character fixtures and strip-invisible.mjs; the examples shown in README.md; and this skill's own docs through the gate (docs run with --allow-exempt because they quote tells in marker blocks).
+
+== Selected lines of the run ==
+(The "PASS (n warn)" counts in this block come from the runner's own doc check, which scans each doc in the default article channel. The docs-channel counts further down differ because that channel has other warn levels.)
+
+ok      167 rules compile, ids unique, levels valid
+ok      SKILL.md: PASS (2 warn)
+ok      README.md: PASS (3 warn)
+ok      by-eye.md: PASS (9 warn)
+ok      WRITE-HUMAN.md: PASS (19 warn)
+ok      BAN-LIST.md: PASS (16 warn)
+MUTATION 167/167
+CHANNEL MUTATION 51/51
+LV MUTATION 3/3
+ESCALATE MUTATION 2/2
+HEAD MUTATION 4/4
+HITLV MUTATION 16/16
+ok      cli-cases.mjs: every case asserts (3362/3362 passed)
+CLI-CASES 3362/3362
+ok      examples/fail-article.md: exit 1, 6 fail, 3 warn
+ok      examples/pass-article.md: exit 0, no findings
+ok      examples/zero-width.txt: exit 1, 1 fail, 2 warn
+ok      strip-invisible removes 3 characters and the result passes
+ok      SKILL.md: frontmatter has name and description
+
+== Timing (node tests/timing.mjs, run after the suites on the same tree) ==
+
+Each case fails above 1 s (5 s for the 1 MB structural shapes). Cases: rule 38385, scan 3429, cli 1445.
+
+Node 26.13.1: TIMING PASS, 589 s wall time.
+  slowest rule:  43 ms   rule 56 | unit "?utm_source="
+  slowest scan:  594 ms  scan docs | unit "\n\n"
+  slowest cli:   913 ms  check.mjs shape | 1 MB open paragraph, many inline elements, then paragraphs
+
+Node 22.22.2: TIMING FAIL (1 problem), 800 s wall time, load average about 4.6 from other work on the machine.
+  slowest rule:  134 ms  rule r2-emoji3 | a + run of an emoji + y
+  slowest scan:  597 ms  scan ticket | run "\n"
+  over limit:    1075 ms check.mjs .quoted.md | unit "\n\n" (200 KB)
+Node 22.22.2, cli layer rerun (node tests/timing.mjs cli): TIMING PASS, 318 s, load average about 3.7.
+  slowest cli:   1552 ms check.mjs shape | 1 MB open paragraph, many inline elements, then paragraphs (5 s limit)
+  slowest 200 KB case: 993 ms check.mjs .folded.md | a + run "\n" + y
+
+== Docs through the gate, docs channel (node check.mjs <doc> --channel docs --allow-exempt) ==
+
+$ node check.mjs README.md --channel docs --allow-exempt
+NO-AI-WRITING: PASS  (1 files, 0 fail, 2 warn)   [exit 0]   (WARN lines left out)
+
+$ node check.mjs SKILL.md --channel docs --allow-exempt
+NO-AI-WRITING: PASS  (1 files, 0 fail, 1 warn)   [exit 0]   (WARN lines left out)
+
+$ node check.mjs WRITE-HUMAN.md --channel docs --allow-exempt
+NO-AI-WRITING: PASS  (1 files, 0 fail, 19 warn)   [exit 0]   (WARN lines left out)
+
+$ node check.mjs by-eye.md --channel docs --allow-exempt
+NO-AI-WRITING: PASS  (1 files, 0 fail, 7 warn)   [exit 0]   (WARN lines left out)
+
+$ node check.mjs BAN-LIST.md --channel docs --allow-exempt
+NO-AI-WRITING: PASS  (1 files, 0 fail, 15 warn)   [exit 0]   (WARN lines left out)
+
+$ node check.mjs CREDITS.md --channel docs --allow-exempt
+NO-AI-WRITING: PASS  (1 files, 0 fail, 6 warn)   [exit 0]   (WARN lines left out)
+
+The repository's root README.md (0 warn) and root CREDITS.md (1 warn) also pass with the same flags.
+
+== Also covered ==
+
+Invisible and bidi characters are reported in code fences, inline code, HTML comments, script, style, pre, code, indented .txt lines and --code-only input, and strip-invisible removes them there (21 cases, each checked with the checker and the stripper). Capped reports through a slow pipe keep every byte (six files with 24,000 FAIL and 18 WARN findings; 5,000 shown and 19,018 omitted under the 1,000-per-file and 5,000-per-run caps, all four totals checked in text and --json; plus strip-invisible on a 3 MB file). Repeated Setext underlines, unterminated anchors, unclosed and closed speech quotes, repeated tracking keys, stray backticks and many link definitions run in about linear time (200 KB and 1.6 MB). Also covered: a meta description in HTML, Unicode hyphens, .markdown frontmatter, an unclosed fence in an email, and a comment opener or script tag inside a quoted HTML attribute.
+
+== Claims in README.md and SKILL.md ==
+
+tests/run.mjs and tests/cli-cases.mjs exercise the flags, exit codes, channels, platform labels, strip-invisible behaviour and limits stated in README.md and SKILL.md: exit codes 0/1/2, --json fields, --stdin, --allow-exempt, --code-only, the nine channels, .srt/.vtt/.ass defaulting to script, frontmatter handling, per-post emoji counting for the seven platform labels, strip-invisible keeping line endings and exempt classes. The README examples are run by tests/run.mjs (examples/ block): exit codes, summary counts and the strip result, not the exact quoted text or line of each finding.
+
+Output cap: a 5,242,880-byte file, "ok " followed by 5,242,877 U+0001 characters (made with node -e 'require("fs").writeFileSync("c.txt","ok "+"\x01".repeat(5242877))', then node check.mjs c.txt), has 5,242,877 findings. It prints 1000 findings, one "... 5241877 more findings not shown" line and the true summary "NO-AI-WRITING: FAIL  (1 files, 5242877 fail, 0 warn)", exits 1 in about 3 seconds; with --json it prints valid JSON with 1000 findings and "omitted": 5241877. Six files of 4,000 FAIL and 3 WARN findings each print 5,000 findings (per-run cap) and report the other 19,018 as omitted.
+
+WebVTT: a cue timing line directly after the WEBVTT line (or after header text on that line) is read as the first cue, as the WebVTT parsing algorithm does; header lines such as "Kind: captions" are not dialogue. An .srt cue with no index, or with no blank line before it, is scanned.
+
+Direction marks are judged on the nearest letters of the line, skipping neutrals, in one linear pass; U+180E between Mongolian letters is kept; strip-invisible reads a UTF-8 BOM like the checker and keeps it in the output; the temporary file name is short. Tests cover each, plus timing runs (limits 1 to 4 s) on 34,000 and 533,000 direction marks, repeated RTL/Latin text, 3 to 5 MB of <svg>/<math> openers and closers, footnote and definition rows, and a 2.5 MB run of "[" before "]: x", in both tools.
+
+== Not run ==
+
+"claude plugin validate ." and the Claude Code plugin install from the GitHub repository are not part of this record.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+At low tide, the mud around a mangrove tree can look almost lifeless. But just below the surface, a network of roots is holding the shoreline in place. That hidden work becomes especially important when a storm pushes water inland.

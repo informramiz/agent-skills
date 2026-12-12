@@ -1,0 +1,3 @@
+<!-- channel: docs -->
+<!-- status: PASS -->
+Input the six-digit code before the light goes green. If you miss it, press 0 and wait for two short beeps.

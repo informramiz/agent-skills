@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Pull the radar cart along the marked lines at a steady walking pace and keep the antenna flat against the ground. This keeps the readings consistent and makes it easier to compare each pass later.

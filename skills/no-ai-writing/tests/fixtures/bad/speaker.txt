@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Picture a sheet of paper hanging over a speaker. The neat part is that the paper shows you the bass: salt on its surface jumps into patterns as the tone changes.

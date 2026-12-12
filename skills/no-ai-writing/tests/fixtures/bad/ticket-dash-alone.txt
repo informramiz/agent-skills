@@ -1,0 +1,5 @@
+<!-- expect: text-19:FAIL -->
+<!-- channel: ticket -->
+Pump 3 held at 8 psi.
+—
+I left the gauge beside the panel.

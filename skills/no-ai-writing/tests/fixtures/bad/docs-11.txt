@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Set the mandrel offset before exporting the bend schedule. The setting travels with the job, so the next operator can pick up where you left off.

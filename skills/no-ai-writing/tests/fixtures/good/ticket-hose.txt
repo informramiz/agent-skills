@@ -1,0 +1,2 @@
+<!-- channel: ticket -->
+I moved the return hose to port 3. The leak stopped at 14:10, but there’s still a wet patch under the tray.

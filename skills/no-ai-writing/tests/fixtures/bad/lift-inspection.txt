@@ -1,0 +1,7 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Hi Elin,
+The lift inspection has moved to Thursday morning. We’ll keep the south stairwell open during the appointment and share any changes once the inspector has confirmed the timing.
+Thanks for your patience,
+Hollis

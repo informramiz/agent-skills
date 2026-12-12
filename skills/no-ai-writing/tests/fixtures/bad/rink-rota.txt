@@ -1,0 +1,7 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Hi Laura,
+I wanted to check in about the rink rota for next month. It would be great to get everyone’s availability before we put the schedule together. If Tuesday is still a good day for your group, I can hold that slot for now.
+Thanks,
+Ben

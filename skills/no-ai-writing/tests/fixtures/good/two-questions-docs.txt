@@ -1,0 +1,4 @@
+<!-- channel: docs -->
+<!-- status: PASS -->
+What makes you think this is a seal leak? Take the cover off and check the gasket.
+What makes you think it is the pump? Check the fuse before you order a replacement.

@@ -1,0 +1,4 @@
+<!-- channel: email -->
+<!-- status: PASS -->
+Subject: Cooker collection
+    # 7 is mine. Please leave it by the back door.

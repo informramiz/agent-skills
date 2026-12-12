@@ -1,0 +1,3 @@
+<!-- channel: article -->
+<!-- expect: text-13:WARN -->
+This isn’t just a cable. It’s the original 1998 harness. Mo found it behind the radiator after he took the grille off.

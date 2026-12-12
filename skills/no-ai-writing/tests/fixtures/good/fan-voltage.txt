@@ -1,0 +1,3 @@
+<!-- channel: docs -->
+<!-- status: PASS -->
+Unplug the fan and touch the meter probes to the two terminals on the motor plug. A healthy supply reads 11.8 to 12.4 V. If it reads under 11 V, check the connector at the board before you replace the fan.

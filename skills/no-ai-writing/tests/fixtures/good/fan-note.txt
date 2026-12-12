@@ -1,0 +1,3 @@
+<!-- channel: ticket -->
+<!-- status: WARN -->
+The replacement fan arrived at 11. It’s worth noting the blue lead goes to pin 4 on this batch.

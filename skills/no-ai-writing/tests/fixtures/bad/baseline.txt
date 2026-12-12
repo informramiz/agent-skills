@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Select the target enclosure before running the alignment routine. Once the sensor has settled, save its readings as the new baseline. Keeping the previous baseline on hand makes it easier to track changes between checks.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+When you think of a robot in the ocean, you probably picture a propeller and a loud motor. An underwater glider has neither. It changes its buoyancy, sinks, and slides forward on its wings, then does the reverse to climb.

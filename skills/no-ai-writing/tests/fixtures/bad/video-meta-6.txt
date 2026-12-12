@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How a fog bell rings without a keeper
+A weight drops, a lever turns, and the bay hears a bell. Follow one cycle of the striking gear to see what the mechanism can tell us about the harbor.

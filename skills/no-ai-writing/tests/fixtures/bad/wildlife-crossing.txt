@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: WARN -->
+The first visitor at the wildlife crossing this morning. There’s something satisfying about seeing a muddy paw print turn into a face on camera.

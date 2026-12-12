@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+When replacing the greenhouse vent motor, label the leads before disconnecting them. Once the new motor is in place, run the vent through a full cycle to confirm that both limit switches respond as expected.

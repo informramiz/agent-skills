@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+Romanesco at the Saturday market, every bud a smaller copy of the whole head. Nature has a way of making the ordinary extraordinary.

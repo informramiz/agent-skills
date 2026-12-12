@@ -1,0 +1,3 @@
+<!-- channel: email -->
+<!-- status: PASS -->
+Hi Tom, the lab scale drifted by 0.4 g over the weekend. I checked it against the 100 g test weight on Monday and it read 100.4. After a recalibration it read 100.0 again on Tuesday morning. Friday is the next check.

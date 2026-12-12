@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+A pangolin’s scales are made of keratin, the same material found in human fingernails. That familiar material takes on a very different purpose here. When threatened, the animal curls into a ball, turning its entire body into a shield.

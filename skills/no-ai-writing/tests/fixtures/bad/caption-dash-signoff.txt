@@ -1,0 +1,4 @@
+<!-- expect: text-19:FAIL -->
+<!-- channel: caption -->
+Finished the shelf — three Saturdays, one wrong cut.
+— Sam

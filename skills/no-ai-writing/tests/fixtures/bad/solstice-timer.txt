@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Configure the solstice timer by selecting a start time, choosing a repeat interval, and saving your changes. This keeps your schedule predictable and makes it easier to adjust later.

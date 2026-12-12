@@ -1,0 +1,2 @@
+<!-- channel: social -->
+We shipped the export fix today. Files over 2 GB used to stall at 99%, and now they finish. The cause was a timeout set in 2022 that nobody revisited. If you hit it before, update to 4.8.1 and tell me if it holds.

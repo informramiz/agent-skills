@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: WARN -->
+We started the geocaching meetup with a handful of coordinates and a few borrowed GPS units. By lunchtime, strangers were comparing notes like old friends. There's something special about having a reason to look a little closer at the places you pass every day.

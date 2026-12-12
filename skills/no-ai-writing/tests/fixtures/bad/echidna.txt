@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Echidnas spend most of the day nosing through leaf litter for ants and termites. Its spines draw the eye, but the unusual part is the long, sticky tongue that flicks in and out of a beak no wider than a pencil. A single echidna can eat several thousand ants in one evening.

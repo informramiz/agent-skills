@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+That tiny hole in the tandoor wall is easy to miss. Watch what happens to the flame when I cover it. The whole oven responds to a change you can make with one finger.

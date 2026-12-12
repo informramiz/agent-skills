@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+A little patch of blue in a sea of green. These bachelor’s buttons are having their moment.

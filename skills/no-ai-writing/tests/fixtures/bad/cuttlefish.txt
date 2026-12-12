@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Cuttlefish camouflage is an impressive example of how animals adapt to their surroundings. By changing both the color and texture of their skin, cuttlefish can blend in with sand, rocks, and coral. The result is a defense that works even as the scenery changes.

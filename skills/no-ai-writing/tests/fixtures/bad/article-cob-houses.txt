@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+There’s a reason cob houses feel different the moment you step inside. The walls hold the heat of the afternoon, the air stays quiet, and the light comes in soft through deep window reveals. It’s a reminder that the oldest ways of building often still have the most to teach us.

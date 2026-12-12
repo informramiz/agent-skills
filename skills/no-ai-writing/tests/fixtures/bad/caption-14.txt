@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+One bent steel tine on a lamellophone, filed down to a bright edge. Some sounds are worth slowing down for.

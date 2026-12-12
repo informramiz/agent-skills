@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+Big news for anyone who's ever wanted to try underwater hockey: we're opening up our Tuesday practice to beginners! Bring a swimsuit, bring a friend, and see what all the bubbles are about.

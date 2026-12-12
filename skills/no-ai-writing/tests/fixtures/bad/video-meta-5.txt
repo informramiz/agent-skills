@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: Why Snow Rollers Form on Open Fields
+Snow rollers can look like someone spent the night making tiny wheels. We break down the conditions that lead to these odd shapes and show you where to look after the next storm.

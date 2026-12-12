@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+There’s a reason an empty grain silo echoes the way it does. Sound bounces off the curved walls and comes back from several directions at once. As the silo fills, the grain absorbs more of that sound, and the room starts to sound completely different.

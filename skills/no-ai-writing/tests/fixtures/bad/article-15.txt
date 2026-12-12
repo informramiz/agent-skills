@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+A guilloché dial rewards a closer look. From a distance, the surface seems uniform. Tilt it under a lamp, and the pattern begins to shift. That small change is what makes the dial so easy to come back to.

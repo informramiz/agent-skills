@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Hi Lena, I wanted to check in about the plan to move the handball court mural. If Friday still works for you, we can coordinate a time that works for everyone. Thanks for helping make this happen!

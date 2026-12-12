@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: listing -->
+<!-- status: PASS -->
+Keep your bicycle pedals out of the way with a wall hook that holds the bike by the crank. The padded contact point protects the finish, and the open design makes it easy to lift the bike down when you’re ready to ride.

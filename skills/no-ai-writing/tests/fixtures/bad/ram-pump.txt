@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+A hydraulic ram pump uses the momentum of moving water to send a smaller amount uphill. The process repeats without electricity, making it especially useful in places where a steady flow is available but power is limited.

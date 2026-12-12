@@ -1,0 +1,4 @@
+<!-- channel: script -->
+<!-- status: PASS -->
+The wheel has 24 teeth. That’s the point.
+Count the teeth on the smaller wheel next.

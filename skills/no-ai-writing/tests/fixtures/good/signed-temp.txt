@@ -1,0 +1,3 @@
+<!-- channel: email -->
+<!-- status: PASS -->
+> -5 °C in the shed at six. The boiler was off.

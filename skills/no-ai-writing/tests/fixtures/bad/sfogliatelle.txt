@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+A little cloud of flour over the sfogliatelle tray. Some mornings are worth making a mess for.

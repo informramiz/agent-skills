@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+A pear can look ready to eat long before it is. Many varieties develop their best texture after picking, as the flesh softens from the inside out. A gentle press near the stem is often a better guide than color alone.

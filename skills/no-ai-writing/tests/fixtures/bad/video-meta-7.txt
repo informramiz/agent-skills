@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: Why Ceramic Cicadas Crack in the Kiln
+A ceramic cicada can come out of the mold looking fine. The crack usually shows up later. We follow one batch from casting to firing to see where things start to go wrong.

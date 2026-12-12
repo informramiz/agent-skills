@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+Dew on the wire fence, every drop catching a different piece of the morning. It’s the kind of detail that makes an ordinary walk feel a little slower.

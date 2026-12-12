@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Set the zero crossing on the magnetometer before exporting the trace. Start with a stationary reading and adjust the offset until the baseline settles. This gives you a cleaner starting point for comparing runs.

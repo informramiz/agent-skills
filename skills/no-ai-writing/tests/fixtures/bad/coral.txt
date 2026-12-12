@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+A coral spawning event is one of the ocean’s most extraordinary sights. For a few nights each year, entire reefs release tiny bundles of eggs and sperm into the water, turning an ordinary stretch of sea into a living snow globe.

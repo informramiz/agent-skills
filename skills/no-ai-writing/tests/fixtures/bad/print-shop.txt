@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+The community print shop is opening its doors for an evening of letterpress demos. Come watch the team set type, print a card, and share a bit of the process behind each impression. There’s room to stay and try it for yourself.

@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How a didgeridoo holds a note
+A steady drone can sound like one long breath. In this clip, watch where the player takes in air and listen for what changes in the sound.

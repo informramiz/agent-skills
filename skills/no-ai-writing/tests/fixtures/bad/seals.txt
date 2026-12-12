@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+A little morning light, a lot of whiskers. The harbour seals had the slipway to themselves today.

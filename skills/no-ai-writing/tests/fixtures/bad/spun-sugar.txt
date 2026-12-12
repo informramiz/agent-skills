@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+A few grains of sugar, a little heat, and a spun-sugar nest that looks almost too delicate to touch.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+See a hagfish loop its body into a knot and slide it from one end to the other. The movement looks awkward at first, but it clears slime from the skin.

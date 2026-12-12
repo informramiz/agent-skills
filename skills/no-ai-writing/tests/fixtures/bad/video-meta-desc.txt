@@ -1,0 +1,7 @@
+<!-- expect: text-r2-77:FAIL, text-53:FAIL -->
+<!-- channel: video-meta -->
+Title: A $30 dock tested
+
+The only dock guide you'll ever need. **Chapters** below.
+0:00 Intro
+1:10 Ports

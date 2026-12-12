@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+A closer look at the hands behind our hand-painted cricket scoreboards. Every brushstroke carries a little of the care that goes into getting match day ready.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Wipe the slide with a lint-free cloth before mounting. Label each slide with the collection date and site code so the specimen can be traced back to the field log. Store the slides flat in the tray once the mountant has set.

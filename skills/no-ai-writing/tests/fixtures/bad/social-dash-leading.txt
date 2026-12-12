@@ -1,0 +1,3 @@
+<!-- expect: text-19:FAIL -->
+<!-- channel: social -->
+—No visitors until the vet leaves. I put the spare key in the biscuit tin.

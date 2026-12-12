@@ -1,0 +1,3 @@
+<!-- channel: docs -->
+<!-- status: PASS -->
+If the pin is stuck, tap the housing twice with a rubber mallet, then pull it straight out. Do not use pliers; they chew the thread.

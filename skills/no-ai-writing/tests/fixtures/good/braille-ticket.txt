@@ -1,0 +1,3 @@
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The Braille embosser jammed twice on page 3 of the 12-page job. Paper was 120 gsm; the same job ran clean on 100 gsm stock, so I think the heavier sheet is catching at the feed roller.

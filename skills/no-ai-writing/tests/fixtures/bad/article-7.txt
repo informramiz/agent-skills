@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+A waterlogged book can look beyond saving. But the timing of the next move matters more than the state of the cover. Freezing buys a library time to decide what it can realistically dry.

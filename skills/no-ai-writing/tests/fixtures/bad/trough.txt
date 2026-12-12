@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How a Parabolic Trough Tracks the Sun
+A parabolic trough looks simple from the road. Up close, every adjustment has a reason. Follow the light from the mirror to the receiver and see where a small alignment error makes the biggest difference.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+A salt lick can tell you a surprising amount about the ground beneath it. The real story begins when the deer leave and the rain takes over.

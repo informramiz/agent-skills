@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+We put one metronome in the rehearsal room and asked everybody to use it. The surprise was how quickly the conversation shifted from who was rushing to what we were listening for. Sometimes a shared reference is all a team needs.

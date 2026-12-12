@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+I spent Saturday patching a tear in a paper wasp nest for the school display. My first patch buckled as it dried. The second stayed flat. Sometimes progress is just getting one small thing to work a little better.

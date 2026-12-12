@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How airport runway numbers work
+Runway numbers might look random, but each one tells you which direction the runway faces. We explain how those numbers are assigned and why a runway can get a new name even when it has never moved.

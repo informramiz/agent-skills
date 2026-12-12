@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The tympanometer is intermittently losing its seal during calibration. The issue appears to occur when the probe is reseated between runs. Please review the connector and confirm whether the fault can be reproduced with a spare probe.

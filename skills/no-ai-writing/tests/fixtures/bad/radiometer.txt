@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Watch the rim of this Crookes radiometer when I move it toward the window. The vanes start turning before my hand even reaches the sill. To see why, we have to look at what’s left inside the bulb.

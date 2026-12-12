@@ -1,0 +1,10 @@
+<!-- channel: ticket -->
+<!-- expect: text-47:FAIL, text-r2-clerk-f:FAIL -->
+Hi Sarah,
+
+Thank you for reaching out, and I apologize for any inconvenience this may have caused. I understand how frustrating it can be when your order doesn't arrive on time.
+
+I've looked into your order and it appears that it's currently in transit. Please allow 3-5 business days for delivery. If you have any further questions, please don't hesitate to reach out. We're here to help!
+
+Best regards,
+Sam

@@ -1,0 +1,9 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Hi Dara,
+
+I wanted to follow up on the alum sample. Could you let me know when you expect the new batch to be ready? That will help me plan the next round of dye tests.
+
+Thanks for your time,
+Lena

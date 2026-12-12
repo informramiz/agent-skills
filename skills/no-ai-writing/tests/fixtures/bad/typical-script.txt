@@ -1,0 +1,3 @@
+<!-- channel: script -->
+<!-- expect: text-8:FAIL, text-r2-whether:FAIL, text-r2-script-open:FAIL -->
+Hey guys, welcome back to the channel! In today's video, we're going to be diving deep into the new Pixel 10. Whether you're a longtime Android fan or just curious, this video has something for everyone. So without further ado, let's get right into it. Before we start, make sure to smash that like button and subscribe so you never miss an upload.

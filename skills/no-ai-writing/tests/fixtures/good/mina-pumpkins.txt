@@ -1,0 +1,3 @@
+<!-- channel: email -->
+<!-- status: PASS -->
+Hi Mina, could you set aside six pumpkins for Saturday? I will pick them up from your stall at nine and bring the crate back.

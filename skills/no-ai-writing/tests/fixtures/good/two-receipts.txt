@@ -1,0 +1,2 @@
+<!-- channel: docs -->
+The caller may potentially see two receipts if the printer restarts while the queue drains. Check the serial numbers before refunding either one.

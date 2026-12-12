@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: listing -->
+<!-- status: PASS -->
+Give your drafting desk a place for loose lead. This lead pointer catches the graphite as you sharpen, so your next mark starts clean.

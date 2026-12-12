@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+Steam rising off an indigo vat just before the first dip. The cloth goes in pale and comes out green, and the blue only appears once the air gets to it.

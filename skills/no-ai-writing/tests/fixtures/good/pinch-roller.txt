@@ -1,0 +1,3 @@
+<!-- channel: docs -->
+<!-- status: PASS -->
+Lift the pinch roller arm until it clicks. Slide the tape under the roller, then lower the arm. If the tape wanders, loosen the guide screw a quarter turn.

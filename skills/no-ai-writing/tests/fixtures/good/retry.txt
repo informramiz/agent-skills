@@ -1,0 +1,2 @@
+<!-- channel: ticket -->
+@dana.k the sync returned 503 on the first call at 16:42 and 200 on the retry four seconds later. The queue was still warming up when the first request arrived. I added a 5 second delay before the first request in build 88.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+When a wall polyp opens its tentacles, it changes the shape of the surface around it. The movement is easy to miss, but it offers a glimpse into how much activity takes place on a single square inch of rock.

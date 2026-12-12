@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+The geofence importer checks each polygon before saving it. If a row fails validation, the rest of the file can still be imported. This keeps a single malformed boundary from blocking the entire update.

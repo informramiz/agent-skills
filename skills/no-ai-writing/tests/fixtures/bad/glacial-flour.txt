@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Glacial flour gives meltwater its milky appearance. As ice moves over bedrock, it grinds the surface into particles fine enough to remain suspended. The result is a color that can change from one bend in the river to the next.

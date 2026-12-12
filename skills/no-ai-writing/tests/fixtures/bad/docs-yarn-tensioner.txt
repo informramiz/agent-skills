@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Thread the yarn through the guide eyelet and around the tension disc. From there, turn the dial until the feed looks even. This approach gives you more control over the stitch.

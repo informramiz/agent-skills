@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+A curling stone looks like it should slide in a straight line. Give it a gentle turn and the path starts to bend. That little curve is what makes it possible to tuck a stone behind a guard, and it gives the other team a whole new problem to solve.

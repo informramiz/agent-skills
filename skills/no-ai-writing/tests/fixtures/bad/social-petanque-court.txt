@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+The petanque court behind the library is open again after the repair. It was good to see the first games get going before we'd even packed up the tools. Come down and play a round.

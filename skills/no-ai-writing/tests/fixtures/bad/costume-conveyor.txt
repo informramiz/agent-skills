@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The conveyor stop in the costume room appears to be intermittent and may be related to the belt sensor. I will update the ticket as soon as I know more.

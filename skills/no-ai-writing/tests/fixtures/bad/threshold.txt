@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Set the threshold just below the loudest peaks you want to catch. Start with a small adjustment and listen back before lowering it further. This keeps occasional spikes under control while preserving the shape of the performance.

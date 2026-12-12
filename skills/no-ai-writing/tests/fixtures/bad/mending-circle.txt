@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+Our first community mending circle is in the books. A handful of strangers came in with torn jackets and left with new stitches and a few new friends. Sometimes all it takes is a table and a reason to sit down together.

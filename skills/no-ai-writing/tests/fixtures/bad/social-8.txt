@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+We set up a sjoelbak in the community hall on Tuesday. By Friday, people who'd never met were keeping score for each other. Sometimes all it takes to bring a street together is a reason to stop for a few minutes.

@@ -1,0 +1,13 @@
+<!-- channel: listing -->
+<!-- expect: text-r2-gift:FAIL, text-r2-gift2:FAIL -->
+Handmade Ceramic Mug, Personalized Coffee Cup, Unique Gift for Her, Mother's Day Gift, Birthday Present
+
+Add a touch of charm to your morning routine with this beautifully handcrafted ceramic mug. Each piece is lovingly made with care and attention to detail, making it a perfect gift for your loved ones.
+
+✨ Features:
+- Handmade with love
+- Dishwasher and microwave safe
+- Holds 12 oz
+- Available in multiple colors
+
+Please note that each mug is unique, so slight variations may occur.

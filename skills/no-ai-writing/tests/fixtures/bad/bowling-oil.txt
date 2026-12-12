@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: Why bowling lanes are oiled
+The lane looks dry, but a thin layer of oil changes how the ball travels. We look at where that oil goes, how it moves during a game, and why the same shot can behave differently a few frames later.

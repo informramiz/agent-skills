@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Select the divot sensor from the device menu and wait for the status light to turn green. If the sensor does not appear, check the cable and refresh the device list. Once connected, you can run a test reading to confirm that the system is receiving data.

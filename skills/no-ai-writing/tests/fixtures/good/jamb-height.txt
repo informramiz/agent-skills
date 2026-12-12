@@ -1,0 +1,3 @@
+<!-- channel: docs -->
+<!-- status: PASS -->
+Measure the jamb height at the hinge side, not the latch side. The floor drops about 6 mm across the 900 mm opening, so the two numbers differ.

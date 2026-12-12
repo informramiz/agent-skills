@@ -1,0 +1,3 @@
+<!-- channel: article -->
+<!-- status: PASS -->
+The map frame on the town page carries the title Map and nothing else. Use the side gate when the main one is chained.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Set the neutron monitor’s integration period to 30 seconds. Use the same period for both runs so the exported readings can be compared side by side. If the values drift, repeat the baseline capture before making further adjustments.

@@ -1,0 +1,7 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Subject: Cor anglais loan for Thursday
+Hi Marta,
+I wanted to check in about the cor anglais loan for Thursday. If you're still able to bring it to the hall, I'll make sure someone's there to meet you. Thanks again for making this possible.
+Eli

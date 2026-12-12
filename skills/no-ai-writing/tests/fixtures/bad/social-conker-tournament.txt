@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+Our village conker tournament started small, a few kids and a bag of horse chestnuts. This year it was friendly competition, plenty of laughter and a few new friendships.

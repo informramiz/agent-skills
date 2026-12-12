@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Mollusk shells can preserve a record of the water around them. The shell grows in layers, and small changes in its chemistry reveal shifts in temperature and salinity. For researchers, that makes a shell an archive of conditions that were never measured directly.

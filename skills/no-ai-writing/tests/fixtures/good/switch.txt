@@ -1,0 +1,3 @@
+<!-- channel: email -->
+<!-- status: PASS -->
+Don't forget to hit the red switch before you pull the plug. Call if the fan's still going.

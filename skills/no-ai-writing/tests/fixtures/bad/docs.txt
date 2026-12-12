@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Set the burette upright before opening the stopcock. Run a few millilitres through the tip, then check for trapped air. This gives you a clean starting point for the titration and helps keep the readings consistent.

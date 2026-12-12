@@ -1,0 +1,8 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Subject: Change to Friday’s screenprint pickup location
+Hi all,
+Friday’s pickup will take place in the ceramics room while the front desk is closed. Please bring your collection slip so we can match it to your parcel.
+Thanks,
+Hana

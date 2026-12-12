@@ -1,0 +1,3 @@
+<!-- channel: email -->
+<!-- status: PASS -->
+The lobby door sticks after 6. Hit the bell beside the mailboxes and I’ll come down.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+Fresh rice noodles drying in the afternoon sun. A few simple ingredients, a little patience, and a result worth waiting for.

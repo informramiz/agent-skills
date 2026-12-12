@@ -1,0 +1,5 @@
+<!-- expect: text-46d:FAIL -->
+<!-- channel: article -->
+Sure, here is the article you asked for.
+
+The bakery opens at nine and the first loaf comes out at ten past.

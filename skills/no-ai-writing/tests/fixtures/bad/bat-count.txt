@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+A neighborhood bat count can start with ten minutes outside after sunset. Over time, those small observations can help build a clearer picture of which spots the bats return to.

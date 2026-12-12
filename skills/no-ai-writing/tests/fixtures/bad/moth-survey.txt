@@ -1,0 +1,7 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Hi Nora,
+I wanted to share a quick update on the moth survey. The collector sheets are ready, and we can use the same layout at both sites so the results are easier to compare.
+Thanks,
+Alex

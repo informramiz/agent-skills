@@ -1,0 +1,3 @@
+<!-- channel: article -->
+<!-- expect: text-40:WARN -->
+It might perhaps rain on Sunday, so Ruth packed all 6 oilskins.

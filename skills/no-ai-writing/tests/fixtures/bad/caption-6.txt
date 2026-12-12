@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+Copper filings in the cuff, a crooked seam, and one very stubborn thimble. Some things are worth getting wrong a few times.

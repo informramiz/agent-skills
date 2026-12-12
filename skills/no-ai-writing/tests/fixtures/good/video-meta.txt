@@ -1,0 +1,9 @@
+<!-- channel: video-meta -->
+Title: I used a $30 dock for a month
+
+A month with one cheap USB-C dock on my work laptop. It drove one monitor fine; the second one flickered until I changed the cable.
+
+0:00 What's in the box
+1:10 Ports, tested
+4:32 The flicker, and the fix
+7:05 Who should skip it

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+When a nautilus needs to move, it does something surprisingly simple. It pushes water out through a tube and drifts the other way.

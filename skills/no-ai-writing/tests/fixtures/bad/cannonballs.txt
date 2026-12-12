@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: Why some cannonballs look like stone
+A cannonball spends decades under a pier, and the shell that forms around it can end up thicker than the iron inside. The camera follows one piece from the dive crate to the X-ray bench.

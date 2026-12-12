@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The planetarium's seat heaters shut off after the second show. A restart restored them for the evening session. Further testing would help determine whether the shutdown is tied to the show schedule.

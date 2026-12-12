@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+We opened our first community fridge this week. What started as a conversation between neighbors is now a place where anyone can leave what they can and take what they need. A huge thank-you to everyone who helped bring it to life.

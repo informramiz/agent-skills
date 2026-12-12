@@ -1,0 +1,3 @@
+<!-- channel: email -->
+<!-- status: PASS -->
+I hope this finds you well enough to eat something. There's soup in the blue pot.

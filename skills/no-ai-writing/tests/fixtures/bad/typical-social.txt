@@ -1,0 +1,15 @@
+<!-- channel: social -->
+<!-- expect: text-13:FAIL, text-r2-announce:FAIL, text-r2-social:FAIL, text-19:FAIL -->
+I'm thrilled to announce that I've just completed my 5th year at Acme! 🚀
+
+Reflecting on this journey, I've learned that success isn't about the destination — it's about the people you meet along the way.
+
+Here are 3 key lessons I've learned:
+
+1. Embrace change
+2. Never stop learning
+3. Lead with empathy
+
+What's the biggest lesson you've learned in your career? Let me know in the comments below! 👇
+
+#Leadership #Growth #Career

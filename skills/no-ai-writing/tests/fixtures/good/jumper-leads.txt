@@ -1,0 +1,5 @@
+<!-- channel: email -->
+<!-- status: PASS -->
+Sam,
+I can bring the jumper leads. Meet me by the pay station at 7:15.
+Mina

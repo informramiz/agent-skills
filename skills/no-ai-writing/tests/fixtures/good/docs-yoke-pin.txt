@@ -1,0 +1,3 @@
+<!-- channel: docs -->
+<!-- status: PASS -->
+The red mark is on the underside of the yoke. Turn the pin half a turn with a 9 mm wrench.

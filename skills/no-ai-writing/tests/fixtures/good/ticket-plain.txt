@@ -1,0 +1,2 @@
+<!-- channel: ticket -->
+@dana.k the label crash is fixed in build 87. I could reproduce it on the dock scanner only, and the cause was a full spool queue. Please try it again and tell me what you see.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Dead hedges turn garden waste into something worth keeping. As the branches settle, they create hiding places for insects and small animals. Over time, what began as a pile of cuttings becomes part of the garden itself.

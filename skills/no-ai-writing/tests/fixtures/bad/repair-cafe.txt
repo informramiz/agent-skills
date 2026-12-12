@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+We opened the repair café with two screwdrivers and a borrowed table. Six months later, the room fills up before the kettle boils. What started as a place to fix things has become a place to get to know the people who live down the road.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Set the azimuth latch to HOLD before turning the handwheel. This keeps the drive engaged while you make small adjustments, so you can dial in the angle without losing your reference point.

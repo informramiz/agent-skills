@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: What a compost pile looks like through a thermal camera
+A compost pile can be warm in the middle even on a cold morning. We point a thermal camera at a freshly opened pile and compare the surface with the material deeper inside.

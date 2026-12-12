@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+A glimpse of the harbour through a fogged tugboat porthole. Sometimes the extraordinary is hiding in the everyday.

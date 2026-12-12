@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Place the reference source at a fixed distance from the hydrophone. Use the same position for each reading so that changes in the signal can be attributed to the sensor rather than its surroundings.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+For best results, close the needle valve fully before you touch the packing nut. This helps prevent the stem from turning while you tighten. Turn the nut a quarter turn clockwise and check for weeping at the gland.

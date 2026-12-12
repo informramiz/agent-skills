@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: Why Soap Sticks to Silicone Molds
+Description: Sticky corners usually start long before you unmold the bar. See how cure time, water content, and mold shape affect the release, with a side-by-side look at three batches.

@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: What causes a mirage on a hot road?
+That patch of water always seems to move away as you drive toward it. We trace the path of light through the air just above the road and show why your eyes put the reflection on the pavement.

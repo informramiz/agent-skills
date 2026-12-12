@@ -1,0 +1,4 @@
+<!-- channel: article -->
+<!-- status: WARN -->
+<!-- expect: text-1c:WARN -->
+I delved into the drawer for my keys and found a bent spoon instead. The spoon had been in there since the move, wedged behind the tape. I straightened it on the edge of the counter and put it back with the forks.

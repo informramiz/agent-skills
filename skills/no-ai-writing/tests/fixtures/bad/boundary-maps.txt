@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Old boundary maps can tell a richer story than the lines on the page suggest. A pencilled correction might point to a footpath that once served several farms, while a change in scale can reveal which details mattered to the surveyor.

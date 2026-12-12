@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+A fulgurite begins with a flash and ends with something you can hold. When lightning hits sand, the heat can fuse the grains into a glass tube. The branching shape preserves the path of a current that was gone almost as soon as it arrived.

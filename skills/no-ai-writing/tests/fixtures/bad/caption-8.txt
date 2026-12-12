@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+A spoonful of salep on a cold morning. Some things are worth slowing down for.

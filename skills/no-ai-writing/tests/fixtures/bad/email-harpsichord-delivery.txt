@@ -1,0 +1,6 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: WARN -->
+Hi Dana,
+
+Just a quick note to let you know the harpsichord ships Tuesday. The crate is 190 cm long, so please have two people ready at the door. Feel free to reach out if anything comes up, and please let me know once it arrives.

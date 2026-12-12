@@ -1,0 +1,3 @@
+<!-- channel: docs -->
+<!-- status: PASS -->
+Use the shutter release socket to trigger the camera without touching the body. Plug the cable in until it clicks; a loose plug fires the shutter twice.

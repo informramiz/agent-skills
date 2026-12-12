@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- status: PASS -->
+<!-- channel: script -->
+Picture a tiny shrimp in a glass of water. It flicks its tail, drifts for a second, and then does it again. That little movement is enough to keep it off the bottom, even when the water around it is almost completely still.

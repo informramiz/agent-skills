@@ -1,0 +1,3 @@
+<!-- channel: docs -->
+<!-- status: PASS -->
+Fit the fuse with the metal cap facing the spring clip. A fuse inserted the other way round does not make contact and the unit stays dark.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Archerfish can knock insects off branches by firing a jet of water. The hard part is aiming across the surface, because light bends where air meets water. Over time, the fish learn to correct for it, which makes them fascinating animals to watch.

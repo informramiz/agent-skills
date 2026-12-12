@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The planetarium dome controller is now using the updated alignment file. I checked both preset sequences, and they completed as expected. Please use the new file going forward so the settings stay consistent across shifts.

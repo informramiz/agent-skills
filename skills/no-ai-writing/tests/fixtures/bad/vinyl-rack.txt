@@ -1,0 +1,4 @@
+<!-- expect: text-r2-b3-listing:WARN, text-density:FAIL -->
+<!-- channel: listing -->
+<!-- status: FAIL -->
+Give your records a home with this wall-mounted vinyl rack. The open-front design keeps your favorite sleeves on display and within easy reach. A clean silhouette makes it an easy addition to any listening space.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Select the spectrometer from the device menu and wait for the status light to turn green. Run a blank scan before loading your sample. This gives you a clean baseline for interpreting the measurements that follow.

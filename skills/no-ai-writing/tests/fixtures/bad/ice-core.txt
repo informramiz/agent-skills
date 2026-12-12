@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+To export an ice-core profile, select the depth interval in the Sample pane. Keep the raw readings with the export so anyone checking the profile can see how it was assembled. If the interval changes, run the export again.

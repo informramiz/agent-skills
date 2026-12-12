@@ -1,0 +1,3 @@
+<!-- channel: docs -->
+<!-- status: PASS -->
+When the cabinet alarm sounds, press and hold the reset key for 3 seconds. The red lamp goes out and the beeper stops. If the lamp stays on, the door switch is open: push the door against the seal and press reset again. A fault that returns within a minute needs the service log checked.

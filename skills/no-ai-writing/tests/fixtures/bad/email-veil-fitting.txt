@@ -1,0 +1,7 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Hi Morgan,
+I wanted to follow up on the beekeeping veil fitting. If Tuesday still works for you, we can use the first few minutes to check the fit and make any adjustments. Please let me know what works best for your schedule.
+Best,
+Dev

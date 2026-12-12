@@ -1,0 +1,2 @@
+<!-- channel: ticket -->
+@dana.k the berth numbers are missing from the manifest export for 3 of the 14 vessels (Aster, Linden, Pike). The other 11 are fine. I have not looked at the import side yet.

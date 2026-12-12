@@ -1,0 +1,3 @@
+<!-- channel: social -->
+<!-- status: WARN -->
+Say hello to Ruth when you see her at the stall.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+We’re opening a Wednesday drop-in for amateur radio operators. There’ll be a bench for testing equipment and another for anyone working toward their licence. Bring your questions, your half-finished projects, or just yourself.

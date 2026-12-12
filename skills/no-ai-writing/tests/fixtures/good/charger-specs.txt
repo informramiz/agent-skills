@@ -1,0 +1,6 @@
+<!-- channel: listing -->
+<!-- status: PASS -->
+12 V charger
+- AC IN: 110 V
+- DC OUT: 12 V
+- MAX LOAD: 2 A

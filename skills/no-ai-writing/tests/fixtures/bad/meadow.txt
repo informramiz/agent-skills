@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+If you've ever been curious about how a meadow is cut by hand, come along and give it a go. We'll learn together.

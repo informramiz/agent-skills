@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: WARN -->
+On a coral atoll, a freshwater lens is easy to overlook. Beneath the sand, rainwater gathers into a thin reserve that can keep a village supplied. What makes it so fragile is also what makes it possible: the ground lets water move freely.

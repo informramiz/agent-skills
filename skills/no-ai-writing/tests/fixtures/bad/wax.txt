@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+At first glance, this is just a lump of wax. But warm it in your palm and you'll find out why bowyers still keep a cake of it on the bench.

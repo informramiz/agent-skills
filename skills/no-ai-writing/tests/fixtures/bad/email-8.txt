@@ -1,0 +1,6 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Hi Dara,
+
+Could you send me the count for the sorrel seed packets when you get a chance? I need it for Thursday's order. Thanks for helping me get this wrapped up.

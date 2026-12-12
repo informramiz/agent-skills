@@ -1,0 +1,3 @@
+<!-- channel: social -->
+<!-- expect: text-13:FAIL -->
+Not just a mouse. It's a statement. Not a phone. A pocket computer. This isn't a tablet. It's a laptop replacement.

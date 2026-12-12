@@ -1,0 +1,2 @@
+<!-- channel: docs -->
+Run `tar -tf backup.tar` to list what the archive holds without unpacking it. Pipe the output to `grep logs/` if you only want the log folder.

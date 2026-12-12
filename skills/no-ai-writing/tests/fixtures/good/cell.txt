@@ -1,0 +1,2 @@
+<!-- channel: docs -->
+Set the column width based on the text in cell B2. C2 contains the date.

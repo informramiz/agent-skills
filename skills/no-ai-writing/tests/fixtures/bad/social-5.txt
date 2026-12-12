@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+I spent a week tracking sound leaks in a radio booth. The fix was a strip of felt I could cut with kitchen scissors. Sometimes the smallest change makes the biggest difference.

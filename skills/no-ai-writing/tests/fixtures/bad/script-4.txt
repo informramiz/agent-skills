@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+See those tiny ridges on the whelk egg case? They look like decoration. Each one marks a place where a new layer formed.

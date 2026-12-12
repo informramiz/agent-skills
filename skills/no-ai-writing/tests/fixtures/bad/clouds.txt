@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- status: PASS -->
+<!-- channel: video-meta -->
+Title: Why Some Clouds Look Like Breaking Waves
+Those curls along the edge of a cloud can tell you how the air is moving. See what happens when two layers of air travel at different speeds and why the pattern can disappear in minutes.

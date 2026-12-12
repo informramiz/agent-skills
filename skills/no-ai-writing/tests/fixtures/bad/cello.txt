@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+You can tell a surprising amount about a cello string just by watching it move. Slow the footage down, and what looks like a blur becomes a repeating pattern. The bow starts that motion, but the string has a rhythm of its own.

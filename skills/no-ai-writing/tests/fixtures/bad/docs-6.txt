@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Select the capillary viscometer from the instrument menu, then enter the bath temperature before you start the timer. Keeping these settings with the run gives you a clearer picture of how the sample behaves across different conditions.

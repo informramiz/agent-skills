@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: Inside the seismometer vault
+Most of us never see the instruments that record the ground moving. In this episode, we head underground for a closer look at the vault under the old observatory. The sensor sits on a concrete pier cut from bedrock.

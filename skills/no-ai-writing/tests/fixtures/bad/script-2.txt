@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Watch what happens when these two drops of ferrofluid touch. The peaks move together first, pulling the liquid into a shape that's gone almost as soon as it forms.

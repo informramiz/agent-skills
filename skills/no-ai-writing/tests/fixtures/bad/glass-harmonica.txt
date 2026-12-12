@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How a glass harmonica works
+Watch the glass bowls spin as a player moves a wet finger across their rims. You'll hear each note on its own before the sounds come together in a short performance.

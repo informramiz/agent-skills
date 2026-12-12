@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+Sewing the last bead onto the lion dance head. A little patience goes a long way when every stitch has somewhere to be.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+If you have ever watched a line of leafcutter ants, you might assume they eat the leaves. They do not. They carry them down to a fungus garden and feed the fungus.

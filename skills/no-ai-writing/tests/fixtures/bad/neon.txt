@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+At the heart of every restored neon sign is a simple idea: light can carry a memory. The hum of the transformer, the curve of the glass, the uneven glow in a shop window. Together, they give a street a sense of place.

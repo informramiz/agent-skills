@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Before importing a dental scan, confirm that the files belong to the same patient and visit. Keep the original folder intact so the software can match the upper and lower arches. Once the import is complete, check that both arches appear in the preview.

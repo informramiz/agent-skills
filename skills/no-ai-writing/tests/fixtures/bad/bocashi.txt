@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+We moved the bocashi drums six feet closer to the wash station. It took ten minutes. By Friday, everyone had stopped leaving the lids open. Sometimes the easiest way to change a habit is to change what’s within reach.

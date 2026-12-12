@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: listing -->
+<!-- status: PASS -->
+Carry your marudai weights in a divided cotton pouch that keeps each bobbin within reach.

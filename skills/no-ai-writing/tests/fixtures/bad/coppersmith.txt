@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+Morning light on the coppersmith’s bench, catching the hammer marks one by one. A quiet glimpse of the work that goes into an everyday object.

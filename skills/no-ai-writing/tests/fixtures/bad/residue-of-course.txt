@@ -1,0 +1,5 @@
+<!-- expect: text-46d:FAIL -->
+<!-- channel: email -->
+Of course! The bakery opens at nine.
+
+The first loaf comes out at ten past.

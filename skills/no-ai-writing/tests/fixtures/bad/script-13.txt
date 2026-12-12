@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Watch what happens when I tilt this scallop shell. Those tiny blue dots are eyes. Each one uses a curved mirror to focus light, a trick that gives the scallop a surprisingly clear view of what’s moving nearby.

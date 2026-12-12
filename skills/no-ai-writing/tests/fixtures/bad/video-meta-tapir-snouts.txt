@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: Why tapir snouts do more than smell
+Description: Tapir snouts do more than you might expect. In this video, we look at how the snout grips, smells and breathes, and what that means for the animal.

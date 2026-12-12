@@ -1,0 +1,3 @@
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The pipette stand on bench 3 leaned to one side. The carousel screw had backed out. I tightened it and checked that all six pipettes hang straight.

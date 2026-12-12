@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Use the quota ledger to see where your allowance went. The overview gives you a quick snapshot, while the history view makes it easy to spot patterns and understand what changed over time.

@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: Inside an Ice Yachting Rig
+An ice yacht looks simple until you see what the runners are doing. We follow the rig from the workshop to the lake to see how it gets up to speed and what it takes to bring it back down.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: PASS -->
+Thanks for flagging this. The Braille labels are peeling because the adhesive isn't bonding to the powder-coated panels. I've asked the supplier for an alternative and will update this ticket once we have a replacement to test.

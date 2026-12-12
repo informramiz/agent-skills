@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+A door left open at the Turkish bath, with late afternoon light tracing the tiles. For a few minutes, the whole room seemed to hold its breath.

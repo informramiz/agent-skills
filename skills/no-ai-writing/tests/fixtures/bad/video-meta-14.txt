@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: Why the Marangoni Effect Moves Ink
+Description: A drop of alcohol sends the ink racing outward. We slow down the footage to show where that motion starts and how a change at the surface can move the liquid underneath.

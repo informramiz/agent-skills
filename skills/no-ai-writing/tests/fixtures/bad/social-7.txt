@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+Last Thursday our bench at the spodding pond sank on one side. We spent the afternoon resetting the legs. The best part of showing up regularly is how quickly someone notices when something needs doing.

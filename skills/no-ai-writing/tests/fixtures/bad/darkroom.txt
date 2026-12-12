@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+We opened the school darkroom on Saturday. A few trays and a timer gave neighbors a chance to slow down and watch their photos appear on paper. The next session is open to anyone who wants to try it.

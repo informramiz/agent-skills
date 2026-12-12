@@ -1,0 +1,8 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Subject: Lithophane pickup
+Hi Bea,
+The lithophane is ready for pickup at the workshop. If Thursday still works, could you let me know what time you expect to arrive? That’ll give me a chance to pack it before you get here.
+Thanks,
+Alex

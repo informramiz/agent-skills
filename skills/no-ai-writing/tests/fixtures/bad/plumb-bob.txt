@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: listing -->
+<!-- status: PASS -->
+This brass plumb bob brings a traditional touch to your workshop. Its pointed tip makes it easy to line up a mark, while the knurled cap gives you a comfortable grip.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Road salt can change the chemistry of a pond long after the snow melts. Chloride travels with runoff and can collect near the bottom, where denser water tends to settle. For towns that monitor ponds only at the surface, the effects may be easy to overlook.

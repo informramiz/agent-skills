@@ -1,0 +1,3 @@
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The pump clicks once when I hold reset. It ran fine at 8.

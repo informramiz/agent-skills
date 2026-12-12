@@ -1,0 +1,7 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Subject: Update on the glockenspiel delivery
+Hi everyone,
+The glockenspiel is now scheduled to arrive on Thursday. Please leave the loading bay clear after 10 a.m. so the delivery team has room to unload. Thanks for your help with the change.
+Maya

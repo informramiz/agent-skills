@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Hi Ana,
+I wanted to check in about the marzipan molds for Saturday. It would be helpful to have a rough count before we pack the trays. Thanks for all your work on this.

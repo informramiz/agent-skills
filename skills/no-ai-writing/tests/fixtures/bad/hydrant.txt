@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+You can walk past a fire hydrant every day and never notice the little numbers on its cap. Those numbers are there for a reason. They tell the crew something useful before anyone hooks up a hose.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+The new public clothesline opened in the courtyard today. A few pegs, a shared courtyard, and a steady breeze. Small changes like this lead to better conversations.

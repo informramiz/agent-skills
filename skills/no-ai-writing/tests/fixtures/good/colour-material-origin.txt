@@ -1,0 +1,5 @@
+<!-- channel: listing -->
+<!-- status: PASS -->
+- COLOUR: Navy blue
+- MATERIAL: Cotton twill
+- ORIGIN: Portugal

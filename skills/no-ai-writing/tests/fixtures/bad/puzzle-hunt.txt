@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+We’re putting together a neighborhood puzzle hunt for Saturday. The clues will take you past some familiar spots and a few you might usually walk right by. Bring a friend, or come on your own and find a team at the starting point.

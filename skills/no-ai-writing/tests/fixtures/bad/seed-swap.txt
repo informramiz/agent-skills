@@ -1,0 +1,4 @@
+<!-- expect: text-r2-b3-slogan:WARN, text-density:FAIL -->
+<!-- channel: social -->
+<!-- status: FAIL -->
+A seed swap is a small idea with a big impact. Every packet carries a story, and every exchange is a chance to grow something new. Bring what you have, take what you need, and let the growing begin.

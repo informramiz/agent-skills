@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+A lighthouse has to throw its beam miles out to sea. A single glass lens that size would weigh tons. The trick is in those rings of glass. Each ring bends light toward the horizon, so a thin lens does the work of a thick one.

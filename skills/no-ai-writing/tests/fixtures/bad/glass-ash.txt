@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+When soda ash meets hot silica, it changes what the furnace can do. The mixture softens at a lower temperature, giving glassmakers more control over how it flows. That small change in the recipe helps explain why this kind of glass is still so widely used.

@@ -1,0 +1,3 @@
+<!-- channel: docs -->
+<!-- status: PASS -->
+See the runbook at https://example.org/?utm_source=openai-workshop&id=7

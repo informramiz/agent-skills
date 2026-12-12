@@ -1,0 +1,2 @@
+<!-- channel: docs -->
+Print the page at 100% and measure the scale bar with a ruler. It should read exactly 5 cm; if it reads 4.8 cm, switch off Fit to page in the print dialog and print again.

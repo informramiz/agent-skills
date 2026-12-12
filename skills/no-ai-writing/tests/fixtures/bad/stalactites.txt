@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Most of us think of stalactites as decorations hanging from a cave ceiling. But each one is a record of water in motion. Drop by drop, a process too slow to notice builds something you can walk beneath.

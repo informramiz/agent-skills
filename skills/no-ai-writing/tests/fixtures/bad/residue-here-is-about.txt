@@ -1,0 +1,5 @@
+<!-- expect: text-46e:FAIL -->
+<!-- channel: article -->
+Here is a short article about bread:
+
+The bakery opens at nine and the first loaf comes out at ten past.

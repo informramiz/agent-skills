@@ -1,0 +1,3 @@
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The float switch in the sump stuck open at about 14:00 on Tuesday, so the pump ran dry for roughly forty minutes. I replaced the switch with the spare from the shelf and tested it three times with a bucket. The old one has a cracked guide rod.

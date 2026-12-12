@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+I spent an hour sorting seed beads by hole size. By the end, the smallest pile had done the most to change how I thought about the work.

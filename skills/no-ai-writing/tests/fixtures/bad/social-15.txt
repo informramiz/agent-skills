@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+We moved the daffodil register into the lobby at the bulb show last week. By noon, people were stopping to look through it. Funny how a room can become more useful simply by making it easier to see what's already there.

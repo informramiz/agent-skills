@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+Fresh quince paste cooling on the counter. A few simple ingredients and a little patience turn this fruit into something worth sharing.

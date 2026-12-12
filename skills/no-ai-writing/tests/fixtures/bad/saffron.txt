@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+The first saffron threads of the season, gathered by hand before breakfast. It takes a surprising number of flowers to fill even that little dish.

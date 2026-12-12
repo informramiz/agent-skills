@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+The glass frog’s translucent underside offers a rare glimpse at the workings of a living animal. During the day, it can hide much of its blood in its liver, making it harder to spot against a leaf. For scientists, that ability raises a bigger question about how the frog avoids clotting.

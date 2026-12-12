@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+It sounds counterintuitive, but a slurry wall is built by digging a trench that is never left empty. A bentonite mix fills the trench as the excavator advances, and its weight holds the soil back until the concrete goes in.

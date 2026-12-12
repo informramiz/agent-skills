@@ -1,0 +1,3 @@
+<!-- channel: email -->
+<!-- status: PASS -->
+I hope this finds you well fed after the long drive. There’s stew in the fridge if you missed dinner.

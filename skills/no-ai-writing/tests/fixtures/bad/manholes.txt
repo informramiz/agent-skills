@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+We spent Saturday counting manhole covers for the city archive. The real surprise was how many people stopped to tell us which foundry made them. Turns out the street has a memory of its own.

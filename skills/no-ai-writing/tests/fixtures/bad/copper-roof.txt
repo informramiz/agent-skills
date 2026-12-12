@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Copper roofs change gradually as they react with air and moisture. The patina that forms protects the metal underneath, giving older buildings their familiar green color. The exact shade depends on local conditions, so neighboring roofs don't always age the same way.

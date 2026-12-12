@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: Acoustic mirrors on the coast
+Follow the path of that sound from the curved surface to the listening post, and find out what made the system so hard to use.

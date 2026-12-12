@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+A rain chain offers a gentler way to manage runoff. As water moves down each cup, a routine part of the home becomes something worth pausing to notice.

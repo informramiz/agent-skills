@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+A few shelves, a folding step, and a good reason to linger. The bookmobile brings a little bit of the library wherever it parks.

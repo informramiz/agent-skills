@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+A pine marten paused on the wall long enough for one frame. Sometimes the best part of a walk is the bit you never planned.

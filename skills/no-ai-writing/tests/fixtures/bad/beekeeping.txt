@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Beekeeping has become more accessible than ever, with starter hives and online courses available to almost anyone. A small backyard colony can support local pollinators across the neighbourhood. With steady care, a well-kept hive can thrive throughout the seasons and reward its keeper year after year.

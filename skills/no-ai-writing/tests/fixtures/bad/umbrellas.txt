@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+Our first community mending table for umbrellas filled up before lunch. Some people brought broken ribs, others came to learn how the catches work. We're doing it again next month, and there will be room for anyone who wants to sit down and try.

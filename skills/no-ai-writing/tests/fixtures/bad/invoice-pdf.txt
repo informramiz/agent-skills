@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The invoice PDF now uses the same left margin on every page. This should make longer invoices easier to read, especially when a line item wraps. Please flag any remaining examples so we can review them.

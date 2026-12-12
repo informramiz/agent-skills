@@ -1,0 +1,5 @@
+<!-- channel: email -->
+<!-- status: PASS -->
+The cutoff changed after the pump swap.
+> 8 psi with the old pump, 6 psi with the new one.
+I measured both at the shed tap on Tuesday.

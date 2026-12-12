@@ -1,0 +1,14 @@
+<!-- channel: social -->
+<!-- expect: text-20:FAIL, text-r2-89:FAIL, text-r2-contrarian:FAIL -->
+Most people think productivity is about doing more. They're wrong.
+
+It's about doing less, but better.
+
+Here's what I do every morning:
+→ Wake up at 5am
+→ Write for 30 minutes
+→ No phone until 9
+
+The result? Twice the output. Half the stress.
+
+Agree? 👇

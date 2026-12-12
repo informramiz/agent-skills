@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+Fresh chalk on the bouldering wall and a few routes left to try. Some afternoons are best measured in small wins.

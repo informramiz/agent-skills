@@ -1,0 +1,3 @@
+<!-- channel: docs -->
+<!-- status: PASS -->
+The new service works as an AI assistant. Use `/status` to get its current state.

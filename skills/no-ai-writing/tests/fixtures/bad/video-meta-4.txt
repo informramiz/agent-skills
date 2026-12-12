@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How a nyckelharpa changes notes
+The moving parts are easy to see once the cover comes off. Watch the keys from the side and you’ll see what each one does.

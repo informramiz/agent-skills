@@ -1,0 +1,3 @@
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The bulb on the second-floor stairwell has been out since Monday. It is a 60 W E27 in a cage fitting, so I need the ladder from the cellar. Can you leave the key at the desk?

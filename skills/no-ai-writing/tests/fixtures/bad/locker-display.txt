@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The locker display goes blank after a successful pickup. The door still unlocks, but the confirmation message never appears. Please check whether the display receives the updated status after the latch opens.

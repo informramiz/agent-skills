@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Karst springs offer a window into a hidden world. Rain soaks into limestone, runs through cracks the width of a finger and comes out weeks later at a pool in the valley floor. Each spring tells a story of the rock it crossed. The water carries lime, a little clay and the memory of the last storm.

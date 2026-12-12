@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Ambergris can spend years at sea before washing ashore. Salt water and sunlight alter its smell over time, turning a waxy lump into something perfumers once paid handsomely to buy. The beach is just the last stop in a much longer journey.

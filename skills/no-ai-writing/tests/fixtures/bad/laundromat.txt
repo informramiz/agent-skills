@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+Someone left a half-finished puzzle on the folding table at the laundromat, and by Friday it had a corner done. That small change got me thinking about how shared spaces work when everyone adds a little.

@@ -1,0 +1,3 @@
+<!-- channel: social -->
+<!-- expect: text-66b:WARN -->
+Can you say hello to Priya for me? I've got her scarf.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+A woodpecker hits a tree hard enough for us to hear it across the yard. So why doesn’t it knock itself out? Watch the bird’s head as it strikes. Its skull moves with the beak, which helps send the force into the wood.

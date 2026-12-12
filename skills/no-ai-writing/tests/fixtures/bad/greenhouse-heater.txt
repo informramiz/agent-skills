@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: listing -->
+<!-- status: PASS -->
+Greenhouse heater, 1.5 kW. Designed with a tip-over switch and a dial thermostat. The steel case stands up to damp air and cold nights. Built for year-round reliability.

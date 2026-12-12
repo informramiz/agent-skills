@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: listing -->
+<!-- status: PASS -->
+Keep your quern steady while you grind. This ash stand cups the lower stone, so you can turn the handle without having to brace the base with your knee.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+The optical plummet check runs with the tripod in the same position, so you can catch a shift before moving to the next station. Start with the mark nearest the center and work through each rotation in turn.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+One wet nose, two muddy paws, and zero regrets. There’s always time for one more lap around the agility course.

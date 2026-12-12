@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Save the trace from the sweep menu before you change the stage temperature. This gives you a reliable starting point for comparing measurements across runs.

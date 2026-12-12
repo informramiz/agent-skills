@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: Why the elevator mirror is there
+That mirror can change how a ride feels before you even notice it. We look at where the idea came from and why it still turns up in newer buildings.

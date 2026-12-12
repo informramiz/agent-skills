@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+A row of frost-covered teasels at the edge of the allotment. The garden has gone still, but there's plenty to see if you slow down.

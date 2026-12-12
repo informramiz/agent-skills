@@ -1,0 +1,3 @@
+<!-- channel: caption -->
+<!-- expect: text-r2-cap:FAIL, text-r2-cap-magic:FAIL -->
+Golden hour magic ✨ There's something truly special about watching the sun dip below the horizon. Nature never fails to amaze! 🌅 #sunset #goldenhour #nature

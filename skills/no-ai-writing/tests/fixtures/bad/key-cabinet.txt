@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The key cabinet is still showing the old assignments after a badge is replaced. I can reproduce this on two cabinets. The new assignment appears after a restart, so the change seems to be saved even though the screen doesn’t update.

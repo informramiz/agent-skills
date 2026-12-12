@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Picture this: You crack open a geode expecting an ordinary rock, and there’s a pocket of crystals inside. But how did those crystals get there in the first place? Let’s find out.

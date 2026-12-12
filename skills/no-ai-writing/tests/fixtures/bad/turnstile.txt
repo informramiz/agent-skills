@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+Morning light on the old brass turnstile. A small detail from a place most people pass without a second glance.

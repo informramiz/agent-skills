@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+How do sand dollars get their star-shaped pattern? In this episode, we follow a sand dollar from its early stages to adulthood and find out what those five petals are actually for.

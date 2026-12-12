@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+I spent the morning watching a cooper fit a single stave. Most of the work happened before the mallet ever came out. It was a good reminder that getting the fit right early can save a lot of force later.

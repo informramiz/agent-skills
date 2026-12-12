@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+At first glance, this looks like a brass key. Watch what happens when I turn the handle. The little wheel traces a line in the wax, and suddenly you can see why a rose engine needs so much room to move.

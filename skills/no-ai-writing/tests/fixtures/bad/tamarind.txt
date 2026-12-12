@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+Two bowls of tamarind soup and an empty table by the window. Some afternoons are better when there’s nowhere else you need to be.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+Afternoon light catching the copper on the old weathervane. The green patina tells the story of years spent out in the elements.

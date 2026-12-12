@@ -1,0 +1,3 @@
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The overnight export wrote return1view2.csv at 02:14. I moved it to the June folder.

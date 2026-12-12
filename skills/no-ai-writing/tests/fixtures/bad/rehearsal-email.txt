@@ -1,0 +1,8 @@
+<!-- expect: text-r2-b3-mail:WARN, text-density:FAIL -->
+<!-- channel: email -->
+<!-- status: FAIL -->
+Subject: An update on the rehearsal room
+Hi everyone,
+We're writing to let you know that the rehearsal room will be closed on Tuesday while the floor is repaired. We appreciate your flexibility and will share an update as soon as the room is ready.
+Best,
+The studio team

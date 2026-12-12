@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Watch the clay at the edge of the wheel. As the potter moves her thumb inward, the rim begins to narrow. That small motion changes the shape of the whole pot, even though most of the clay never touches her thumb.

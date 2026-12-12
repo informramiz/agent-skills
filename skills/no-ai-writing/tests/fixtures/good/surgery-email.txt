@@ -1,0 +1,3 @@
+<!-- channel: email -->
+<!-- status: WARN -->
+I hope this finds you well after Tuesday’s surgery. Mina left your soup on the top shelf.

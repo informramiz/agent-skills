@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: WARN -->
+Title: Why wood frogs freeze in winter
+A wood frog can spend weeks with ice inside its body. Follow what happens from the first hard frost to the spring thaw, and see how a heartbeat can come back after months of silence.

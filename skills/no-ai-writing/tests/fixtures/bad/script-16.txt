@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Watch the wick when I bring the glass down. The flame shrinks, then goes blue at the base. That little change tells us more about what's happening inside the jar than the smoke does.

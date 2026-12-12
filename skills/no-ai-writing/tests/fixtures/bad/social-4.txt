@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+We spent Saturday learning to play carrom on a board that had lost most of its powder. By the end, getting a clean shot felt like a victory in itself.

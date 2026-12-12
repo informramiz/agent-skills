@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Before replacing the rain gauge battery, save a copy of the existing readings. Once the new battery is installed, check the clock against your reference station. This helps keep the records comparable across the changeover.

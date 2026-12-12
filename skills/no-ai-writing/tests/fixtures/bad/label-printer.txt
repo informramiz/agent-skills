@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The label printer now reconnects after a paper change. The update addresses the underlying connection issue and should provide a more consistent printing experience. Please reopen this ticket if the problem persists.

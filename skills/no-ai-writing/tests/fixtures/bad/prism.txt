@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The prism alignment check is still returning inconsistent results after recalibration. The next step is to compare readings from both mounts and document any repeatable differences. That should help narrow down where the drift is coming from.

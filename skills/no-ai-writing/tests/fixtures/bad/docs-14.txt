@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Set the capture window to 90 seconds before the predicted contact time. The window is wider than a fixed two-minute setting, which gives you more room to recover from a late start.

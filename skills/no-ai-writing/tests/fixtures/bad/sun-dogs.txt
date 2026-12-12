@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+Two bright spots, one very cold morning. A little winter magic, courtesy of physics. Taken at 8:10 from the Ridge road, minus 22.

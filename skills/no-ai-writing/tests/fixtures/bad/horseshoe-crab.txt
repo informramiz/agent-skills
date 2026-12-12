@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Picture a horseshoe crab moving across the sand at dusk. Those little tracks behind it tell a bigger story about a shoreline that comes alive when most of us are heading home.

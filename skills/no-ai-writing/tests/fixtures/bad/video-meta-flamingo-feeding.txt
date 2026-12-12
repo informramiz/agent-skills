@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How flamingos feed with their heads upside down
+Description: The flamingo beak looks unusual for a reason. Follow along and learn how it filters mud, brine shrimp and algae.

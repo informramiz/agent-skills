@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The likely cause is the date column in the baptism-register import. A good next step is to check the format on the rows that failed. Once we've confirmed the format, I'll rerun the import for the 1881 volume.

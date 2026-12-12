@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Choose the language you want to use for the call queue. The selection applies to callers who join after you save. If you manage more than one queue, check each one separately so callers hear the right greeting.

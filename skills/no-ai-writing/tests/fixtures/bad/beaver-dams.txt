@@ -1,0 +1,5 @@
+<!-- expect: text-r2-b3-teaser:WARN, text-r2-b3-preview:WARN, text-density:FAIL -->
+<!-- channel: video-meta -->
+<!-- status: FAIL -->
+Title: How beavers change a river
+See how a single dam can reshape an entire stretch of water. Along the way, we'll look at the animals that move in, the trees that disappear, and what happens when the dam breaks.

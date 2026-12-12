@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Before you reseat the anemometer cup assembly, make sure the shaft turns freely. A quick spin by hand is usually enough to tell whether the bearing is binding. Taking a moment to check now can save you from having to reopen the housing later.

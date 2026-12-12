@@ -1,0 +1,3 @@
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The soak test stopped at 16:23. Fuse F8 was still intact. I left the panel open for Mina.

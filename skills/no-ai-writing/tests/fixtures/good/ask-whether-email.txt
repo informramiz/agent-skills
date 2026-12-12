@@ -1,0 +1,3 @@
+<!-- channel: email -->
+<!-- status: WARN -->
+Could you ask Tom whether you're on the rota or just covering for Priya?

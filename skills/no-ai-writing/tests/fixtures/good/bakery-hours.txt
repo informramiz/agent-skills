@@ -1,0 +1,6 @@
+<!-- channel: email -->
+<!-- status: PASS -->
+Subject: New opening hours
+Hi all,
+From 6 January the bakery opens at 7 am instead of 6 am on weekdays. Saturday hours stay the same, 6 am to 1 pm. Early orders can still be collected from the side door.
+Sam

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Sundials are a simple reminder that time can be read in the world around us. As a shadow moves across the dial, the passing hours take on a shape you can see.

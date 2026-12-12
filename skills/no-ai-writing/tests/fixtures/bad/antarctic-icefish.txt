@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Imagine swimming in water that sits just below freezing. The icefish does it every day with almost no red blood cells. So how does it get by? The answer is a little surprising. Its blood is pale and thin, and the fish absorbs oxygen straight from the cold water through its skin.

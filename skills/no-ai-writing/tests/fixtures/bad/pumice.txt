@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Picture a lump of pumice floating in a glass. Strange, right? All those tiny pockets of air change how the rock behaves, and that little detail makes a surprisingly big difference.

@@ -1,0 +1,10 @@
+<!-- channel: article -->
+<!-- status: PASS -->
+Voice keys, left to right:
+
+Full stop.
+
+Comma.
+
+Question mark.
+

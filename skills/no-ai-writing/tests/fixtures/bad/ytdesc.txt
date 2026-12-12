@@ -1,0 +1,7 @@
+<!-- channel: video-meta -->
+<!-- expect: text-r2-ytdesc:FAIL, text-r2-bait:FAIL -->
+Is the Pixel 10 worth upgrading to in 2026? In this in-depth review, we take a closer look at the design, camera performance, battery life, and overall value to help you make an informed decision.
+
+From its sleek new design to its impressive AI-powered features, the Pixel 10 brings a lot to the table. But does it live up to the hype? Watch until the end to find out!
+
+Don't forget to like, subscribe, and hit the notification bell so you never miss an update.

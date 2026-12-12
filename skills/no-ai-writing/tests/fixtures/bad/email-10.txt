@@ -1,0 +1,9 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Hi Priya,
+
+I wanted to check whether the bale of kapok padding is still on track for Thursday. If the timing has shifted, could you send me an updated arrival window so I can make sure someone is there to receive it?
+
+Thanks,
+Mara

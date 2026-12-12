@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Before changing the DNS record, save a copy of the current value. This gives you something to restore if the new address doesn't resolve. After you save the change, check the record from a different network to confirm that it has propagated.

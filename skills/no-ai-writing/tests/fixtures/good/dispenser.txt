@@ -1,0 +1,2 @@
+<!-- channel: docs -->
+Reset the dispenser after replacing the coil. If it still won’t pull, check pin 4 against the chassis.

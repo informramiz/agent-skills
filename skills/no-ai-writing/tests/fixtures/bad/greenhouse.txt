@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The greenhouse thermostat now displays the correct set point after a restart. I’ve checked the behavior on both displays and confirmed that the setting persists. Please flag any further discrepancies so we can investigate them separately.

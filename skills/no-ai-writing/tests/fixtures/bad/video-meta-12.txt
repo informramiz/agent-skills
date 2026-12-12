@@ -1,0 +1,6 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How a Fog Bell Carries Across Water
+
+A harbor bell sounds simple until you stand on the far side of the breakwater. We test three striking speeds and listen for what actually makes it across.

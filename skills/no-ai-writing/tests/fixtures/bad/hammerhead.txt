@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: Hammerheads hunting buried rays
+Hammerhead sharks sweep their wide heads across the sand to find stingrays buried below. Along the way, we look at what the head shape means for the way it hunts.

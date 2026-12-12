@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+A binturong asleep with one paw hanging over the branch. Some days, that looks like the right amount of effort.

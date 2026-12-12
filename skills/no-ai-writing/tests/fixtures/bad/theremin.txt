@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How a theremin makes sound
+A hand moves through the air, and a note changes without anything being touched. This short film follows the signal from the antenna to the speaker and shows what changes when the player moves farther away.

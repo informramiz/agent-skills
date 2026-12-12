@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+A groyne changes where the beach grows. Sand moving along the shore stops against the timber wall, piles up on one side and thins out on the other. That makes a single structure part of a much bigger shoreline story.

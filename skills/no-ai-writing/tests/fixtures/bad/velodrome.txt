@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+Evening light on the outdoor velodrome. The last riders have gone home, and for a few minutes the whole track belongs to the shadows.

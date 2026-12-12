@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+First night back under the lights with the roller derby crew. Sore legs, loud cheers, and the kind of energy you wish you could bottle.

@@ -1,0 +1,7 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: WARN -->
+Hi everyone,
+Our cafeteria is switching to reusable takeout boxes next Monday. It’s a small change that can make a real difference over time. Thanks for helping us make the transition a smooth one.
+Best,
+Facilities

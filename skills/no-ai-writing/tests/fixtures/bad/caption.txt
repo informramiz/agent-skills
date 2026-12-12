@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: caption -->
+<!-- status: PASS -->
+A tray of salak at the market this morning. The peel looks like snakeskin, but underneath it is pale fruit with a sharp, sweet bite.

@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Replay gives you a way to recover missed events without rebuilding your integration. Start by selecting a time window. The service sends each event again with its original ID, so your existing deduplication logic still applies.

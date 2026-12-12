@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: listing -->
+<!-- status: PASS -->
+A simple home for your spinning tops. The open shelves keep every top easy to see, the sturdy base keeps the stand steady, and the clean finish suits any room. A thoughtful choice for anyone who loves a classic toy.

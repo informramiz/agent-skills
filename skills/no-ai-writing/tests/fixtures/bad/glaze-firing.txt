@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Hey everyone, welcome back to the channel. Today I'm firing a batch of glazed bowls and showing the schedule I use. Holding the kiln at peak temperature for ten minutes will dramatically improve your surface finish. Stick around as we open the kiln and look at the results.

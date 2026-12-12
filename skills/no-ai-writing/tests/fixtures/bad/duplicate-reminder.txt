@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The duplicate reminder seems to happen when an appointment is moved after the first message goes out. I've added the steps below so we can check whether the old reminder is being cleared. Once we know where the extra message comes from, we can decide how to handle it.

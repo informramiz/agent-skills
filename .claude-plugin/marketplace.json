@@ -16,6 +16,15 @@
       "skills": [
         "./skills/ai-look-check"
       ]
+    },
+    {
+      "name": "no-ai-writing",
+      "description": "Text gate that checks copy for the signs of machine-written writing: stock phrases, chatbot residue, tool traces, placeholders, invisible characters and hype openers, in 9 channels (article, docs, script, caption, social, listing, video-meta, email, ticket), with a by-eye review.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/no-ai-writing"
+      ]
     }
   ]
 }

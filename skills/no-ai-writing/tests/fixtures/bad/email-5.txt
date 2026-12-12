@@ -1,0 +1,6 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Subject: Thursday's carrageenan delivery
+Hi Rina,
+I wanted to check in about Thursday's carrageenan delivery. Could you confirm that the bags will arrive before noon? Thanks for working with us on the timing.

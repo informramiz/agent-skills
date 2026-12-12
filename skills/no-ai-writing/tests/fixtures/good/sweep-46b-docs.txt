@@ -1,0 +1,3 @@
+<!-- channel: docs -->
+<!-- expect: text-46b:WARN -->
+If the pump trips again, feel free to ask in the plant-room channel.

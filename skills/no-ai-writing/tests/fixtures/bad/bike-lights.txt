@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+Our neighborhood is trying something new this Saturday: a bicycle light check outside the pool. Stop by with your bike and we’ll take a look at what’s working and what needs replacing. It’s a chance to make the ride home a little safer for everyone.

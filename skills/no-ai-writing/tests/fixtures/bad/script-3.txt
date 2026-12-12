@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Watch the cap on this film canister as I press it down. The rim bends just far enough to slip over the lip, then springs back into place. That tiny bit of movement is what gives the cap its snap.

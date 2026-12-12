@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+A seed library works because someone takes a few seeds, grows them, and brings some back. That small exchange gives the next gardener a place to start. Over time, the collection starts to reflect the people who use it.

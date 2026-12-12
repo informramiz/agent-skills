@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: social -->
+<!-- status: PASS -->
+The neighborhood handball wall is open again. A fresh coat of paint gives players a place to practice, meet their neighbors, and spend a little more time outside. Stop by this weekend and give it a try.

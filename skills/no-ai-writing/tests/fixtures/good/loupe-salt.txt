@@ -1,0 +1,3 @@
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The loupe has a white salt ring on the lens barrel. I wiped it with a damp cloth and the ring came off.

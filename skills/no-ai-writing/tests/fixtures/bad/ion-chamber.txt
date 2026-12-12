@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Set the ion chamber logger to a 10 s interval before each run. This step helps keep readings comparable and reduces the chance of a mismatch. Export the log as CSV when the run ends.

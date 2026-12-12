@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Choose a braze profile before starting the induction cycle. Once the profile is saved, the controller can apply the same settings to future runs, making it easier to get consistent results.

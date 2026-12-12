@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Hi Priya,
+Just checking in about the duck decoy pickup. If Saturday still works for you, I can meet you by the rink at ten. Thanks again for making the time, and looking forward to catching up!

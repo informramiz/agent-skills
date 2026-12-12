@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Salt marshes sit at the meeting point of land and sea. Their grasses slow incoming water and trap sediment, gradually building up the ground beneath them. Over time, this process creates a natural buffer that helps protect nearby communities from flooding.

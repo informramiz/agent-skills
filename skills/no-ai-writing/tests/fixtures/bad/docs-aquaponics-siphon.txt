@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+To prime the aquaponics bell siphon, fill the grow bed until water reaches the top of the standpipe. Once the flow starts, watch for a steady stream at the outlet. If the siphon breaks too early, check the seal before adjusting the inlet flow.

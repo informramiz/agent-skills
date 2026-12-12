@@ -1,0 +1,3 @@
+<!-- channel: email -->
+<!-- status: WARN -->
+Could you check whether you're down for the 6:20 train or the 7:05? I have to tell Vik which one to meet.

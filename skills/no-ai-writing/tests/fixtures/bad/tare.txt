@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: PASS -->
+I’ve updated the scale calibration screen to keep the tare value after a reconnect. This should make it easier to pick up where you left off without repeating the setup.

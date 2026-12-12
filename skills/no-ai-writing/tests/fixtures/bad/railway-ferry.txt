@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How a ferry loads railway wagons
+Railway wagons roll straight from the terminal onto the ferry. The camera follows the loading crew as they line up the tracks and secure each wagon before departure.

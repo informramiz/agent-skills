@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How One Steelpan Dent Changes a Note
+This video follows one note from the first hammer strike to the finished pan, and shows how a single dent shifts the pitch.

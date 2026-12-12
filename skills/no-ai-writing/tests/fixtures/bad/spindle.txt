@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+To archive a spindle profile, start by opening the calibration panel. From there, select the profile you want to keep and save it as a separate file. This way, you can restore the settings later without having to start from scratch.

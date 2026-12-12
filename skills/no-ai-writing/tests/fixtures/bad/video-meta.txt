@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: Cleaning a concertina reed pan
+One note kept buzzing after the bellows had stopped moving. This video follows the repair from the first sound check to the moment the reed goes back in.

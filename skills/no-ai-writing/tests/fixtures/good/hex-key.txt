@@ -1,0 +1,3 @@
+<!-- channel: docs -->
+<!-- status: PASS -->
+Use a 5 mm hex key to loosen the two clamp bolts. Slide the bracket 10 mm toward the rail, then tighten both bolts to 6 Nm.

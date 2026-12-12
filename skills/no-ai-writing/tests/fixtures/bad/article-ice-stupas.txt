@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: WARN -->
+Ice stupas look like magic, but the answer starts with gravity. Meltwater from a glacier runs down a pipe, and the pressure at the bottom pushes it up through a fountain nozzle. Cold air does the rest, freezing each spray into a thin shell that builds on the last one. The result is a cone of ice that can hold water into the dry months.

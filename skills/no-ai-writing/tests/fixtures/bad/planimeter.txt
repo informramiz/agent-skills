@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How a planimeter measures area
+A planimeter can measure the area of an irregular shape by tracing just its edge. Follow the motion of the little wheel to see how the reading changes as the tracing arm moves.

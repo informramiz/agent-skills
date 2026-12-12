@@ -1,0 +1,6 @@
+<!-- expect: by-eye -->
+<!-- channel: email -->
+<!-- status: PASS -->
+Subject: Pick-up time for the sousaphone
+Hi Jo,
+Could we move Thursday’s pick-up to 4:30? That would give the brass tutor time to finish the last lesson before we bring the case downstairs. Thanks for working around the change.

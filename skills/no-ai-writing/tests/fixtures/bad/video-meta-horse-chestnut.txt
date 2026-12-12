@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: Why Horse Chestnuts Split
+A quick look at what makes horse chestnut husks crack open and the little clues that tell you when they’re about to drop. You’ll see what to look for on your next walk.

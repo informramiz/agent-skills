@@ -1,0 +1,4 @@
+<!-- expect: text-66b:WARN -->
+<!-- channel: social -->
+<!-- status: WARN -->
+I stopped at Bay 3 to say goodbye to Nora. We split the last fig.

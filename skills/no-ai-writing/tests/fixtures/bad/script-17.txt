@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+Watch the bucket on this shaduf. It starts out heavy, but look what happens when the pole swings back. A lump of clay at the other end does more of the work than you might think.

@@ -1,0 +1,5 @@
+<!-- channel: listing -->
+<!-- status: PASS -->
+Discover
+
+The card reader only takes chip cards. Swipe and tap cards are declined. Reader is 9 cm wide, USB powered, and the cable is 1.2 m.

@@ -1,0 +1,5 @@
+<!-- expect: by-eye -->
+<!-- channel: video-meta -->
+<!-- status: PASS -->
+Title: How a loom shuttle carries thread
+A close look at the shuttle as it moves between the threads of a table loom. We follow one pass from start to finish and explain how the weaver keeps the edge even.

@@ -1,0 +1,2 @@
+<!-- channel: email -->
+Send the scan as ward_6_rota_final.pdf by noon.

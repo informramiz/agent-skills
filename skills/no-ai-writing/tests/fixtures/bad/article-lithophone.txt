@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: article -->
+<!-- status: PASS -->
+Lithophones are stone or metal slabs cut to ring at set pitches, and some museums keep a few on display. Each slab is trimmed until it sounds the right note. Put two slabs side by side and you can hear the difference before you know why.

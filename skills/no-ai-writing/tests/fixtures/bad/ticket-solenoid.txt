@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: WARN -->
+The solenoid test is currently blocked by an intermittent signal on the return line. The next step is to confirm whether the fault is in the harness or the controller. Once that's clear, we can proceed with the replacement.

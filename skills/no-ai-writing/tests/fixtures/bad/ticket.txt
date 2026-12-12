@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: PASS -->
+The microfiche transport stops after the second frame advance. I was able to reproduce this with the attached scan sequence. Please investigate the cause and let me know if any additional information would be helpful.

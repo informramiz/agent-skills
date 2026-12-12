@@ -1,0 +1,6 @@
+<!-- channel: listing -->
+<!-- status: PASS -->
+Used gear.
+- MODEL: DMC-G7K/LUMIX
+- SERIAL: 1AA034567/02
+- PART NUMBER: 209.100.03

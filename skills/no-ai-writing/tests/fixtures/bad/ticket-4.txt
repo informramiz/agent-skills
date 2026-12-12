@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: PASS -->
+I’ve updated the neutron chopper phase offset and checked it against yesterday’s capture. The timestamps now line up as expected. The next run should give us a clearer picture of how it behaves over a full shift.

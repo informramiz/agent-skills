@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: script -->
+<!-- status: PASS -->
+That little vane in a grain moisture meter has a job. As the sample settles, it turns a handful of kernels into a reading someone can use.

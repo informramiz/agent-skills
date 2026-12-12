@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: ticket -->
+<!-- status: PASS -->
+I’ve moved the choir riser inspection to Thursday to give the venue team time to clear the stage. The checklist is attached for reference. Please flag anything that needs to be added before the visit.

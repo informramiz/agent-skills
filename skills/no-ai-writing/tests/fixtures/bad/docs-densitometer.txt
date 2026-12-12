@@ -1,0 +1,4 @@
+<!-- expect: by-eye -->
+<!-- channel: docs -->
+<!-- status: PASS -->
+Select the kerosene profile before starting the densitometer. The selected profile determines how the instrument converts the raw reading into a density value. If you're working with multiple fuels, confirm the profile before each measurement to keep readings comparable.
