@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # bench.sh argument errors, and full runs against the stub claude. No API calls.
+# shellcheck disable=SC2016 # commands for the child shell stay in single quotes on purpose
 set -euo pipefail
 
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
@@ -159,7 +160,7 @@ ln -s "$tmp/nowhere" "$odd/dangling"
 run --tasks "$odd" --repo "$repo" --out "$tmp/skips" --arm a
 expect "good task still runs" test "$rc" -eq 0
 for message in ".hid: hidden" "noprompt: no prompt.md" "badprompt: prompt.md is a broken symlink" "dangling: broken symlink"; do
-  expect "reports skipped $message" says "skipping task folder $message"
+  expect "reports skipped $message" says "skipped task folder $message"
 done
 
 # a failed claude run or check exits 1.
@@ -277,6 +278,133 @@ if [[ "$(id -u)" -ne 0 ]]; then
 fi
 
 expect_error "failing --setup stops the run" "--setup failed" "${base[@]}" --arm s --setup false
+
+gone() { # a pid that is no longer running, allowing a moment for the kill to land
+  local tries
+  for ((tries = 0; tries < 30; tries++)); do
+    kill -0 "$1" 2>/dev/null || return 0
+    sleep 0.1
+  done
+  return 1
+}
+mkdir -p "$tmp/safe"
+
+# files bench.sh writes are never created through a symlink or onto a special file.
+mkdir "$tmp/ledgerlink"
+ln -s "$tmp/safe/ledger-target.tsv" "$tmp/ledgerlink/ledger.tsv"
+expect_error "ledger symlink refused" "must be a regular" "${fresh[@]}" --out "$tmp/ledgerlink" --arm a
+expect "nothing written through the ledger symlink" test ! -e "$tmp/safe/ledger-target.tsv"
+expect_error "log symlink refused" "refusing to write to a symlink" "${fresh[@]}" --out "$tmp/loglink" --arm a \
+  --setup "ln -s '$tmp/safe/log-target' '$tmp/loglink/a/one-r1.jsonl'"
+expect "nothing written through the log symlink" test ! -e "$tmp/safe/log-target"
+expect_error "kept store symlink refused" "refuses a symlink" "${fresh[@]}" --out "$tmp/storelink" --arm a \
+  --keep made --setup "echo x >made; rm -rf '$tmp/storelink/a/.keep'; ln -s '$tmp/safe' '$tmp/storelink/a/.keep'"
+expect "nothing written through the kept store symlink" test -z "$(ls -A "$tmp/safe")"
+
+# a committed symlink that leads out of the copy is refused before anything runs.
+outlink="$tmp/outlink"
+mkdir -p "$outlink" "$tmp/outside-dir"
+ln -s "$tmp/outside-dir" "$outlink/.claude"
+git -C "$outlink" init -q
+git -C "$outlink" add -A
+git -C "$outlink" -c user.name=test -c user.email=test@example.com commit -qm link
+run --tasks "$tmp/tasks" --repo "$outlink" --out "$tmp/outlinkout" --arm a
+expect "symlink out of the copy exits 2" test "$rc" -eq 2
+expect "symlink out of the copy named" says "leads outside it: .claude"
+expect "nothing written outside the copy" test -z "$(ls -A "$tmp/outside-dir")"
+
+# inherited git variables and a moving source HEAD do not change what is copied.
+heads="$tmp/heads.log"
+GIT_DIR="$repo/.git" GIT_WORK_TREE="$repo" GIT_INDEX_FILE="$tmp/idx" run "${fresh[@]}" --out "$tmp/gitenv" --arm a \
+  --setup 'git rev-parse --show-toplevel >/dev/null && test "$(git rev-parse --git-dir)" = .git'
+expect "inherited git variables are ignored" test "$rc" -eq 0
+expect "source repo has no FETCH_HEAD" test ! -e "$repo/.git/FETCH_HEAD"
+expect "source repo still clean" test -z "$(git -C "$repo" status --porcelain)"
+pinrepo="$tmp/pinrepo"
+git init -q "$pinrepo"
+echo one >"$pinrepo/f"
+git -C "$pinrepo" add -A
+git -C "$pinrepo" -c user.name=test -c user.email=test@example.com commit -qm one
+run --tasks "$tmp/tasks" --repo "$pinrepo" --out "$tmp/pin" --arm a --reps 2 --setup "
+  git rev-parse HEAD >>'$heads'
+  test -f '$tmp/moved' || { touch '$tmp/moved'; git -C '$pinrepo' -c user.name=t -c user.email=t@example.com commit -q --allow-empty -m moved; }"
+expect "source HEAD moving mid-run changes nothing" test "$rc" -eq 0
+expect "every run copies the pinned commit" test "$(sort -u "$heads" | wc -l | tr -d ' ')" -eq 1
+
+# a command's leftover children are stopped when it ends.
+run "${fresh[@]}" --out "$tmp/leftover" --arm a --setup "sleep 30 >/dev/null 2>&1 & echo \$! >'$tmp/leftover.pid'"
+expect "setup with a background child succeeds" test "$rc" -eq 0
+expect "background child of setup is stopped" gone "$(cat "$tmp/leftover.pid")"
+if command -v timeout >/dev/null || command -v gtimeout >/dev/null; then
+  mkdir -p "$tmp/slowcheck/t"
+  echo p >"$tmp/slowcheck/t/prompt.md"
+  # shellcheck disable=SC2016
+  echo "bash -c 'trap \"\" TERM; exec sleep 30' >/dev/null 2>&1 & echo \$! >'$tmp/stubborn.pid'; wait" >"$tmp/slowcheck/t/check.sh"
+  run --tasks "$tmp/slowcheck" --repo "$repo" --out "$tmp/slowcheckout" --arm a --timeout 1
+  expect "timed out check exits 1 with a child that ignores TERM" test "$rc" -eq 1
+  expect "child that ignores TERM is killed after the grace period" gone "$(cat "$tmp/stubborn.pid")"
+fi
+
+# cleanup restores permissions, and fails loudly when it cannot remove the copy.
+run "${fresh[@]}" --out "$tmp/chmod0" --arm a --after-rep 'chmod 000 "$PWD"'
+expect "copy made unreadable is still removed" test "$rc" -eq 0
+expect "unreadable copy leaves nothing behind" test -z "$(ls -A "$TMPDIR")"
+if [[ "$(id -u)" -ne 0 ]]; then
+  run "${fresh[@]}" --out "$tmp/stuck" --arm a --setup 'chmod 500 "$TMPDIR"'
+  chmod 700 "$TMPDIR"
+  expect "copy that cannot be removed exits nonzero" test "$rc" -ne 0
+  expect "copy that cannot be removed is reported" says "could not remove"
+  rm -rf "${TMPDIR:?}"/*
+fi
+
+# task names that differ only in case are refused; some filesystems cannot hold both.
+mkdir -p "$tmp/casetasks/Same"
+mkdir -p "$tmp/casetasks/same" 2>/dev/null || true
+if [[ "$(find "$tmp/casetasks" -mindepth 1 -maxdepth 1 | wc -l | tr -d ' ')" -eq 2 ]]; then
+  echo p >"$tmp/casetasks/Same/prompt.md"
+  echo p >"$tmp/casetasks/same/prompt.md"
+  expect_error "task names that differ only in case refused" "must differ ignoring case" \
+    --tasks "$tmp/casetasks" --repo "$repo" --out "$tmp/caseout" --arm a
+else
+  echo "skip case-colliding task names: this filesystem ignores case"
+fi
+
+# special files cannot be kept, and a kept file is not lost to one.
+expect_error "keep a pipe refused" "not a pipe, socket or device" "${fresh[@]}" --out "$tmp/fifo" --arm a \
+  --keep state --setup 'mkfifo state'
+# shellcheck disable=SC2016
+run "${fresh[@]}" --out "$tmp/fifo2" --arm a --keep state \
+  --setup "if [ -f '$tmp/fifo2.flag' ]; then rm -f state; mkfifo state; else echo kept >state; touch '$tmp/fifo2.flag'; fi"
+expect "pipe replacing a kept file exits 2" test "$rc" -eq 2
+expect "kept file survives the pipe" grep -qx kept "$tmp/fifo2/a/.keep/state"
+
+# each arm leaves a status marker that the summary reports.
+run "${fresh[@]}" --out "$tmp/status" --arm ok
+expect "finished arm marked complete" grep -qx complete "$tmp/status/ok/.status"
+run "${fresh[@]}" --out "$tmp/status" --arm early --after-rep false
+expect "arm stopped by --after-rep exits 2" test "$rc" -eq 2
+expect "stopped arm marked failed" grep -qx failed "$tmp/status/early/.status"
+expect "every run of the stopped arm was recorded" test "$(grep -c '^early	' "$tmp/status/ledger.tsv")" -eq 2
+output=$(python3 "$here/../summarize.py" "$tmp/status") && rc=0 || rc=$?
+expect "summary exits 1 for a stopped arm" test "$rc" -eq 1
+expect "summary names the stopped arm" says "ARM DID NOT FINISH, status marker says: early: failed"
+
+# arms started together create the ledger once.
+rm -rf "$tmp/together"
+bash "$bench" "${fresh[@]}" --out "$tmp/together" --arm x >/dev/null 2>&1 &
+pid_x=$!
+bash "$bench" "${fresh[@]}" --out "$tmp/together" --arm y >/dev/null 2>&1 &
+pid_y=$!
+wait "$pid_x" "$pid_y" || true
+expect "one header with two arms starting together" test "$(grep -c '^arm	' "$tmp/together/ledger.tsv")" -eq 1
+expect "all rows kept with two arms starting together" test "$(wc -l <"$tmp/together/ledger.tsv" | tr -d ' ')" -eq 5
+expect "lock folder removed" test ! -e "$tmp/together/.ledger.lock"
+
+# the help states the limits.
+help=$(bash "$bench" --help)
+for text in "no sandbox" "git 2.28" "without leading zeros" "gtimeout" "can also exit with it"; do
+  expect "help mentions: $text" grep -qF "$text" <<<"$help"
+done
 
 if [[ "$fails" -gt 0 ]]; then
   echo "$fails bench.sh test(s) failed"

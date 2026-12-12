@@ -89,6 +89,19 @@ class SignalTest(unittest.TestCase):
     def test_sighup_stops_the_run(self):
         self.interrupt(signal.SIGHUP, os.kill, STUB_SLEEP="60")
 
+    def test_sigterm_during_a_stuck_git_fetch_stops_the_run(self):
+        shim = self.tmp / "shim"
+        shim.mkdir()
+        real_git = subprocess.check_output(["which", "git"], env=self.env, universal_newlines=True).strip()
+        script = shim / "git"
+        script.write_text(
+            '#!/usr/bin/env bash\n'
+            'if [[ " $* " == *" fetch "* ]]; then echo "$$ $$" >"$STUB_PIDS"; exec sleep 60; fi\n'
+            f'exec "{real_git}" "$@"\n'
+        )
+        script.chmod(0o755)
+        self.interrupt(signal.SIGTERM, os.kill, PATH=f"{shim}{os.pathsep}{self.env['PATH']}")
+
     def test_child_that_ignores_term_is_killed(self):
         self.interrupt(signal.SIGTERM, os.kill, STUB_SLEEP="60", STUB_IGNORE_TERM="1")
 

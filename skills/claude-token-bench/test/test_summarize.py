@@ -113,7 +113,7 @@ class RobustnessTest(unittest.TestCase):
     def only_run(self):
         return summarize.summarize(self.out)["arms"]["a"]["per_run"][0]
 
-    def test_f2_output_priced_when_ids_share_a_price(self):
+    def test_output_priced_when_ids_share_a_price(self):
         self.write(
             call(key="1", input_tokens=100), call("claude-sonnet-5-5-20260101", key="2", input_tokens=100),
             result(1000000),
@@ -122,7 +122,7 @@ class RobustnessTest(unittest.TestCase):
         self.assertAlmostEqual(run["usd"], (200 * 2 + 1000000 * 10) / 1e6)
         self.assertEqual(run["unpriced_models"], [])
 
-    def test_f2_output_shared_across_models_and_unpriced_flagged(self):
+    def test_output_shared_across_models_and_unpriced_flagged(self):
         self.write(
             call(key="1", input_tokens=100, output_tokens=30), call("mystery", key="2", input_tokens=100, output_tokens=10),
             result(400),
@@ -132,7 +132,7 @@ class RobustnessTest(unittest.TestCase):
         self.assertEqual(run["unpriced_models"], ["mystery"])
         self.assertIn("*", self.cli().stdout)
 
-    def test_c1_wrong_types_are_skipped_and_counted(self):
+    def test_wrong_types_are_skipped_and_counted(self):
         bad = [
             call(input_tokens="10"),
             {"type": "assistant", "message": {"id": "m", "usage": [1]}},
@@ -152,7 +152,7 @@ class RobustnessTest(unittest.TestCase):
             "[" * 100000,
             '{"type":"result","usa',
         ]
-        self.write(*bad, call(key="good", input_tokens=10))
+        self.write(*bad, call(key="good", input_tokens=10), result(0))
         run = self.only_run()
         self.assertEqual(run["skipped_lines"], len(bad))
         self.assertEqual(run["tokens"]["input"], 10)
@@ -160,7 +160,7 @@ class RobustnessTest(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertIn(f"malformed stream lines skipped: a: {len(bad)}", proc.stdout)
 
-    def test_c2_bad_rows_are_counted_not_fatal(self):
+    def test_bad_rows_are_counted_not_fatal(self):
         rows = "a\t1\tt\t0\tpass\n" + "a\tx\tt\t0\tpass\t1\ts\n" + "a\t1\tt\t\tpass\t1\ts\n"
         self.write(call(input_tokens=1), ledger=HEADER + rows + ROW)
         proc = self.cli()
@@ -168,27 +168,27 @@ class RobustnessTest(unittest.TestCase):
         self.assertIn("Bad ledger.tsv rows left out, at line: 2, 3, 4", proc.stdout)
         self.assertIn("| a | 1 | 0 |", proc.stdout)
 
-    def test_c2_bom_and_quotes_are_plain_text(self):
-        quoted = 'a\t1\t"t\t0\tpass\t1\ta/t.jsonl\n'
+    def test_bom_and_quotes_are_plain_text(self):
+        quoted = 'a\t1\t"t\t0\tpass\t1\ta/q.jsonl\n'
         self.write(call(input_tokens=1), ledger="﻿" + HEADER + quoted + ROW)
         self.assertEqual(summarize.summarize(self.out)["arms"]["a"]["runs"], 2)
 
-    def test_c2_broken_header(self):
+    def test_broken_header(self):
         self.write(ledger="nonsense\n")
         proc = self.cli()
         self.assertEqual(proc.returncode, 1)
         self.assertIn("header lacks", proc.stderr)
         self.assertNotIn("Traceback", proc.stderr)
 
-    def test_c3_failed_runs_are_shown(self):
+    def test_failed_runs_are_shown(self):
         self.write(call(input_tokens=1), ledger=HEADER + "a\t1\tt\t124\tfail\t9\ta/t.jsonl\n")
         proc = self.cli()
         self.assertEqual(proc.returncode, 1)
         self.assertIn("| a | 1 | 1 | 0/1 |", proc.stdout)
         self.assertIn("a t rep 1 rc=124", proc.stdout)
 
-    def test_c12_closed_pipe_is_quiet(self):
-        self.write(call(input_tokens=1))
+    def test_closed_pipe_is_quiet(self):
+        self.write(call(input_tokens=1), result(0))
         read_end, write_end = os.pipe()
         os.close(read_end)
         try:
@@ -200,7 +200,7 @@ class RobustnessTest(unittest.TestCase):
             os.close(write_end)
         self.assertEqual((proc.returncode, proc.stderr), (0, b""))
 
-    def test_c13_json_is_strict(self):
+    def test_json_is_strict(self):
         self.write(call(input_tokens=1e308), call(key="2", input_tokens=float("inf")), result(float("nan")))
 
         def reject(value):
@@ -209,7 +209,7 @@ class RobustnessTest(unittest.TestCase):
         data = json.loads(self.cli("--json").stdout, parse_constant=reject)
         self.assertEqual(data["arms"]["a"]["skipped_lines"], 3)
 
-    def test_c15_output_without_per_call_usage_is_flagged(self):
+    def test_output_without_per_call_usage_is_flagged(self):
         self.write(result(500))
         run = self.only_run()
         self.assertFalse(run["has_data"])
@@ -223,7 +223,7 @@ class RobustnessTest(unittest.TestCase):
         self.write(call("<synthetic>", key="s", input_tokens=0), call(key="r", input_tokens=50))
         self.assertEqual(self.only_run()["first_request"], 50)
 
-    def test_b_f3_when_tables_are_printed(self):
+    def test_tables_only_when_ledger_is_readable(self):
         self.write(ledger=HEADER)
         proc = self.cli()
         self.assertEqual(proc.returncode, 1)
@@ -233,11 +233,13 @@ class RobustnessTest(unittest.TestCase):
             proc = self.cli()
             self.assertEqual((proc.returncode, proc.stdout), (1, ""))
 
-    def test_b_f5_last_result_wins(self):
-        self.write(call(input_tokens=1, output_tokens=10), result(50), result(80), {"type": "result"})
+    def test_last_result_wins(self):
+        self.write(call(input_tokens=1, output_tokens=10), result(50), result(80))
         self.assertEqual(self.only_run()["tokens"]["output"], 80)
+        self.write(call(input_tokens=1, output_tokens=10), result(50), {"type": "result"})
+        self.assertEqual(self.only_run()["tokens"]["output"], 10)
 
-    def test_b_f6_wrong_typed_type_is_counted(self):
+    def test_wrong_typed_type_is_counted(self):
         self.write({"type": 123}, {"type": ["x"]}, call(input_tokens=1))
         self.assertEqual(self.only_run()["skipped_lines"], 2)
 
@@ -246,7 +248,7 @@ class RobustnessTest(unittest.TestCase):
         self.write(*events, call(input_tokens=1))
         self.assertEqual(self.only_run()["tokens"]["input"], 1)
 
-    def test_c4_bad_ledger_rows(self):
+    def test_bad_ledger_rows(self):
         rows = [
             "a\t1\tt\t0\tpass\t1\ta/t.jsonl\tEXTRA",
             "a\t0\tt\t0\tpass\t1\ta/t.jsonl",
@@ -265,12 +267,12 @@ class RobustnessTest(unittest.TestCase):
         self.assertEqual(summary["arms"]["a"]["runs"], 1)
         self.assertEqual(self.cli().returncode, 1)
 
-    def test_c4_arm_case_is_one_arm(self):
-        self.write(call(input_tokens=1), ledger=HEADER + ROW + "A\t2\tt\t0\tpass\t1\ta/t.jsonl\n")
+    def test_arm_case_is_one_arm(self):
+        self.write(call(input_tokens=1), ledger=HEADER + ROW + "A\t2\tt\t0\tpass\t1\ta/t2.jsonl\n")
         arms = summarize.summarize(self.out)["arms"]
         self.assertEqual((list(arms), arms["a"]["runs"]), (["a"], 2))
 
-    def test_c5_closed_stdout_has_no_traceback(self):
+    def test_closed_stdout_has_no_traceback(self):
         self.write(call(input_tokens=1))
         proc = subprocess.run(
             ["bash", "-c", 'exec "$@" >&-', "bash", sys.executable, str(ROOT / "summarize.py"), str(self.out)],
@@ -278,12 +280,12 @@ class RobustnessTest(unittest.TestCase):
         )
         self.assertEqual((proc.returncode, proc.stderr), (1, "summarize.py: stdout is closed\n"))
 
-    def test_c7_split_is_capped_at_the_total(self):
+    def test_split_is_capped_at_the_total(self):
         split = {"ephemeral_5m_input_tokens": 100, "ephemeral_1h_input_tokens": 100}
         self.write(call(input_tokens=1, cache_creation_input_tokens=10, cache_creation=split))
         self.assertEqual(self.only_run()["context_processed"], 11)
 
-    def test_c8_missing_and_empty_streams_differ(self):
+    def test_missing_and_empty_streams_differ(self):
         rows = ROW + "a\t2\tt\t0\tpass\t1\ta/gone.jsonl\na\t3\tt\t0\tpass\t1\ta/empty.jsonl\n"
         self.write(call(input_tokens=1), ledger=HEADER + rows)
         (self.out / "a" / "empty.jsonl").write_text("")
@@ -294,6 +296,65 @@ class RobustnessTest(unittest.TestCase):
     def test_model_name_cannot_break_the_table(self):
         self.write(call("x|y\n\ud800", input_tokens=1))
         self.assertIn("x?y??", self.cli().stdout)
+
+    def test_stream_without_result_is_partial(self):
+        self.write(call(input_tokens=5, output_tokens=10))
+        run = self.only_run()
+        self.assertEqual((run["stream_state"], run["tokens"]["output"], run["tokens"]["input"]), ("no_result", 10, 5))
+        proc = self.cli()
+        self.assertEqual(proc.returncode, 1)
+        self.assertIn("PARTIAL", proc.stdout)
+
+    def test_error_result_is_a_failed_stream(self):
+        self.write(call(input_tokens=5), {"type": "result", "is_error": True, "usage": {"output_tokens": 3}})
+        proc = self.cli()
+        self.assertEqual(self.only_run()["stream_state"], "error")
+        self.assertEqual(proc.returncode, 1)
+        self.assertIn("PARTIAL", proc.stdout)
+        self.write(call(input_tokens=5), {"type": "result", "is_error": False})
+        self.assertEqual(self.cli().returncode, 0)
+
+    def test_line_that_is_not_an_object_is_skipped_and_counted(self):
+        self.write("null", "5", '"text"', call(input_tokens=1), result(0))
+        self.assertEqual(self.only_run()["skipped_lines"], 3)
+
+    def test_known_model_survives_a_partial_repeat(self):
+        self.write(call(key="m", input_tokens=100), call("", key="m", output_tokens=10), result(10))
+        run = self.only_run()
+        self.assertEqual(run["unpriced_models"], [])
+        self.assertAlmostEqual(run["usd"], (100 * 2 + 10 * 10) / 1e6)
+
+    def test_two_rows_sharing_a_stream_are_not_counted_twice(self):
+        row2 = "a\t1\tT\t0\tpass\t1\ta/t.jsonl\n"
+        self.write(call(input_tokens=7), result(0), ledger=HEADER + ROW + row2)
+        summary = summarize.summarize(self.out)
+        self.assertEqual(summary["bad_ledger_lines"], [3])
+        self.assertEqual(summary["arms"]["a"]["context_processed"], 7)
+        self.assertEqual(self.cli().returncode, 1)
+
+    def test_repeated_header_and_bad_incomplete_rows_are_reported(self):
+        rows = [
+            HEADER.strip(),
+            "a\t2\tt\tgarbage\tincomplete\t1\t../../elsewhere",
+            "a\t3\tt\t-\tincomplete\t0\t-",
+        ]
+        self.write(call(input_tokens=1), result(0), ledger=HEADER + ROW + "\n".join(rows) + "\n")
+        summary = summarize.summarize(self.out)
+        self.assertEqual(summary["bad_ledger_lines"], [3, 4])
+        self.assertEqual(summary["arms"]["a"]["incomplete"], 1)
+
+    def test_arm_status_marker_is_surfaced(self):
+        self.write(call(input_tokens=1), result(0))
+        self.assertEqual(self.cli().returncode, 0)
+        marker = self.out / "a" / ".status"
+        for state in ("started", "failed"):
+            marker.write_text(state + "\n")
+            proc = self.cli()
+            self.assertEqual(proc.returncode, 1)
+            self.assertIn("ARM DID NOT FINISH", proc.stdout)
+            self.assertIn(state, proc.stdout)
+        marker.write_text("complete\n")
+        self.assertEqual(self.cli().returncode, 0)
 
 
 if __name__ == "__main__":

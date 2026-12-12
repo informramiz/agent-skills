@@ -3,7 +3,8 @@
 
 Usage: summarize.py OUT_DIR [--json]
 Reads OUT_DIR/ledger.tsv and the stream-json files it lists.
-Exits 1 if a run failed, did not finish or has no usage data, a ledger row is bad, or there
+Exits 1 if a run failed, did not finish, has no usage data or a partial stream (no result
+event, or a result with is_error true), an arm did not finish, a ledger row is bad, or there
 is nothing to report.
 """
 import argparse
@@ -77,14 +78,20 @@ def clean_usage(value):
 
 def clean_event(line):
     """The parts of one stream line that are used; a ValueError if they have the wrong types."""
-    event = expect(json.loads(line), dict)
+    event = json.loads(line)
+    if not isinstance(event, dict):
+        raise ValueError("stream line is not an object")
     kind = expect(event.get("type"), str)
     if kind == "system":
         if event.get("subtype") == "init":
             return "init", len(expect(event.get("tools"), list))
         return ("compact_boundary" if event.get("subtype") == "compact_boundary" else None), None
-    if kind == "result" and event.get("usage") is not None:
-        return "result", clean_usage(event["usage"])["output_tokens"]
+    if kind == "result":
+        failed = event.get("is_error")
+        if failed is not None and not isinstance(failed, bool):
+            raise ValueError("unexpected type")
+        output = 0 if event.get("usage") is None else clean_usage(event["usage"])["output_tokens"]
+        return "result", (output, bool(failed))
     if kind == "assistant":
         message = expect(event.get("message"), dict)
         key, model = expect(message.get("id"), str), expect(message.get("model"), str)
@@ -151,6 +158,7 @@ def parse_stream(path):
     tools_loaded = None
     compactions = 0
     result_output = 0
+    result_seen = result_error = False
     skipped, problems = [], []
     for kind, value in read_events(path, skipped, problems):
         if kind == "init" and tools_loaded is None:
@@ -158,11 +166,13 @@ def parse_stream(path):
         elif kind == "compact_boundary":
             compactions += 1
         elif kind == "result":
-            result_output = value  # the last result event wins
+            result_output, result_error = value  # the last result event wins
+            result_seen = True
         elif kind == "call":
             key, model, usage, is_subagent = value
             if key in calls:
                 usage = merge_usage(calls[key][1], usage)
+                model = model or calls[key][0]  # a partial repeat keeps the known model
             calls[key] = (model, usage, is_subagent)
 
     used = []  # (model, counts) for every call that reports tokens
@@ -212,6 +222,8 @@ def parse_stream(path):
         "unpriced_models": sorted(unpriced),
         "skipped_lines": len(skipped),
         "stream_problem": problems[0] if problems else None,
+        # Counts of a stream with no terminal result, or with an error result, are partial.
+        "stream_state": None if problems else "error" if result_error else "complete" if result_seen else "no_result",
     }
 
 
@@ -225,6 +237,7 @@ def aggregate(rows):
         "incomplete": len(rows) - len(runs),
         "failed": sum(r["rc"] != 0 for r in runs),
         "runs_without_data": sum(not r["has_data"] for r in runs),
+        "partial_streams": sum(r.get("stream_state") in ("no_result", "error") for r in runs),
         "skipped_lines": sum(r["skipped_lines"] for r in runs),
         "passed": sum(r["check"] == "pass" for r in checked),
         "checked": len(checked),
@@ -258,6 +271,8 @@ def parse_row(header, fields, out_dir):
         raise ValueError("rep out of range")
     whole(row["wall_s"])
     if row["check"] == "incomplete":
+        if (row["rc"], row["wall_s"], row["stream"]) != ("-", "0", "-"):
+            raise ValueError("bad placeholders in an incomplete row")
         row["rc"] = None
         return row
     row["rc"] = whole(row["rc"])
@@ -282,21 +297,38 @@ def read_ledger(out_dir):
         if missing:
             raise ValueError("ledger.tsv header lacks: " + ", ".join(missing))
         raise ValueError("ledger.tsv header has extra or reordered columns")
-    rows, bad, seen = [], [], set()
+    rows, bad, seen, streams = [], [], set(), set()
     for number, line in enumerate(lines[1:], 2):
-        if not line or line == lines[0]:
+        if not line:
             continue
         try:
-            row = parse_row(header, line.split("\t"), out_dir)
+            row = parse_row(header, line.split("\t"), out_dir)  # a repeated header fails here
             key = (row["arm"].lower(), row["rep"], row["task"])
             if key in seen:
                 raise ValueError("duplicate row")
+            if "path" in row:
+                stream = str(row["path"]).lower()
+                if stream in streams:
+                    raise ValueError("stream file already used by another row")
+                streams.add(stream)
         except ValueError:
             bad.append(number)
         else:
             seen.add(key)
             rows.append(row)
     return rows, bad
+
+
+def arm_status(out_dir, arm):
+    """started, complete or failed as bench.sh left it; None for results without a marker."""
+    path = out_dir / arm / ".status"
+    try:
+        if not path.is_file():
+            return None
+        text = path.read_text(encoding="utf-8", errors="replace").strip()
+    except OSError:
+        return "unreadable"
+    return text if text in ("started", "complete", "failed") else "unreadable"
 
 
 def summarize(out_dir):
@@ -310,6 +342,7 @@ def summarize(out_dir):
     result = {}
     for name, runs in arms.values():
         entry = aggregate(runs)
+        entry["status"] = arm_status(out_dir, name)
         entry["reps"] = {
             str(rep): aggregate([r for r in runs if r["rep"] == rep]) for rep in sorted({r["rep"] for r in runs})
         }
@@ -323,7 +356,11 @@ def has_problems(summary):
     return bool(
         summary["bad_ledger_lines"]
         or not arms
-        or any(a["failed"] or a["incomplete"] or a["runs_without_data"] for a in arms)
+        or any(
+            a["failed"] or a["incomplete"] or a["runs_without_data"] or a["partial_streams"]
+            or a["status"] not in (None, "complete")
+            for a in arms
+        )
     )
 
 
@@ -375,6 +412,10 @@ def notes_for(summary):
     if failed:
         notes.append("Failed claude runs (124 = timed out, 137 = killed): " + ", ".join(failed))
     per_arm("INCOMPLETE, runs that did not finish (not counted above)", "incomplete")
+    per_arm("PARTIAL, streams with no result event or an error result (counts above are partial)", "partial_streams")
+    unfinished = [f"{name}: {a['status']}" for name, a in arms.items() if a["status"] not in (None, "complete")]
+    if unfinished:
+        notes.append("ARM DID NOT FINISH, status marker says: " + ", ".join(unfinished))
     per_arm("Runs with no per-call usage data (their input and cache count as 0)", "runs_without_data")
     for problem in ("missing", "empty", "unreadable"):
         found = [

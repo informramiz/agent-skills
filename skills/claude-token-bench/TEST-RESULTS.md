@@ -8,15 +8,21 @@ hand-made streams (`test/fixtures/`), not recordings. It ends with `ALL TESTS PA
 ## Real run
 
 Claude Code 2.1.346, Sonnet 5.5 at medium effort, the sample task in `examples/`, 1 rep per arm,
-2026-12-12. The fixture folder was copied out and committed to its own git repo first.
-Re-run on the final code, the same day.
+2026-12-12. The fixture folder was copied out and committed to its own git repo first. The tool
+was at commit `7448c23` when this was measured. The commands below pin the model and effort
+(`--model claude-sonnet-5-5 --effort medium`). The measured runs did not pass those flags and
+relied on the session defaults being the same, so use the pinned form when you repeat them.
+
+The raw `.jsonl` streams and the `jq` cross-check are not in this repository, only the table
+below. The figures cannot be re-derived from files here, so read them as a smoke test.
 
 ```bash
 ./bench.sh --arm lean --tasks examples/tasks --repo /tmp/fixture --out out --timeout 400 -- \
-  --permission-mode acceptEdits --strict-mcp-config \
+  --model claude-sonnet-5-5 --effort medium --permission-mode acceptEdits --strict-mcp-config \
   --tools "Bash,Edit,Glob,Grep,Read,Write" --allowedTools "Bash(node:*)"
 ./bench.sh --arm stock --tasks examples/tasks --repo /tmp/fixture --out out --timeout 400 -- \
-  --permission-mode acceptEdits --strict-mcp-config --allowedTools "Bash(node:*)"
+  --model claude-sonnet-5-5 --effort medium --permission-mode acceptEdits --strict-mcp-config \
+  --allowedTools "Bash(node:*)"
 python3 summarize.py out
 ```
 

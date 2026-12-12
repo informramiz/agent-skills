@@ -19,9 +19,11 @@ against stock tools with Microsoft's [TokenEconomizer](https://github.com/micros
 
 ## Install
 
-Copy this folder. It needs bash, git, Python 3.9 or newer (standard library only) and the
-`claude` CLI, signed in. `timeout` or `gtimeout` gives runs a time limit; without one the script
-warns and runs unlimited. The sample task also needs Node.
+Copy this folder; it includes the `LICENSE` file (MIT), so a standalone copy keeps the notice. It
+needs bash, git 2.28 or newer (for `git init --object-format`), Python 3.9 or newer (standard
+library only), perl or python3 (a stand-in for `setsid`, which macOS lacks) and the `claude`
+CLI, signed in. `timeout` or `gtimeout` gives runs a time limit; without one the script warns
+and runs with no limit (`--timeout` then has no effect). The sample task also needs Node.
 
 ```bash
 git clone https://github.com/informramiz/agent-skills
@@ -53,15 +55,20 @@ python3 summarize.py results          # add --json for per-run detail
 For each rep, and each task in it, `bench.sh`:
 
 1. makes a new git repository in a temp folder holding only the repo's `HEAD` commit: no
-   remotes, tags, other branches or earlier history;
+   remotes, tags, other branches or earlier history. `HEAD` is read once at the start, so every
+   run of every rep uses the same commit even if the repo moves meanwhile. `GIT_DIR`,
+   `GIT_WORK_TREE`, `GIT_INDEX_FILE`, `GIT_OBJECT_DIRECTORY`,
+   `GIT_ALTERNATE_OBJECT_DIRECTORIES`, `GIT_COMMON_DIR`, `GIT_NAMESPACE` and
+   `GIT_CEILING_DIRECTORIES` are unset first, so inherited values cannot point git at another
+   repository;
 2. runs `claude -p --output-format stream-json --verbose` plus your flags, prompt on stdin;
 3. runs `check.sh` in that copy (`bash /path/to/task/check.sh`);
 4. saves `<out>/<arm>/<task>-r<rep>.jsonl` and adds a row to `<out>/ledger.tsv`.
 
 | Option | Meaning |
 |---|---|
-| `--reps N` | passes over all tasks, 1 to 1000, default 1 |
-| `--timeout SECS` | limit per claude run and per check, 1 to 86400, default 900 |
+| `--reps N` | passes over all tasks, 1 to 1000, decimal without leading zeros (`01` is refused), default 1 |
+| `--timeout SECS` | limit per claude run, per check and per git step, 1 to 86400, default 900; needs `timeout` or `gtimeout` |
 | `--setup CMD` | run in each fresh copy before claude, for example `npm ci` |
 | `--keep PATH` | carry a repo-relative file from one run to the next (repeatable) |
 | `--after-rep CMD` | run in the last copy after each rep |
@@ -70,13 +77,28 @@ For each rep, and each task in it, `bench.sh`:
 cannot be `ledger.tsv`, and must differ, ignoring case, from every arm in the ledger and every
 file or folder already in `--out`. `--out` itself must not start with `-`.
 
+**Task names** must differ, ignoring case: two folders `Fix` and `fix` are refused, because
+their streams would share a file on a case-insensitive filesystem.
+
 **`--keep`** takes files only. Absolute paths, `.` and `..` parts, anything under `.git`,
-directories and symlinks (at the path or above it) are refused. If a run deletes a kept file that is committed in the
-repo, the next fresh copy has the committed version again.
+directories and symlinks (at the path or above it) are refused. A pipe, socket or device at a
+kept path is an error, never silently dropped, and it never deletes a file already kept. If a run
+deletes a kept file that is committed in the repo, the next fresh copy has the committed version
+again.
+
+**Files `bench.sh` writes** (the ledger, the logs and streams, the status marker and the kept
+files) are refused when the destination is a symlink or is not a regular file. This is checked
+just before each write, so a path swapped for a symlink in between is not caught (a race).
+
+**No write confinement.** `--setup`, `check.sh`, `--after-rep` and the `claude` CLI itself can
+write anywhere your user can, for example through an absolute path or `~`. The copy is a clean
+checkout, not a sandbox. The only guard is that a run is refused when the copy contains a
+committed symlink under `.claude` whose target resolves outside the copy (a symlink created by
+`--setup` is not checked). If you need real isolation, run `bench.sh` inside a container or a VM.
 
 It adds no permission flags. `claude -p` denies whatever would prompt, so pass the permissions
 your tasks need after `--`. The prompts, `--setup`, `check.sh` and `--after-rep` run on your
-machine with your user's rights, and the copy is not a sandbox: use tasks and repos you trust.
+machine with your user's rights: use tasks and repos you trust.
 
 Every arm sees your user settings, `CLAUDE.md`, plugins, skills and MCP servers unless your
 flags turn them off. Change one thing between arms.
@@ -89,21 +111,34 @@ flags turn them off. Change one thing between arms.
 |---|---|
 | 0 | every claude run and every check succeeded |
 | 1 | at least one claude run or check failed or timed out; all runs were still made |
-| 2 | bad arguments, unreadable input, or stopped early (for example `--setup` or `--after-rep` failed) |
+| 2 | bad arguments, unreadable input, stopped early (for example `--setup` or `--after-rep` failed), or the temp copy could not be removed |
 | 129, 130, 143 | stopped by SIGHUP, SIGINT (Ctrl-C) or SIGTERM |
 
-A claude exit code of 124 means the time limit was hit; 137 means the process was killed,
-which is what happens when it ignores the time limit's first signal.
+A claude or check exit code of 124 is read as "the time limit was hit" and 137 as "killed, for
+example because it ignored the time limit's first signal". Both are only the exit status: the
+command can also exit with that number itself, and `bench.sh` cannot tell the difference.
+
+Every command (git steps, `--setup`, claude, `check.sh`, `--after-rep`) runs in its own process
+group. When it ends, times out or `bench.sh` is stopped, the whole group gets TERM, then KILL
+after 5 seconds, so background children do not outlive the run. The signal handlers are
+installed before the temp folder is made. If removing the temp copy fails, `bench.sh` gives the
+owner full rights back and retries; if that fails too it exits nonzero.
 
 When a run stops early or is interrupted, the runs that did not finish get an `incomplete` row
-in the ledger, and `summarize.py` reports them. `kill -9` on `bench.sh` skips this and leaves
-the temp folder behind. Closing `bench.sh`'s output (for example `| head`) does not stop it:
-the runs go on and are recorded.
+in the ledger, and `summarize.py` reports them. Each arm also has `<out>/<arm>/.status`,
+holding `started`, then `complete` (all runs were made, even if some failed) or `failed`
+(stopped early). `kill -9` on `bench.sh` skips both and leaves the temp folder behind and the
+status at `started`. Closing `bench.sh`'s output (for example `| head`) does not stop it:
+the runs go on and are recorded. The ledger is created under a lock (`<out>/.ledger.lock`), so
+arms started together do not overwrite each other's header; a lock left by a killed run is
+reported and must be removed by hand.
 
 `summarize.py` exits 1 without tables if there is no `ledger.tsv`, it cannot be read, its header
 is wrong, or stdout is closed or cannot be written. Otherwise it prints the tables, and exits 1
-if any run failed, did not finish or has no usage data, a ledger row is bad, or there are no
-usable rows. A failed check alone does not change its exit code: it shows in the `pass` column.
+if any run failed, did not finish, has no usage data or a partial stream, an arm's status is
+not `complete`, a ledger row is bad, or there are no usable rows. (Results without a `.status`
+file, such as hand-made ones, are not flagged for it.) A failed check alone does not change its
+exit code: it shows in the `pass` column.
 A reader that stops early (`| head`) does not change the exit code either.
 
 ## Metrics
@@ -120,10 +155,14 @@ A reader that stops early (`| head`) does not change the exit code either.
 | list price | tokens times the price table at the top of `summarize.py` |
 
 The stream repeats an assistant message once per content block, so calls are deduplicated by
-message id, keeping the largest count of each field. Cache writes are split into 5 minute and
+message id, taking the largest count of each field. Cache writes are split into 5 minute and
 1 hour, capped at the message's total cache writes; writes with no split are priced as 5 minute.
-If one id appears with two models, the last one is used. Per-message output counts can be
-partial, so when the last `result` event reports more output, its total is used. The extra output is
+If one id appears with two models, the last non-empty one is used; a repeat with no model keeps
+the known one. Per-message output counts can be
+partial, so when the last `result` event reports more output, its total is used (the last
+`result` event wins, even one without usage). A stream with no `result` event, or whose last
+one has `is_error` true, is **partial**: its counts are kept, labelled as partial in a note, and
+`summarize.py` exits 1. The extra output is
 shared among the calls in proportion to their streamed output (equally if they streamed none)
 and each share is priced at that call's model. With models at different prices this share is
 an estimate.
@@ -132,12 +171,14 @@ an estimate.
 Calls on a model with no entry still count as tokens; the price gets a `*` and the model is
 named. So does output reported by a run that has no per-call usage.
 
-Stream lines that are not JSON, or where a field that is read has an unexpected type, are
-skipped and counted in a note. Missing, empty and unreadable stream files are named.
+Stream lines that are not JSON objects, or where a field that is read has an unexpected type,
+are skipped and counted in a note. Missing, empty and unreadable stream files are named.
 
 The ledger is plain tab-separated text with no quoting. A row is left out and reported by line
 number if it has the wrong number of columns, a bad value, a rep outside 1 to 1000, a stream path
-that leads out of the results folder, or repeats an arm (ignoring case), rep and task.
+that leads out of the results folder or is already used by another row, repeats an arm (ignoring
+case), rep and task, is a second copy of the header, or is an `incomplete` row without the
+placeholders `bench.sh` writes (`-`, `0` and `-` for rc, wall_s and stream).
 
 ## Sample output
 
@@ -179,14 +220,16 @@ Unreadable or malformed stream lines skipped: stock: 1
   charged this way.
 - Only calls that appear in the stream are counted. A plugin that calls a model in its own
   separate session (TokenEconomizer can) is not included.
-- Tokens spent by a run that did not finish are not counted.
+- Tokens spent by a run that did not finish are not counted. A stream that was cut off has
+  only partial counts, and says so.
 - n is small unless you raise `--reps`. Cost per run varies a lot between identical runs, so do
   not read much into small gaps.
 - Arms run one after another, so model or service changes between them are not controlled for.
 - Only the files and commit of `HEAD` reach the copy. Uncommitted changes and installed
   dependencies do not (use `--setup` for dependencies), and submodules are not initialised. This
-  limits what the copy holds, not what a run can reach: there is no sandbox.
-- A child that moves itself into its own session (`setsid`) is not stopped with the run.
+  limits what the copy holds, not what a run can reach: there is no sandbox (see "No write
+  confinement" above).
+- A child that moves itself into another session or process group is not stopped with the run.
 - A run that fails or times out stays in the ledger and in the totals. An arm name cannot be
   reused in the same `--out`, also after a run that stopped early.
 - `summarize.py` reads one stream line into memory at a time; a single 300 MB line takes about
@@ -198,6 +241,7 @@ Unreadable or malformed stream lines skipped: stock: 1
 bash test/run.sh
 ```
 
-They use a stub `claude` and hand-made streams: no API calls.
+They use a stub `claude` and hand-made streams: no API calls. The test for task names that
+differ only in case is skipped on a case-insensitive filesystem (the default on macOS).
 
-Sources are in [CREDITS.md](CREDITS.md). MIT, like the rest of the repo.
+Sources are in [CREDITS.md](CREDITS.md). MIT, see [LICENSE](LICENSE).
