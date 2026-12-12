@@ -1,0 +1,5 @@
+arm	rep	task	rc	check	wall_s	stream
+lean	1	t1	0	pass	40	lean/t1-r1.jsonl
+lean	2	t1	0	pass	35	lean/t1-r2.jsonl
+stock	1	t1	0	pass	60	stock/t1-r1.jsonl
+stock	2	t1	1	fail	2	stock/t1-r2.jsonl

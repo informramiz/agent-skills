@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Stand-in for the claude CLI in tests: records what it got and prints a canned stream.
+set -eu
+prompt=$(cat)
+if [[ -n "${STUB_LOG:-}" ]]; then
+  {
+    printf 'cwd=%s\nargs=%s\nprompt=%s\n' "$PWD" "$*" "$prompt"
+    printf 'carried=%s\n' "$(cat .claude/state 2>/dev/null || echo none)"
+    printf 'leftover=%s\n' "$([[ -f stub-output.txt ]] && echo yes || echo no)"
+    printf 'remotes=%s\n' "$(git remote | wc -l | tr -d ' ')"
+  } >>"$STUB_LOG"
+fi
+mkdir -p .claude
+echo seen >.claude/state
+echo "done" >stub-output.txt
+if [[ -n "${STUB_SLEEP:-}" ]]; then sleep "$STUB_SLEEP"; fi
+cat <<'STREAM'
+{"type":"system","subtype":"init","tools":["Bash","Read"]}
+{"type":"assistant","message":{"id":"msg_stub","model":"claude-sonnet-5-5","usage":{"input_tokens":100,"cache_read_input_tokens":0,"cache_creation_input_tokens":900,"output_tokens":10}}}
+{"type":"result","subtype":"success","usage":{"output_tokens":50}}
+STREAM

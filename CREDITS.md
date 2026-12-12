@@ -63,3 +63,5 @@ What it learned from, and what it took. Licences are as stated in each repositor
 | Amazon product detail page rules | https://sellercentral.amazon.com/help/hub/reference/external/G202024200 | Promotional words in listing bullets; unconfirmed, so a WARN. |
 | Google Search spam policies, scaled content abuse | https://developers.google.com/search/docs/essentials/spam-policies#scaled-content | Why reuse across many pages is a known limit; no text taken. |
 | WHATWG HTML Standard | https://html.spec.whatwg.org/multipage/named-characters.html | Source of the named character reference table and decoding rules in `entities.mjs`. The table is derived from the WHATWG list, Copyright © WHATWG (Apple, Google, Mozilla, Microsoft), BSD 3-Clause for source code; the licence text is at the top of `entities.mjs`. |
+
+claude-token-bench compares against microsoft/TokenEconomizer (MIT, https://github.com/microsoft/TokenEconomizer); nothing is vendored. See [its credits](skills/claude-token-bench/CREDITS.md).
