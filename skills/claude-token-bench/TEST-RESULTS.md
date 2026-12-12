@@ -27,7 +27,7 @@ python3 summarize.py out
 | stock | 1 | 0 | 1/1 | 32,774 | 99,167 | 28 | 0 | $0.0173 |
 ```
 
-An earlier run of the same commands, before the review fixes, printed the same first-request
+An earlier run of the same commands, on an earlier commit, printed the same first-request
 sizes at $0.0392 and $0.0975. That run wrote the prompt cache; this one mostly read it (lean:
 36,970 cache-read and 576 cache-write tokens). Price depends on cache state, so compare arms
 run back to back, and rely on token counts more than dollars.
