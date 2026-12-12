@@ -61,16 +61,20 @@ class SignalTest(unittest.TestCase):
         ]
 
     def interrupt(self, number, send, **env):
-        proc = subprocess.Popen(
-            self.command, env=dict(self.env, **env), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-            start_new_session=True, preexec_fn=default_signals,
-        )
+        errors = self.tmp / "stderr"
+        with errors.open("wb") as handle:
+            proc = subprocess.Popen(
+                self.command, env=dict(self.env, **env), stdout=subprocess.DEVNULL, stderr=handle,
+                start_new_session=True, preexec_fn=default_signals,
+            )
         self.addCleanup(lambda: proc.poll() is None and os.killpg(proc.pid, signal.SIGKILL))
         pids_file = self.tmp / "pids"
         self.assertTrue(wait_for(lambda: pids_file.is_file() and len(pids_file.read_text().split()) == 2, 20))
         pids = [int(p) for p in pids_file.read_text().split()]
         send(proc.pid, number)
         self.assertEqual(proc.wait(timeout=20), 128 + number)
+        # C-1: the message reaches the terminal, not the claude stderr file.
+        self.assertIn(f"bench.sh: stopped by {signal.Signals(number).name}", errors.read_text())
         self.assertTrue(wait_for(lambda: not any(map(alive, pids)), 5), "claude or its child survived")
         self.assertEqual(list((self.tmp / "scratch").iterdir()), [], "temp copy left behind")
         rows = (self.tmp / "out" / "ledger.tsv").read_text().splitlines()[1:]

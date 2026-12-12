@@ -223,6 +223,74 @@ class RobustnessTest(unittest.TestCase):
         self.write(call("<synthetic>", key="s", input_tokens=0), call(key="r", input_tokens=50))
         self.assertEqual(self.only_run()["first_request"], 50)
 
+    def test_b_f3_when_tables_are_printed(self):
+        self.write(ledger=HEADER)
+        proc = self.cli()
+        self.assertEqual(proc.returncode, 1)
+        self.assertIn("| arm |", proc.stdout)
+        for ledger in ("nonsense\n", HEADER.replace("\n", "\textra\n")):
+            self.write(ledger=ledger)
+            proc = self.cli()
+            self.assertEqual((proc.returncode, proc.stdout), (1, ""))
+
+    def test_b_f5_last_result_wins(self):
+        self.write(call(input_tokens=1, output_tokens=10), result(50), result(80), {"type": "result"})
+        self.assertEqual(self.only_run()["tokens"]["output"], 80)
+
+    def test_b_f6_wrong_typed_type_is_counted(self):
+        self.write({"type": 123}, {"type": ["x"]}, call(input_tokens=1))
+        self.assertEqual(self.only_run()["skipped_lines"], 2)
+
+    def test_system_subtype_cannot_pose_as_another_event(self):
+        events = [{"type": "system", "subtype": s} for s in ("call", "result", "init2", ["x"])]
+        self.write(*events, call(input_tokens=1))
+        self.assertEqual(self.only_run()["tokens"]["input"], 1)
+
+    def test_c4_bad_ledger_rows(self):
+        rows = [
+            "a\t1\tt\t0\tpass\t1\ta/t.jsonl\tEXTRA",
+            "a\t0\tt\t0\tpass\t1\ta/t.jsonl",
+            "a\t1001\tt\t0\tpass\t1\ta/t.jsonl",
+            "a\t2\tt\t0\tpass\t1\t/etc/hosts",
+            "a\t3\tt\t0\tpass\t1\t../../../../etc/hosts",
+            "a\t4\tt\t999\tpass\t1\ta/t.jsonl",
+            "a\t5\tt\t0\tpass\tsoon\ta/t.jsonl",
+            "a b\t1\tt\t0\tpass\t1\ta/t.jsonl",
+            ROW.strip(),
+            "A\t1\tt\t0\tpass\t1\ta/t.jsonl",
+        ]
+        self.write(call(input_tokens=1), ledger=HEADER + ROW + "\n".join(rows) + "\n")
+        summary = summarize.summarize(self.out)
+        self.assertEqual(summary["bad_ledger_lines"], list(range(3, 13)))
+        self.assertEqual(summary["arms"]["a"]["runs"], 1)
+        self.assertEqual(self.cli().returncode, 1)
+
+    def test_c4_arm_case_is_one_arm(self):
+        self.write(call(input_tokens=1), ledger=HEADER + ROW + "A\t2\tt\t0\tpass\t1\ta/t.jsonl\n")
+        arms = summarize.summarize(self.out)["arms"]
+        self.assertEqual((list(arms), arms["a"]["runs"]), (["a"], 2))
+
+    def test_c5_closed_stdout_has_no_traceback(self):
+        self.write(call(input_tokens=1))
+        proc = subprocess.run(
+            ["bash", "-c", 'exec "$@" >&-', "bash", sys.executable, str(ROOT / "summarize.py"), str(self.out)],
+            stderr=subprocess.PIPE, universal_newlines=True,
+        )
+        self.assertEqual((proc.returncode, proc.stderr), (1, "summarize.py: stdout is closed\n"))
+
+    def test_c7_split_is_capped_at_the_total(self):
+        split = {"ephemeral_5m_input_tokens": 100, "ephemeral_1h_input_tokens": 100}
+        self.write(call(input_tokens=1, cache_creation_input_tokens=10, cache_creation=split))
+        self.assertEqual(self.only_run()["context_processed"], 11)
+
+    def test_c8_missing_and_empty_streams_differ(self):
+        rows = ROW + "a\t2\tt\t0\tpass\t1\ta/gone.jsonl\na\t3\tt\t0\tpass\t1\ta/empty.jsonl\n"
+        self.write(call(input_tokens=1), ledger=HEADER + rows)
+        (self.out / "a" / "empty.jsonl").write_text("")
+        text = self.cli().stdout
+        self.assertIn("Stream file missing: a t rep 2", text)
+        self.assertIn("Stream file empty: a t rep 3", text)
+
     def test_model_name_cannot_break_the_table(self):
         self.write(call("x|y\n\ud800", input_tokens=1))
         self.assertIn("x?y??", self.cli().stdout)

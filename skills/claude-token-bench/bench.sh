@@ -2,6 +2,12 @@
 # Run a folder of tasks through `claude -p` for one setup ("arm") and save every stream.
 set -euo pipefail
 unset CDPATH
+# A closed stdout or stderr must not stop a benchmark halfway. The signal is caught, not
+# ignored, so that claude, check.sh and the other children still get the default.
+trap ':' PIPE
+true 3>&2 || exec 2>/dev/null
+{ true 3>&1; } 2>/dev/null || exec >/dev/null
+exec 3>&2 # messages from signal traps, which can run while stderr is redirected
 
 max_reps=1000
 max_limit=86400
@@ -20,7 +26,7 @@ Usage: bench.sh --arm NAME --tasks DIR --repo GITDIR --out DIR [options] [-- CLA
   --timeout SECS     limit per claude run and per check.sh, 1 to 86400 (default 900)
   --setup CMD        shell command run in each fresh copy before claude
   --keep PATH        file, relative to the repo, carried from one run to the next
-                     (repeatable; no directories or symlinks)
+                     (repeatable; no directories, symlinks or .git paths)
   --after-rep CMD    shell command run in the last copy after each rep
   -h, --help         this help
   --                 everything after it is passed to claude
@@ -31,19 +37,41 @@ stopped by SIGHUP, SIGINT, SIGTERM.
 EOF
 }
 
+# Each message is written from a subshell: a failed write then cannot end the script,
+# and no half-written text is left in this shell's buffer.
+say() { (echo "$*") 2>/dev/null || true; }
+warn() { (echo "bench.sh: $*" >&2) || true; }
 die() {
-  echo "bench.sh: $*" >&2
+  warn "$*"
   exit 2
 }
-
-lower() { printf '%s' "$1" | LC_ALL=C tr '[:upper:]' '[:lower:]'; }
 
 arm="" tasks="" repo="" out="" reps=1 limit=900 setup="" after_rep=""
 keep=()
 extra=()
+task_dirs=()
+root="" ledger="" planned=0 recorded=0 completed=0
+
+# On every exit: mark the runs that never finished, then remove the copy.
+finish() {
+  local status=$? i tasks_n=${#task_dirs[@]} dir
+  trap '' INT TERM HUP
+  for ((i = recorded; i < planned; i++)); do
+    dir="${task_dirs[i % tasks_n]}"
+    printf '%s\t%s\t%s\t-\tincomplete\t0\t-\n' "$arm" "$((i / tasks_n + 1))" "${dir##*/}" >>"$ledger" || true
+  done
+  if [[ -n "$root" ]]; then rm -rf "$root" || warn "could not remove $root"; fi
+  # Anything that stopped the script early, including a failed command, is exit 2.
+  if [[ "$completed" -eq 0 && "$status" -lt 128 ]]; then exit 2; fi
+  exit "$status"
+}
+trap finish EXIT
+
+lower() { printf '%s' "$1" | LC_ALL=C tr '[:upper:]' '[:lower:]'; }
+
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    -h | --help) usage; exit 0 ;;
+    -h | --help) usage || true; completed=1; exit 0 ;;
     --) shift; extra=("$@"); break ;;
     --arm | --tasks | --repo | --out | --reps | --timeout | --setup | --keep | --after-rep)
       [[ $# -ge 2 ]] || die "$1 needs a value"
@@ -82,8 +110,10 @@ for path in ${keep[@]+"${keep[@]}"}; do
   case "/$path/" in
     *//* | */./* | */../*) die "--keep takes a path inside the repo, without . or .. parts: $path" ;;
   esac
+  [[ "$(lower "/$path/")" != */.git/* ]] || die "--keep refuses anything under .git: $path"
 done
 [[ -d "$tasks" ]] || die "--tasks is not a folder: $tasks"
+[[ -r "$tasks" && -x "$tasks" ]] || die "--tasks folder is not readable: $tasks"
 [[ -d "$repo" ]] || die "--repo is not a folder: $repo"
 prefix=$(git -C "$repo" rev-parse --show-prefix 2>/dev/null) || die "--repo is not a git repository: $repo"
 [[ -z "$prefix" ]] || die "--repo must be the top level of the repository: $repo"
@@ -110,8 +140,7 @@ done
 tasks=$(cd -- "$tasks" && pwd)
 repo=$(cd -- "$repo" && pwd)
 
-task_dirs=()
-skip() { echo "bench.sh: skipping task folder ${1##*/}: $2" >&2; }
+skip() { warn "skipping task folder ${1##*/}: $2"; }
 shopt -s nullglob dotglob
 for dir in "$tasks"/*; do
   if [[ -L "$dir" && ! -e "$dir" ]]; then
@@ -120,10 +149,14 @@ for dir in "$tasks"/*; do
     continue
   elif [[ "${dir##*/}" == .* ]]; then
     skip "$dir" "hidden"
+  elif [[ ! -r "$dir" || ! -x "$dir" ]]; then
+    skip "$dir" "folder is not readable"
   elif [[ -L "$dir/prompt.md" && ! -e "$dir/prompt.md" ]]; then
     skip "$dir" "prompt.md is a broken symlink"
   elif [[ ! -f "$dir/prompt.md" ]]; then
     skip "$dir" "no prompt.md"
+  elif [[ ! -r "$dir/prompt.md" ]]; then
+    skip "$dir" "prompt.md is not readable"
   else
     [[ "${dir##*/}" =~ $name_re ]] || die "task folder name may only use letters, digits, . _ -: ${dir##*/}"
     task_dirs+=("$dir")
@@ -133,8 +166,11 @@ shopt -u nullglob dotglob
 [[ ${#task_dirs[@]} -gt 0 ]] || die "no task folders with a prompt.md in $tasks"
 
 mkdir -p "$out" || die "cannot create --out: $out"
+[[ -r "$out" && -w "$out" && -x "$out" ]] || die "--out folder is not readable and writable: $out"
 out=$(cd -- "$out" && pwd)
 ledger="$out/ledger.tsv"
+[[ ! -e "$ledger" || (-f "$ledger" && -r "$ledger" && -w "$ledger") ]] ||
+  die "cannot read and write $ledger"
 
 # Compare names as lower-case strings: many filesystems ignore case.
 want=$(lower "$arm")
@@ -153,17 +189,17 @@ if command -v timeout >/dev/null; then
 elif command -v gtimeout >/dev/null; then
   limiter=(gtimeout -k 10 "$limit")
 else
-  echo "bench.sh: warning: no timeout or gtimeout on PATH; runs have no time limit" >&2
+  warn "warning: no timeout or gtimeout on PATH; runs have no time limit"
 fi
 
 # The copy lives at the same path on every run of this arm, because some plugins
 # file what they learn under the repository path. mkdir without -p doubles as a lock.
 key=$(printf '%s|%s' "$out" "$want" | cksum | awk '{ print $1 }')
 tmp_base="${TMPDIR:-/tmp}"
-root="${tmp_base%/}/claude-token-bench-$key"
-mkdir -m 700 "$root" 2>/dev/null || die "cannot create $root (another run of this arm, or left over from a killed one)"
-
-planned=0 recorded=0 completed=0
+copy_root="${tmp_base%/}/claude-token-bench-$key"
+mkdir -m 700 "$copy_root" 2>/dev/null ||
+  die "cannot create $copy_root (another run of this arm, or left over from a killed one)"
+root="$copy_root" # only now is it ours to remove
 
 # Kill the process group of whatever is running: TERM, then KILL after 5 seconds.
 kill_child() {
@@ -180,25 +216,11 @@ kill_child() {
 
 stop() {
   trap '' INT TERM HUP
-  echo "bench.sh: stopped by SIG$1" >&2
+  (echo "bench.sh: stopped by SIG$1" >&3) 2>/dev/null || true
   kill_child
   exit "$2"
 }
 
-# On every exit: mark the runs that never finished, then remove the copy.
-finish() {
-  local status=$? i tasks_n=${#task_dirs[@]} dir
-  trap '' INT TERM HUP
-  for ((i = recorded; i < planned; i++)); do
-    dir="${task_dirs[i % tasks_n]}"
-    printf '%s\t%s\t%s\t-\tincomplete\t0\t-\n' "$arm" "$((i / tasks_n + 1))" "${dir##*/}" >>"$ledger" || true
-  done
-  rm -rf "$root"
-  # Anything that stopped the script early, including a failed command, is exit 2.
-  if [[ "$completed" -eq 0 && "$status" -lt 128 ]]; then exit 2; fi
-  exit "$status"
-}
-trap finish EXIT
 trap 'stop INT 130' INT
 trap 'stop TERM 143' TERM
 trap 'stop HUP 129' HUP
@@ -213,7 +235,7 @@ mkdir -p "$arm_out"
 planned=$((reps * ${#task_dirs[@]}))
 
 # Run a command in the copy, in its own process group, so a signal can stop all of it.
-in_work() { cd "$work" && exec "$@"; }
+in_work() { cd "$work" && exec "$@" 3>&-; }
 run_child() {
   local rc=0
   set -m
@@ -257,17 +279,28 @@ reason() {
   esac
 }
 
+# A new repository holding the HEAD commit alone: no remotes, tags, other branches or history.
+head_branch=$(git -C "$repo" symbolic-ref -q --short HEAD) || head_branch=""
+object_format=$(git -C "$repo" rev-parse --show-object-format)
+fresh_copy() {
+  rm -rf "$work"
+  git init -q --object-format="$object_format" "$work"
+  git -C "$work" fetch -q --depth 1 --no-tags "$repo" HEAD
+  if [[ -n "$head_branch" ]]; then
+    git -C "$work" checkout -q -B "$head_branch" FETCH_HEAD
+  else
+    git -C "$work" checkout -q --detach FETCH_HEAD
+  fi
+  rm -f "$work/.git/FETCH_HEAD" # it names the source repository
+}
+
 errors=0 check_failures=0
 for ((rep = 1; rep <= reps; rep++)); do
   for dir in "${task_dirs[@]}"; do
     task="${dir##*/}"
     tag="$task-r$rep"
 
-    rm -rf "$work"
-    git clone -q "$repo" "$work"
-    for remote in $(git -C "$work" remote); do
-      git -C "$work" remote remove "$remote"
-    done
+    fresh_copy
     copy_kept "$kept" "$work"
     if [[ -n "$setup" ]]; then
       run_child bash -c "$setup" >"$arm_out/$tag.setup.log" 2>&1 </dev/null ||
@@ -282,23 +315,32 @@ for ((rep = 1; rep <= reps; rep++)); do
 
     check=none
     check_rc=0
-    if [[ -f "$dir/check.sh" ]]; then
+    if [[ -e "$dir/check.sh" || -L "$dir/check.sh" ]]; then
       check=pass
-      run_child ${limiter[@]+"${limiter[@]}"} bash "$dir/check.sh" \
-        >"$arm_out/$tag.check.log" 2>&1 </dev/null || check_rc=$?
-      [[ "$check_rc" -eq 0 ]] || check=fail
+      if [[ ! -f "$dir/check.sh" || ! -r "$dir/check.sh" ]]; then
+        check=fail
+        echo "check.sh is not a readable file" >"$arm_out/$tag.check.log"
+      else
+        run_child ${limiter[@]+"${limiter[@]}"} bash "$dir/check.sh" \
+          >"$arm_out/$tag.check.log" 2>&1 </dev/null || check_rc=$?
+        [[ "$check_rc" -eq 0 ]] || check=fail
+      fi
     fi
 
     printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$arm" "$rep" "$task" "$rc" "$check" "$wall" "$arm/$tag.jsonl" >>"$ledger"
     recorded=$((recorded + 1))
-    echo "$arm $tag rc=$rc check=$check wall=${wall}s"
+    say "$arm $tag rc=$rc check=$check wall=${wall}s"
     if [[ "$rc" -ne 0 ]]; then
       errors=$((errors + 1))
-      echo "bench.sh: $arm $tag: claude exited $rc$(reason "$rc"), see $arm_out/$tag.stderr" >&2
+      warn "$arm $tag: claude exited $rc$(reason "$rc"), see $arm_out/$tag.stderr"
     fi
     if [[ "$check" == fail ]]; then
       check_failures=$((check_failures + 1))
-      echo "bench.sh: $arm $tag: check.sh exited $check_rc$(reason "$check_rc"), see $arm_out/$tag.check.log" >&2
+      if [[ "$check_rc" -eq 0 ]]; then
+        warn "$arm $tag: check.sh is not a readable file, counted as failed: $dir/check.sh"
+      else
+        warn "$arm $tag: check.sh exited $check_rc$(reason "$check_rc"), see $arm_out/$tag.check.log"
+      fi
     fi
     copy_kept "$work" "$kept"
   done
@@ -312,6 +354,6 @@ done
 
 completed=1
 if [[ $((errors + check_failures)) -gt 0 ]]; then
-  echo "bench.sh: $errors claude run(s) and $check_failures check(s) failed or timed out" >&2
+  warn "$errors claude run(s) and $check_failures check(s) failed or timed out"
   exit 1
 fi

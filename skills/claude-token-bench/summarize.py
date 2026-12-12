@@ -3,12 +3,14 @@
 
 Usage: summarize.py OUT_DIR [--json]
 Reads OUT_DIR/ledger.tsv and the stream-json files it lists.
-Exits 1 if a run failed, did not finish or has no usage data, or a ledger row is bad.
+Exits 1 if a run failed, did not finish or has no usage data, a ledger row is bad, or there
+is nothing to report.
 """
 import argparse
 import json
 import os
 import pathlib
+import re
 import sys
 
 # USD per million tokens, list price. Prices as of 2026-12-12, edit for your model.
@@ -29,6 +31,8 @@ USAGE_FIELDS = ("input_tokens", "cache_read_input_tokens", "cache_creation_input
 SPLIT_FIELDS = ("ephemeral_5m_input_tokens", "ephemeral_1h_input_tokens")
 LEDGER_COLUMNS = ("arm", "rep", "task", "rc", "check", "wall_s", "stream")
 MAX_COUNT = 10 ** 15  # anything larger is not a token count
+MAX_REPS = 1000  # as in bench.sh
+ARM_NAME = re.compile(r"[A-Za-z0-9_][A-Za-z0-9._-]*")  # as in bench.sh
 
 
 def price_for(model):
@@ -74,13 +78,13 @@ def clean_usage(value):
 def clean_event(line):
     """The parts of one stream line that are used; a ValueError if they have the wrong types."""
     event = expect(json.loads(line), dict)
-    kind = event.get("type")
+    kind = expect(event.get("type"), str)
     if kind == "system":
         if event.get("subtype") == "init":
             return "init", len(expect(event.get("tools"), list))
-        return event.get("subtype"), None
-    if kind == "result":
-        return "result", clean_usage(event.get("usage"))["output_tokens"]
+        return ("compact_boundary" if event.get("subtype") == "compact_boundary" else None), None
+    if kind == "result" and event.get("usage") is not None:
+        return "result", clean_usage(event["usage"])["output_tokens"]
     if kind == "assistant":
         message = expect(event.get("message"), dict)
         key, model = expect(message.get("id"), str), expect(message.get("model"), str)
@@ -90,19 +94,30 @@ def clean_event(line):
     return None, None
 
 
-def read_events(path, skipped):
-    """Yield the events in a stream file; add the number of each unusable line to skipped."""
+def read_events(path, skipped, problems):
+    """Yield the events in a stream file.
+
+    Adds the number of each unusable line to skipped, and "missing", "empty" or "unreadable"
+    to problems when the file itself is the trouble.
+    """
     try:
+        if not path.is_file():
+            problems.append("unreadable" if path.exists() else "missing")
+            return
+        seen = False
         with open(path, encoding="utf-8-sig", errors="replace") as handle:
             for number, line in enumerate(handle, 1):
                 if not line.strip():
                     continue
+                seen = True
                 try:
                     yield clean_event(line)
                 except (ValueError, RecursionError):
                     skipped.append(number)
-    except (OSError, ValueError):  # missing or unreadable: the run has no usage data
-        return
+        if not seen:
+            problems.append("empty")
+    except (OSError, ValueError):  # the run has no usage data
+        problems.append("unreadable")
 
 
 def merge_usage(old, new):
@@ -116,6 +131,9 @@ def merge_usage(old, new):
 
 def token_counts(usage):
     write_5m, write_1h = (usage["cache_creation"][field] for field in SPLIT_FIELDS)
+    # The split never adds up to more than the total.
+    write_5m = min(write_5m, usage["cache_creation_input_tokens"])
+    write_1h = min(write_1h, usage["cache_creation_input_tokens"] - write_5m)
     # Writes without a 5m/1h label are priced at the 5m rate.
     write_5m += max(0, usage["cache_creation_input_tokens"] - write_5m - write_1h)
     return {
@@ -133,14 +151,14 @@ def parse_stream(path):
     tools_loaded = None
     compactions = 0
     result_output = 0
-    skipped = []
-    for kind, value in read_events(path, skipped):
+    skipped, problems = [], []
+    for kind, value in read_events(path, skipped, problems):
         if kind == "init" and tools_loaded is None:
             tools_loaded = value
         elif kind == "compact_boundary":
             compactions += 1
         elif kind == "result":
-            result_output += value
+            result_output = value  # the last result event wins
         elif kind == "call":
             key, model, usage, is_subagent = value
             if key in calls:
@@ -193,6 +211,7 @@ def parse_stream(path):
         "usd": usd,
         "unpriced_models": sorted(unpriced),
         "skipped_lines": len(skipped),
+        "stream_problem": problems[0] if problems else None,
     }
 
 
@@ -225,49 +244,71 @@ def whole(text):
     return int(text)
 
 
-def parse_row(header, fields):
+def parse_row(header, fields, out_dir):
     """One ledger row; a ValueError if it cannot be used."""
-    if len(fields) < len(header):
-        raise ValueError("missing columns")
+    if len(fields) != len(header):
+        raise ValueError("wrong number of columns")
     row = dict(zip(header, fields))
-    if not (row["arm"] and row["task"] and row["stream"]):
-        raise ValueError("empty field")
+    if not (ARM_NAME.fullmatch(row["arm"]) and row["task"] and row["stream"]):
+        raise ValueError("bad or empty field")
     if row["check"] not in ("pass", "fail", "none", "incomplete"):
         raise ValueError("unknown check value")
     row["rep"] = whole(row["rep"])
-    row["rc"] = None if row["check"] == "incomplete" else whole(row["rc"])
+    if not 1 <= row["rep"] <= MAX_REPS:
+        raise ValueError("rep out of range")
+    whole(row["wall_s"])
+    if row["check"] == "incomplete":
+        row["rc"] = None
+        return row
+    row["rc"] = whole(row["rc"])
+    if row["rc"] > 255:
+        raise ValueError("rc out of range")
+    try:
+        row["path"] = (out_dir / row["stream"]).resolve()
+    except (OSError, RuntimeError) as error:  # for example a symlink loop
+        raise ValueError("bad stream path") from error
+    if out_dir.resolve() not in row["path"].parents:
+        raise ValueError("stream path leaves the results folder")
     return row
 
 
-def read_ledger(path):
+def read_ledger(out_dir):
     """Plain tab-separated text, no quoting. Returns (rows, numbers of the bad lines)."""
-    with open(path, encoding="utf-8-sig", errors="replace", newline="") as handle:
+    with open(out_dir / "ledger.tsv", encoding="utf-8-sig", errors="replace", newline="") as handle:
         lines = [line.rstrip("\r") for line in handle.read().split("\n")]
     header = lines[0].split("\t")
-    missing = [name for name in LEDGER_COLUMNS if name not in header]
-    if missing:
-        raise ValueError("ledger.tsv header lacks: " + ", ".join(missing))
-    rows, bad = [], []
+    if header != list(LEDGER_COLUMNS):
+        missing = [name for name in LEDGER_COLUMNS if name not in header]
+        if missing:
+            raise ValueError("ledger.tsv header lacks: " + ", ".join(missing))
+        raise ValueError("ledger.tsv header has extra or reordered columns")
+    rows, bad, seen = [], [], set()
     for number, line in enumerate(lines[1:], 2):
         if not line or line == lines[0]:
             continue
         try:
-            rows.append(parse_row(header, line.split("\t")))
+            row = parse_row(header, line.split("\t"), out_dir)
+            key = (row["arm"].lower(), row["rep"], row["task"])
+            if key in seen:
+                raise ValueError("duplicate row")
         except ValueError:
             bad.append(number)
+        else:
+            seen.add(key)
+            rows.append(row)
     return rows, bad
 
 
 def summarize(out_dir):
-    rows, bad = read_ledger(out_dir / "ledger.tsv")
-    arms = {}
+    rows, bad = read_ledger(out_dir)
+    arms = {}  # lower-case name -> (name as first written, runs), as bench.sh compares them
     for row in rows:
         # A run that never finished has no stream to count.
-        run = {} if row["check"] == "incomplete" else parse_stream(out_dir / row["stream"])
+        run = {} if row["check"] == "incomplete" else parse_stream(row["path"])
         run.update(rep=row["rep"], task=printable(row["task"]), rc=row["rc"], check=row["check"])
-        arms.setdefault(printable(row["arm"]), []).append(run)
+        arms.setdefault(row["arm"].lower(), (row["arm"], []))[1].append(run)
     result = {}
-    for name, runs in arms.items():
+    for name, runs in arms.values():
         entry = aggregate(runs)
         entry["reps"] = {
             str(rep): aggregate([r for r in runs if r["rep"] == rep]) for rep in sorted({r["rep"] for r in runs})
@@ -335,6 +376,15 @@ def notes_for(summary):
         notes.append("Failed claude runs (124 = timed out, 137 = killed): " + ", ".join(failed))
     per_arm("INCOMPLETE, runs that did not finish (not counted above)", "incomplete")
     per_arm("Runs with no per-call usage data (their input and cache count as 0)", "runs_without_data")
+    for problem in ("missing", "empty", "unreadable"):
+        found = [
+            f"{name} {r['task']} rep {r['rep']}"
+            for name, a in arms.items()
+            for r in a["per_run"]
+            if r.get("stream_problem") == problem
+        ]
+        if found:
+            notes.append(f"Stream file {problem}: " + ", ".join(found))
     per_arm("Unreadable or malformed stream lines skipped", "skipped_lines")
     if summary["bad_ledger_lines"]:
         numbers = ", ".join(map(str, summary["bad_ledger_lines"]))
@@ -359,26 +409,37 @@ def render(summary):
     return "\n".join(parts + ["\n" + note for note in notes_for(summary)])
 
 
+def fail(message):
+    try:
+        print(f"summarize.py: {message}", file=sys.stderr)
+    except OSError:
+        pass  # nowhere left to say it
+    return 1
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Summarise bench.sh results per arm.")
     parser.add_argument("out_dir", type=pathlib.Path)
     parser.add_argument("--json", action="store_true", help="machine-readable output, with per-run detail")
     args = parser.parse_args(argv)
-    if not (args.out_dir / "ledger.tsv").is_file():
-        print(f"summarize.py: no ledger.tsv in {args.out_dir}", file=sys.stderr)
-        return 1
     try:
+        if not (args.out_dir / "ledger.tsv").is_file():
+            return fail(f"no ledger.tsv in {args.out_dir}")
         summary = summarize(args.out_dir)
     except (OSError, ValueError) as error:
-        print(f"summarize.py: {error}", file=sys.stderr)
-        return 1
+        return fail(error)
+    if sys.stdout is None:
+        return fail("stdout is closed")
     text = json.dumps(summary, indent=2, allow_nan=False) if args.json else render(summary)
     try:
         print(text)
         sys.stdout.flush()
-    except BrokenPipeError:
-        # The reader went away (for example `| head`): discard the rest without a traceback.
+    except OSError as error:
+        # Discard the rest, so that nothing more is raised when Python exits.
         os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        # A reader that went away (for example `| head`) is not an error.
+        if not isinstance(error, BrokenPipeError):
+            return fail(error)
     return 1 if has_problems(summary) else 0
 
 
