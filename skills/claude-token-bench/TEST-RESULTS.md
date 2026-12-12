@@ -3,12 +3,13 @@
 ## Offline suite
 
 `bash test/run.sh` needs no API access. It uses a stub `claude` (`test/stub/claude`) and small
-recorded streams (`test/fixtures/`). It ends with `ALL TESTS PASSED`.
+hand-made streams (`test/fixtures/`), not recordings. It ends with `ALL TESTS PASSED`.
 
 ## Real run
 
 Claude Code 2.1.346, Sonnet 5.5 at medium effort, the sample task in `examples/`, 1 rep per arm,
-2026-12-12. The fixture folder was copied out and committed to its own git repo first.
+2026-12-12. The fixture folder was copied out and committed to its own git repo first. The
+table is as that version printed it, before `summarize.py` had a `failed` column.
 
 ```bash
 ./bench.sh --arm lean --tasks examples/tasks --repo /tmp/fixture --out out --timeout 400 -- \

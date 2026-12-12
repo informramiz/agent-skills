@@ -3,10 +3,11 @@
 
 Usage: summarize.py OUT_DIR [--json]
 Reads OUT_DIR/ledger.tsv and the stream-json files it lists.
+Exits 1 if a run failed, did not finish or has no usage data, or a ledger row is bad.
 """
 import argparse
-import csv
 import json
+import os
 import pathlib
 import sys
 
@@ -25,6 +26,9 @@ PRICES = {
 TOKEN_KINDS = ("input", "cache_read", "cache_write_5m", "cache_write_1h", "output")
 CONTEXT_KINDS = ("input", "cache_read", "cache_write_5m", "cache_write_1h")
 USAGE_FIELDS = ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens", "output_tokens")
+SPLIT_FIELDS = ("ephemeral_5m_input_tokens", "ephemeral_1h_input_tokens")
+LEDGER_COLUMNS = ("arm", "rep", "task", "rc", "check", "wall_s", "stream")
+MAX_COUNT = 10 ** 15  # anything larger is not a token count
 
 
 def price_for(model):
@@ -34,45 +38,92 @@ def price_for(model):
     return None
 
 
-def read_events(path):
-    """Yield each JSON object in a stream file; skip anything else."""
-    if not path.is_file():
+def printable(text):
+    """Text from a file, made safe for a table cell on any terminal."""
+    return "".join(c if " " <= c <= "~" and c != "|" else "?" for c in text)
+
+
+def expect(value, kind):
+    """value if it is of this type, an empty one if missing; a ValueError otherwise."""
+    if value is None:
+        return kind()
+    if not isinstance(value, kind):
+        raise ValueError("unexpected type")
+    return value
+
+
+def count(value):
+    """A token count as an int; a ValueError for anything else."""
+    if value is None:
+        return 0
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError("not a token count")
+    if not 0 <= value <= MAX_COUNT or value != int(value):
+        raise ValueError("not a token count")
+    return int(value)
+
+
+def clean_usage(value):
+    usage = expect(value, dict)
+    split = expect(usage.get("cache_creation"), dict)
+    clean = {field: count(usage.get(field)) for field in USAGE_FIELDS}
+    clean["cache_creation"] = {field: count(split.get(field)) for field in SPLIT_FIELDS}
+    return clean
+
+
+def clean_event(line):
+    """The parts of one stream line that are used; a ValueError if they have the wrong types."""
+    event = expect(json.loads(line), dict)
+    kind = event.get("type")
+    if kind == "system":
+        if event.get("subtype") == "init":
+            return "init", len(expect(event.get("tools"), list))
+        return event.get("subtype"), None
+    if kind == "result":
+        return "result", clean_usage(event.get("usage"))["output_tokens"]
+    if kind == "assistant":
+        message = expect(event.get("message"), dict)
+        key, model = expect(message.get("id"), str), expect(message.get("model"), str)
+        if key and message.get("usage") is not None:
+            is_subagent = bool(event.get("parent_tool_use_id"))
+            return "call", (key, printable(model), clean_usage(message["usage"]), is_subagent)
+    return None, None
+
+
+def read_events(path, skipped):
+    """Yield the events in a stream file; add the number of each unusable line to skipped."""
+    try:
+        with open(path, encoding="utf-8-sig", errors="replace") as handle:
+            for number, line in enumerate(handle, 1):
+                if not line.strip():
+                    continue
+                try:
+                    yield clean_event(line)
+                except (ValueError, RecursionError):
+                    skipped.append(number)
+    except (OSError, ValueError):  # missing or unreadable: the run has no usage data
         return
-    with open(path, encoding="utf-8", errors="replace") as handle:
-        for line in handle:
-            try:
-                event = json.loads(line)
-            except ValueError:
-                continue
-            if isinstance(event, dict):
-                yield event
 
 
 def merge_usage(old, new):
     """The stream repeats a message once per content block: keep the largest of each count."""
-    merged = dict(old)
-    for field in USAGE_FIELDS:
-        merged[field] = max(old.get(field) or 0, new.get(field) or 0)
-    split = dict(old.get("cache_creation") or {})
-    for field, value in (new.get("cache_creation") or {}).items():
-        if isinstance(value, int):
-            split[field] = max(split.get(field) or 0, value)
-    merged["cache_creation"] = split
+    merged = {field: max(old[field], new[field]) for field in USAGE_FIELDS}
+    merged["cache_creation"] = {
+        field: max(old["cache_creation"][field], new["cache_creation"][field]) for field in SPLIT_FIELDS
+    }
     return merged
 
 
 def token_counts(usage):
-    split = usage.get("cache_creation") or {}
-    write_5m = split.get("ephemeral_5m_input_tokens") or 0
-    write_1h = split.get("ephemeral_1h_input_tokens") or 0
+    write_5m, write_1h = (usage["cache_creation"][field] for field in SPLIT_FIELDS)
     # Writes without a 5m/1h label are priced at the 5m rate.
-    write_5m += max(0, (usage.get("cache_creation_input_tokens") or 0) - write_5m - write_1h)
+    write_5m += max(0, usage["cache_creation_input_tokens"] - write_5m - write_1h)
     return {
-        "input": usage.get("input_tokens") or 0,
-        "cache_read": usage.get("cache_read_input_tokens") or 0,
+        "input": usage["input_tokens"],
+        "cache_read": usage["cache_read_input_tokens"],
         "cache_write_5m": write_5m,
         "cache_write_1h": write_1h,
-        "output": usage.get("output_tokens") or 0,
+        "output": usage["output_tokens"],
     }
 
 
@@ -82,53 +133,57 @@ def parse_stream(path):
     tools_loaded = None
     compactions = 0
     result_output = 0
-    for event in read_events(path):
-        kind = event.get("type")
-        if kind == "system":
-            if event.get("subtype") == "init" and tools_loaded is None:
-                tools_loaded = len(event.get("tools") or [])
-            elif event.get("subtype") == "compact_boundary":
-                compactions += 1
+    skipped = []
+    for kind, value in read_events(path, skipped):
+        if kind == "init" and tools_loaded is None:
+            tools_loaded = value
+        elif kind == "compact_boundary":
+            compactions += 1
         elif kind == "result":
-            result_output += (event.get("usage") or {}).get("output_tokens") or 0
-        elif kind == "assistant":
-            message = event.get("message") or {}
-            key, usage = message.get("id"), message.get("usage")
-            if not key or not usage:
-                continue
-            old = calls.get(key, ("", {}, False))[1]
-            calls[key] = (message.get("model") or "", merge_usage(old, usage), bool(event.get("parent_tool_use_id")))
+            result_output += value
+        elif kind == "call":
+            key, model, usage, is_subagent = value
+            if key in calls:
+                usage = merge_usage(calls[key][1], usage)
+            calls[key] = (model, usage, is_subagent)
 
-    tokens = dict.fromkeys(TOKEN_KINDS, 0)
-    usd = 0.0
-    unpriced = set()
-    models = set()
+    used = []  # (model, counts) for every call that reports tokens
     first_request = None
     for model, usage, is_subagent in calls.values():
         counts = token_counts(usage)
-        if first_request is None and not is_subagent:
-            first_request = sum(counts[k] for k in CONTEXT_KINDS)
-        for k in TOKEN_KINDS:
-            tokens[k] += counts[k]
         if not any(counts.values()):
             continue
-        models.add(model)
+        used.append((model or "unknown", counts))
+        if first_request is None and not is_subagent:
+            first_request = sum(counts[k] for k in CONTEXT_KINDS)
+
+    tokens = {k: sum(counts[k] for _, counts in used) for k in TOKEN_KINDS}
+    usd = 0.0
+    unpriced = set()
+    for model, counts in used:
         price = price_for(model)
         if price is None:
-            unpriced.add(model or "unknown")
+            unpriced.add(model)
         else:
             usd += sum(counts[k] * price[k] for k in TOKEN_KINDS) / 1e6
 
     # Per-message output counts in the stream can be partial; the result event has the total.
+    # The difference is shared among the calls in proportion to their streamed output
+    # (equally if they streamed none), and each share is priced at that call's model.
     missing_output = result_output - tokens["output"]
     if missing_output > 0:
+        streamed = tokens["output"]
         tokens["output"] = result_output
-        price = price_for(next(iter(models))) if len(models) == 1 else None
-        if price:
-            usd += missing_output * price["output"] / 1e6
+        for model, counts in used:
+            share = counts["output"] / streamed if streamed else 1 / len(used)
+            price = price_for(model)
+            if price:
+                usd += missing_output * share * price["output"] / 1e6
+        if not used:
+            unpriced.add("unknown (output with no per-call usage)")
 
     return {
-        "has_data": bool(calls),
+        "has_data": bool(used),
         "calls": len(calls),
         "first_request": first_request,
         "context_processed": sum(tokens[k] for k in CONTEXT_KINDS),
@@ -137,16 +192,21 @@ def parse_stream(path):
         "compactions": compactions,
         "usd": usd,
         "unpriced_models": sorted(unpriced),
+        "skipped_lines": len(skipped),
     }
 
 
-def aggregate(runs):
+def aggregate(rows):
+    runs = [r for r in rows if r["check"] != "incomplete"]
     firsts = [r["first_request"] for r in runs if r["first_request"] is not None]
     tools = sorted({r["tools_loaded"] for r in runs if r["tools_loaded"] is not None})
     checked = [r for r in runs if r["check"] != "none"]
     return {
         "runs": len(runs),
+        "incomplete": len(rows) - len(runs),
+        "failed": sum(r["rc"] != 0 for r in runs),
         "runs_without_data": sum(not r["has_data"] for r in runs),
+        "skipped_lines": sum(r["skipped_lines"] for r in runs),
         "passed": sum(r["check"] == "pass" for r in checked),
         "checked": len(checked),
         "mean_first_request": round(sum(firsts) / len(firsts)) if firsts else None,
@@ -159,14 +219,53 @@ def aggregate(runs):
     }
 
 
+def whole(text):
+    if not (0 < len(text) <= 10 and all(c in "0123456789" for c in text)):
+        raise ValueError("not a whole number")
+    return int(text)
+
+
+def parse_row(header, fields):
+    """One ledger row; a ValueError if it cannot be used."""
+    if len(fields) < len(header):
+        raise ValueError("missing columns")
+    row = dict(zip(header, fields))
+    if not (row["arm"] and row["task"] and row["stream"]):
+        raise ValueError("empty field")
+    if row["check"] not in ("pass", "fail", "none", "incomplete"):
+        raise ValueError("unknown check value")
+    row["rep"] = whole(row["rep"])
+    row["rc"] = None if row["check"] == "incomplete" else whole(row["rc"])
+    return row
+
+
+def read_ledger(path):
+    """Plain tab-separated text, no quoting. Returns (rows, numbers of the bad lines)."""
+    with open(path, encoding="utf-8-sig", errors="replace", newline="") as handle:
+        lines = [line.rstrip("\r") for line in handle.read().split("\n")]
+    header = lines[0].split("\t")
+    missing = [name for name in LEDGER_COLUMNS if name not in header]
+    if missing:
+        raise ValueError("ledger.tsv header lacks: " + ", ".join(missing))
+    rows, bad = [], []
+    for number, line in enumerate(lines[1:], 2):
+        if not line or line == lines[0]:
+            continue
+        try:
+            rows.append(parse_row(header, line.split("\t")))
+        except ValueError:
+            bad.append(number)
+    return rows, bad
+
+
 def summarize(out_dir):
-    with open(out_dir / "ledger.tsv", encoding="utf-8", newline="") as handle:
-        rows = list(csv.DictReader(handle, delimiter="\t"))
+    rows, bad = read_ledger(out_dir / "ledger.tsv")
     arms = {}
     for row in rows:
-        run = parse_stream(out_dir / row["stream"])
-        run.update(rep=int(row["rep"]), task=row["task"], rc=int(row["rc"]), check=row["check"])
-        arms.setdefault(row["arm"], []).append(run)
+        # A run that never finished has no stream to count.
+        run = {} if row["check"] == "incomplete" else parse_stream(out_dir / row["stream"])
+        run.update(rep=row["rep"], task=printable(row["task"]), rc=row["rc"], check=row["check"])
+        arms.setdefault(printable(row["arm"]), []).append(run)
     result = {}
     for name, runs in arms.items():
         entry = aggregate(runs)
@@ -175,7 +274,16 @@ def summarize(out_dir):
         }
         entry["per_run"] = runs
         result[name] = entry
-    return {"arms": result}
+    return {"arms": result, "bad_ledger_lines": bad}
+
+
+def has_problems(summary):
+    arms = summary["arms"].values()
+    return bool(
+        summary["bad_ledger_lines"]
+        or not arms
+        or any(a["failed"] or a["incomplete"] or a["runs_without_data"] for a in arms)
+    )
 
 
 def cells(entry):
@@ -187,8 +295,12 @@ def cells(entry):
         tools_text = str(tools[0])
     else:
         tools_text = f"{tools[0]}-{tools[-1]}"
+    runs = str(entry["runs"])
+    if entry["incomplete"]:
+        runs += f" of {entry['runs'] + entry['incomplete']}"
     return [
-        str(entry["runs"]),
+        runs,
+        str(entry["failed"]),
         f"{entry['passed']}/{entry['checked']}" if entry["checked"] else "-",
         "?" if first is None else f"{first:,}",
         f"{entry['context_processed']:,}",
@@ -204,21 +316,47 @@ def table(header, rows):
     return "\n".join(lines)
 
 
+def notes_for(summary):
+    arms = summary["arms"]
+    notes = []
+
+    def per_arm(label, field):
+        found = [f"{name}: {a[field]}" for name, a in arms.items() if a[field]]
+        if found:
+            notes.append(label + ": " + ", ".join(found))
+
+    failed = [
+        f"{name} {r['task']} rep {r['rep']} rc={r['rc']}"
+        for name, a in arms.items()
+        for r in a["per_run"]
+        if r["rc"]
+    ]
+    if failed:
+        notes.append("Failed claude runs (124 = timed out, 137 = killed): " + ", ".join(failed))
+    per_arm("INCOMPLETE, runs that did not finish (not counted above)", "incomplete")
+    per_arm("Runs with no per-call usage data (their input and cache count as 0)", "runs_without_data")
+    per_arm("Unreadable or malformed stream lines skipped", "skipped_lines")
+    if summary["bad_ledger_lines"]:
+        numbers = ", ".join(map(str, summary["bad_ledger_lines"]))
+        notes.append("Bad ledger.tsv rows left out, at line: " + numbers)
+    unpriced = sorted({m for a in arms.values() for m in a["unpriced_models"]})
+    if unpriced:
+        notes.append("* price leaves out models missing from PRICES: " + ", ".join(unpriced))
+    return notes
+
+
 def render(summary):
-    columns = ["runs", "pass", "mean first request", "context processed", "tools loaded", "compactions", "list price"]
+    columns = [
+        "runs", "failed", "pass", "mean first request", "context processed",
+        "tools loaded", "compactions", "list price",
+    ]
     arms = summary["arms"]
     parts = [
         table(["arm"] + columns, [[name] + cells(a) for name, a in arms.items()]),
         "\nPer rep\n",
         table(["arm", "rep"] + columns, [[name, rep] + cells(e) for name, a in arms.items() for rep, e in a["reps"].items()]),
     ]
-    empty = [f"{name}: {a['runs_without_data']}" for name, a in arms.items() if a["runs_without_data"]]
-    if empty:
-        parts.append("\nRuns with no usage data (they count as 0 tokens and $0): " + ", ".join(empty))
-    unpriced = sorted({m for a in arms.values() for m in a["unpriced_models"]})
-    if unpriced:
-        parts.append("\n* price leaves out models missing from PRICES: " + ", ".join(unpriced))
-    return "\n".join(parts)
+    return "\n".join(parts + ["\n" + note for note in notes_for(summary)])
 
 
 def main(argv=None):
@@ -229,9 +367,19 @@ def main(argv=None):
     if not (args.out_dir / "ledger.tsv").is_file():
         print(f"summarize.py: no ledger.tsv in {args.out_dir}", file=sys.stderr)
         return 1
-    summary = summarize(args.out_dir)
-    print(json.dumps(summary, indent=2) if args.json else render(summary))
-    return 0
+    try:
+        summary = summarize(args.out_dir)
+    except (OSError, ValueError) as error:
+        print(f"summarize.py: {error}", file=sys.stderr)
+        return 1
+    text = json.dumps(summary, indent=2, allow_nan=False) if args.json else render(summary)
+    try:
+        print(text)
+        sys.stdout.flush()
+    except BrokenPipeError:
+        # The reader went away (for example `| head`): discard the rest without a traceback.
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+    return 1 if has_problems(summary) else 0
 
 
 if __name__ == "__main__":

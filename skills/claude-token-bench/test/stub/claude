@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Stand-in for the claude CLI in tests: records what it got and prints a canned stream.
+# STUB_SLEEP, STUB_EXIT, STUB_IGNORE_TERM and STUB_PIDS make it misbehave.
 set -eu
 prompt=$(cat)
 if [[ -n "${STUB_LOG:-}" ]]; then
@@ -13,7 +14,13 @@ fi
 mkdir -p .claude
 echo seen >.claude/state
 echo "done" >stub-output.txt
-if [[ -n "${STUB_SLEEP:-}" ]]; then sleep "$STUB_SLEEP"; fi
+if [[ -n "${STUB_IGNORE_TERM:-}" ]]; then trap '' TERM; fi
+if [[ -n "${STUB_SLEEP:-}" ]]; then
+  sleep "$STUB_SLEEP" &
+  if [[ -n "${STUB_PIDS:-}" ]]; then echo "$$ $!" >"$STUB_PIDS"; fi
+  wait $!
+fi
+if [[ -n "${STUB_EXIT:-}" ]]; then exit "$STUB_EXIT"; fi
 cat <<'STREAM'
 {"type":"system","subtype":"init","tools":["Bash","Read"]}
 {"type":"assistant","message":{"id":"msg_stub","model":"claude-sonnet-5-5","usage":{"input_tokens":100,"cache_read_input_tokens":0,"cache_creation_input_tokens":900,"output_tokens":10}}}

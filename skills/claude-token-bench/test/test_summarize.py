@@ -1,7 +1,9 @@
 import json
+import os
 import pathlib
 import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -58,11 +60,17 @@ class SummarizeTest(unittest.TestCase):
 
     def test_cli_table_and_json(self):
         script = str(ROOT / "summarize.py")
-        text = subprocess.check_output([sys.executable, script, str(RESULTS)], universal_newlines=True)
-        self.assertIn("| lean | 2 | 2/2 | 11,000 | 35,010 | 6 | 0 |", text)
-        self.assertIn("| stock | 2 | 1/2 | 29,000 | 29,500 | ? | 1 |", text)
+        proc = subprocess.run([sys.executable, script, str(RESULTS)], stdout=subprocess.PIPE, universal_newlines=True)
+        text = proc.stdout
+        self.assertEqual(proc.returncode, 1)  # the fixtures hold a failed run with no usage
+        self.assertIn("| lean | 2 | 0 | 2/2 | 11,000 | 35,010 | 6 | 0 |", text)
+        self.assertIn("| stock | 2 | 1 | 1/2 | 29,000 | 29,500 | ? | 1 |", text)
         self.assertIn("some-other-model", text)
-        data = json.loads(subprocess.check_output([sys.executable, script, str(RESULTS), "--json"]))
+        sample = (ROOT / "README.md").read_text()
+        for line in text.split("\n"):
+            self.assertIn(line, sample)
+        proc = subprocess.run([sys.executable, script, str(RESULTS), "--json"], stdout=subprocess.PIPE)
+        data = json.loads(proc.stdout)
         self.assertEqual(data["arms"]["lean"]["context_processed"], 35010)
 
     def test_missing_ledger(self):
@@ -70,6 +78,154 @@ class SummarizeTest(unittest.TestCase):
             [sys.executable, str(ROOT / "summarize.py"), str(ROOT / "test")], stderr=subprocess.PIPE
         )
         self.assertEqual(proc.returncode, 1)
+
+
+def call(model="claude-sonnet-5-5", key="m", parent=None, **usage):
+    return {"type": "assistant", "parent_tool_use_id": parent, "message": {"id": key, "model": model, "usage": usage}}
+
+
+def result(output):
+    return {"type": "result", "usage": {"output_tokens": output}}
+
+
+HEADER = "arm\trep\ttask\trc\tcheck\twall_s\tstream\n"
+ROW = "a\t1\tt\t0\tpass\t1\ta/t.jsonl\n"
+
+
+class RobustnessTest(unittest.TestCase):
+    def setUp(self):
+        holder = tempfile.TemporaryDirectory()
+        self.addCleanup(holder.cleanup)
+        self.out = pathlib.Path(holder.name)
+        (self.out / "a").mkdir()
+
+    def write(self, *events, ledger=HEADER + ROW):
+        lines = [e if isinstance(e, str) else json.dumps(e) for e in events]
+        (self.out / "a" / "t.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        (self.out / "ledger.tsv").write_text(ledger, encoding="utf-8")
+
+    def cli(self, *extra):
+        return subprocess.run(
+            [sys.executable, str(ROOT / "summarize.py"), str(self.out), *extra],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True,
+        )
+
+    def only_run(self):
+        return summarize.summarize(self.out)["arms"]["a"]["per_run"][0]
+
+    def test_f2_output_priced_when_ids_share_a_price(self):
+        self.write(
+            call(key="1", input_tokens=100), call("claude-sonnet-5-5-20260101", key="2", input_tokens=100),
+            result(1000000),
+        )
+        run = self.only_run()
+        self.assertAlmostEqual(run["usd"], (200 * 2 + 1000000 * 10) / 1e6)
+        self.assertEqual(run["unpriced_models"], [])
+
+    def test_f2_output_shared_across_models_and_unpriced_flagged(self):
+        self.write(
+            call(key="1", input_tokens=100, output_tokens=30), call("mystery", key="2", input_tokens=100, output_tokens=10),
+            result(400),
+        )
+        run = self.only_run()
+        self.assertAlmostEqual(run["usd"], (100 * 2 + 300 * 10) / 1e6)
+        self.assertEqual(run["unpriced_models"], ["mystery"])
+        self.assertIn("*", self.cli().stdout)
+
+    def test_c1_wrong_types_are_skipped_and_counted(self):
+        bad = [
+            call(input_tokens="10"),
+            {"type": "assistant", "message": {"id": "m", "usage": [1]}},
+            {"type": "assistant", "message": "text"},
+            {"type": "system", "subtype": "init", "tools": 3},
+            {"type": "result", "usage": [1]},
+            {"type": "result", "usage": {"output_tokens": "5"}},
+            call(cache_creation=5),
+            call(key=["x"], input_tokens=1),
+            call(["x"], input_tokens=1),
+            call(7, input_tokens=1),
+            '{"type":"result","usage":{"output_tokens":1e999}}',
+            call(input_tokens=True),
+            call(input_tokens=-1),
+            call(input_tokens=1.5),
+            "[1]",
+            "[" * 100000,
+            '{"type":"result","usa',
+        ]
+        self.write(*bad, call(key="good", input_tokens=10))
+        run = self.only_run()
+        self.assertEqual(run["skipped_lines"], len(bad))
+        self.assertEqual(run["tokens"]["input"], 10)
+        proc = self.cli()
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn(f"malformed stream lines skipped: a: {len(bad)}", proc.stdout)
+
+    def test_c2_bad_rows_are_counted_not_fatal(self):
+        rows = "a\t1\tt\t0\tpass\n" + "a\tx\tt\t0\tpass\t1\ts\n" + "a\t1\tt\t\tpass\t1\ts\n"
+        self.write(call(input_tokens=1), ledger=HEADER + rows + ROW)
+        proc = self.cli()
+        self.assertEqual(proc.returncode, 1, proc.stderr)
+        self.assertIn("Bad ledger.tsv rows left out, at line: 2, 3, 4", proc.stdout)
+        self.assertIn("| a | 1 | 0 |", proc.stdout)
+
+    def test_c2_bom_and_quotes_are_plain_text(self):
+        quoted = 'a\t1\t"t\t0\tpass\t1\ta/t.jsonl\n'
+        self.write(call(input_tokens=1), ledger="﻿" + HEADER + quoted + ROW)
+        self.assertEqual(summarize.summarize(self.out)["arms"]["a"]["runs"], 2)
+
+    def test_c2_broken_header(self):
+        self.write(ledger="nonsense\n")
+        proc = self.cli()
+        self.assertEqual(proc.returncode, 1)
+        self.assertIn("header lacks", proc.stderr)
+        self.assertNotIn("Traceback", proc.stderr)
+
+    def test_c3_failed_runs_are_shown(self):
+        self.write(call(input_tokens=1), ledger=HEADER + "a\t1\tt\t124\tfail\t9\ta/t.jsonl\n")
+        proc = self.cli()
+        self.assertEqual(proc.returncode, 1)
+        self.assertIn("| a | 1 | 1 | 0/1 |", proc.stdout)
+        self.assertIn("a t rep 1 rc=124", proc.stdout)
+
+    def test_c12_closed_pipe_is_quiet(self):
+        self.write(call(input_tokens=1))
+        read_end, write_end = os.pipe()
+        os.close(read_end)
+        try:
+            proc = subprocess.run(
+                [sys.executable, str(ROOT / "summarize.py"), str(self.out), "--json"],
+                stdout=write_end, stderr=subprocess.PIPE,
+            )
+        finally:
+            os.close(write_end)
+        self.assertEqual((proc.returncode, proc.stderr), (0, b""))
+
+    def test_c13_json_is_strict(self):
+        self.write(call(input_tokens=1e308), call(key="2", input_tokens=float("inf")), result(float("nan")))
+
+        def reject(value):
+            raise AssertionError(value)
+
+        data = json.loads(self.cli("--json").stdout, parse_constant=reject)
+        self.assertEqual(data["arms"]["a"]["skipped_lines"], 3)
+
+    def test_c15_output_without_per_call_usage_is_flagged(self):
+        self.write(result(500))
+        run = self.only_run()
+        self.assertFalse(run["has_data"])
+        self.assertEqual((run["tokens"]["output"], run["usd"]), (500, 0))
+        proc = self.cli()
+        self.assertEqual(proc.returncode, 1)
+        self.assertIn("$0.0000*", proc.stdout)
+        self.assertIn("no per-call usage", proc.stdout)
+
+    def test_zero_usage_message_is_not_the_first_request(self):
+        self.write(call("<synthetic>", key="s", input_tokens=0), call(key="r", input_tokens=50))
+        self.assertEqual(self.only_run()["first_request"], 50)
+
+    def test_model_name_cannot_break_the_table(self):
+        self.write(call("x|y\n\ud800", input_tokens=1))
+        self.assertIn("x?y??", self.cli().stdout)
 
 
 if __name__ == "__main__":
