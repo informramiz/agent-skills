@@ -562,9 +562,9 @@ export function scanProse(text, channel = "article", phrasesOnly = false, opts =
   // quote-aware tokenizer, so an `<a ...>` inside another tag's attribute value is never a tag of its own.
   const tagScan = tk && !keepTicks && !opts.html ? maskRanges(noTicks, [...tk.titles, ...tk.dests, ...tk.defs.map((d) => [d.s, d.e])].sort((x, y) => x[0] - y[0])) : "";
   // every attribute value of every real opening tag, once: { name, range }. A destination is the href of a real tag; any other attribute value is attribute text (a tooltip), never a URL.
-  const tagAttrs = tk && !keepTicks && !opts.html ? [...tagScan.matchAll(new RegExp(`<([a-z][a-z0-9]*)(?=[\\s>/])(${TAG_ATTRS})>`, "gi"))].flatMap((tag) => {
+  const tagAttrs = tk && !keepTicks && !opts.html ? [...tagScan.matchAll(new RegExp(`<([a-z][a-z0-9]*)(?=[\\t\\n\\f\\r >/])(${TAG_ATTRS})>`, "gi"))].flatMap((tag) => {
     const base = tag.index + 1 + tag[1].length; // offset of the attribute text
-    return [...tag[2].matchAll(/([^\s"'<>\/=]+)(?:[ \t\n]*=[ \t\n]*(?:"([^"]*)"|'([^']*)'|([^\s"'<>]+)))?/gd)].map((a) => { const g = a.indices.slice(2).find(Boolean); return g && g[1] > g[0] ? { name: a[1].toLowerCase(), range: [base + g[0], base + g[1]] } : null; }).filter(Boolean);
+    return [...tag[2].matchAll(/([^\t\n\f\r "'<>\/=]+)(?:[ \t\n]*=[ \t\n]*(?:"([^"]*)"|'([^']*)'|([^\t\n\f\r "'<>]+)))?/gd)].map((a) => { const g = a.indices.slice(2).find(Boolean); return g && g[1] > g[0] ? { name: a[1].toLowerCase(), range: [base + g[0], base + g[1]] } : null; }).filter(Boolean);
   }) : [];
   const anchorDests = tagAttrs.filter((a) => a.name === "href").map((a) => a.range);
   const attrText = tagAttrs.filter((a) => !["href", "src", "srcset"].includes(a.name)).map((a) => a.range);
@@ -764,7 +764,7 @@ export function scanProse(text, channel = "article", phrasesOnly = false, opts =
       lines.forEach((l, i) => { if (/^ {0,3}#{1,6}[ \t]+\S/.test(hlines[i])) hds.push({ off: starts[i], line: lineN(i), label: norm31(rend(dropClosingHashes(l.replace(/^ {0,3}#{1,6}[ \t]+/, "")), starts[i] + (l.length - l.replace(/^ {0,3}#{1,6}[ \t]+/, "").length))), what: l }); else if (setextRows.has(i)) hds.push({ off: starts[i], line: lineN(i), label: rend(lines[i], starts[i]).trim(), what: lines[i] }); });
       // A real HTML <h1>-<h6> block on the Markdown path is a heading too. Headings are read from the actual tag tokens (quote-aware, titles and destinations masked), so a tag-shaped string inside an attribute value is never one.
       if (tk && !keepTicks && !opts.html) {
-        const toks = [...tagScan.matchAll(new RegExp(`<(/?)(h[1-6])(?=[\\s>/])(${TAG_ATTRS})>|<(?!/?h[1-6][\\s>/])/?[a-z][a-z0-9]*(?=[\\s>/])${TAG_ATTRS}>`, "gi"))].filter((t) => t[2]);
+        const toks = [...tagScan.matchAll(new RegExp(`<(/?)(h[1-6])(?=[\\t\\n\\f\\r >/])(${TAG_ATTRS})>|<(?!/?h[1-6][\\t\\n\\f\\r >/])/?[a-z][a-z0-9]*(?=[\\t\\n\\f\\r >/])${TAG_ATTRS}>`, "gi"))].filter((t) => t[2]);
         const closer = new Map(), closeOf = []; // the next closing tag of the same level, found in one backwards pass
         for (let k = toks.length - 1; k >= 0; k--) { const level = toks[k][2].toLowerCase(); if (toks[k][1]) closer.set(level, toks[k]); else closeOf[k] = closer.get(level); }
         toks.forEach((o, k) => { if (o[1]) return; const c = closeOf[k]; if (!c) return; const a = o.index + o[0].length, label = norm31(decode(rend(noTicks.slice(a, c.index), a).replace(/\s+/g, " "))); hds.push({ off: o.index, line: lineOf(prose, o.index), label, what: label }); });

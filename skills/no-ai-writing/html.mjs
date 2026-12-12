@@ -2,12 +2,21 @@ import { commentScanner } from "./md.mjs";
 
 // A small HTML tokenizer: text, tags with attributes (quoted values may contain ">"), comments and raw-text elements (script, style).
 // Tokens carry source offsets: { t: "text"|"tag"|"skip", s, e, name, close, selfClosed, attrs: [{ name, value, pos }] }. selfClosed: a "/>" tag in svg/math content, which closes at once.
-const TAG_NAME = /<(\/?)([a-zA-Z][^\s/>]*)/y, ATTR_NAME = /[^\s=>/]+/y, UNQUOTED = /[^\s>]*/y; // sticky: matched in place, never on a cut-off copy
+// HTML whitespace is tab, line feed, form feed, carriage return and space only: a no-break space, U+3000, U+2028 and a vertical tab are ordinary characters in a name or an unquoted value.
+const TAG_NAME = /<(\/?)([a-zA-Z][^\t\n\f\r />]*)/y, ATTR_NAME = /[^\t\n\f\r =>/]+/y, UNQUOTED = /[^\t\n\f\r >]*/y; // sticky: matched in place, never on a cut-off copy
+const WS = /[\t\n\f\r ]/, WS_SLASH = /[\t\n\f\r /]/;
 const FOREIGN_TEXT = new Set(["text", "tspan", "textpath", "title", "desc", "mi", "mo", "mn", "ms", "mtext"]); // foreign elements whose text a reader sees
-const INTEGRATION = new Set(["foreignobject", "desc", "title", "mi", "mo", "mn", "ms", "mtext"]); // their children are HTML elements
+// Start tags that end foreign content (the WHATWG tree-construction list); font does so only with a color, face or size attribute. An end tag </p> or </br> does too.
+const BREAKOUT = new Set(["b", "big", "blockquote", "body", "br", "center", "code", "dd", "div", "dl", "dt", "em", "embed", "h1", "h2", "h3", "h4", "h5", "h6", "head", "hr", "i", "img", "li", "listing", "menu", "meta", "nobr", "ol", "p", "pre", "ruby", "s", "small", "span", "strong", "strike", "sub", "sup", "table", "tt", "u", "ul", "var"]);
+const MATH_TEXT = new Set(["mi", "mo", "mn", "ms", "mtext"]);
+// An integration point: "html" (children are HTML elements: svg foreignObject, desc, title; annotation-xml with a text/html or application/xhtml+xml encoding) or "mtext" (a MathML text element: HTML children, except mglyph and malignmark).
+const integration = (ns, name, attrs) => ns === "svg" ? (name === "foreignobject" || name === "desc" || name === "title" ? "html" : null)
+  : ns === "math" ? (MATH_TEXT.has(name) ? "mtext" : name === "annotation-xml" && attrs.some((a) => a.name === "encoding" && /^(?:text\/html|application\/xhtml\+xml)$/i.test(a.value)) ? "html" : null) : null;
+// Whether a start tag is read by the foreign-content rules, given the current element: not under an HTML element or an integration point (annotation-xml also hands a start <svg> to the HTML rules).
+const foreignRules = (cur, name) => !!cur && !cur.html && cur.ip !== "html" && !(cur.ip === "mtext" && name !== "mglyph" && name !== "malignmark") && !(cur.ns === "math" && cur.name === "annotation-xml" && name === "svg");
 const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);
 export function tokenizeHtml(src) {
-  const toks = [], n = src.length, cEnd = commentScanner(src), fstack = []; let i = 0, textFrom = 0, foreign = 0; // foreign: depth of open <svg>/<math> elements (foreign content, where "/>" closes any tag)
+  const toks = [], n = src.length, cEnd = commentScanner(src), fstack = []; let i = 0, textFrom = 0;
   const flush = (to) => { if (to > textFrom) toks.push({ t: "text", s: textFrom, e: to }); };
   while (i < n) {
     const lt = src.indexOf("<", i); if (lt < 0) break;
@@ -28,15 +37,15 @@ export function tokenizeHtml(src) {
     const tok = { t: "tag", s: i, name: m[2].toLowerCase(), close: !!m[1], attrs: [] }; i += m[0].length;
     let slash = false;
     for (;;) {
-      slash = false; while (i < n && /[\s/]/.test(src[i])) { slash = src[i] === "/"; i++; }
+      slash = false; while (i < n && WS_SLASH.test(src[i])) { slash = src[i] === "/"; i++; }
       if (i >= n) break;
       if (src[i] === ">") { i++; break; }
       ATTR_NAME.lastIndex = i; const an = ATTR_NAME.exec(src), apos = i;
       if (!an) { i++; continue; }
-      i += an[0].length; while (i < n && /\s/.test(src[i])) i++;
+      i += an[0].length; while (i < n && WS.test(src[i])) i++;
       let value = "", vpos = i;
       if (src[i] === "=") {
-        i++; while (i < n && /\s/.test(src[i])) i++;
+        i++; while (i < n && WS.test(src[i])) i++;
         vpos = i + (src[i] === '"' || src[i] === "'" ? 1 : 0);
         if (src[i] === '"' || src[i] === "'") { const q = src[i], e = src.indexOf(q, i + 1); value = src.slice(i + 1, e < 0 ? n : e); i = e < 0 ? n : e + 1; }
         else { UNQUOTED.lastIndex = i; const v = UNQUOTED.exec(src); value = v[0]; i += v[0].length; } // an unquoted value runs to whitespace or ">", at any length
@@ -45,22 +54,27 @@ export function tokenizeHtml(src) {
     }
     tok.e = i; toks.push(tok); textFrom = i;
     // HTML spec: in foreign content (inside <svg>/<math>) a self-closing tag is closed; in HTML content "/>" on a non-void element is ignored, so <script/> still opens a script.
-    const selfClosed = slash && src[i - 1] === ">" && src[i - 2] === "/";
-    if (tok.name === "svg" || tok.name === "math") { if (tok.close) foreign = Math.max(0, foreign - 1); else if (!selfClosed) foreign++; }
-    tok.selfClosed = !tok.close && selfClosed && (foreign > 0 || tok.name === "svg" || tok.name === "math"); // closed at once: it never opens a subtree
-    // the open elements inside svg/math: a child of an integration point (foreignObject, desc, title, MathML text elements) is HTML again, except a nested svg/math
-    if (foreign > 0 || tok.name === "svg" || tok.name === "math") {
-      if (tok.close) { const k = fstack.findLastIndex((x) => x.name === tok.name); if (k >= 0) fstack.length = k; }
-      else if (!tok.selfClosed && !VOID.has(tok.name)) { const p = fstack.at(-1), root = tok.name === "svg" || tok.name === "math"; fstack.push({ name: tok.name, html: !root && !!p && (p.html || INTEGRATION.has(p.name)) }); }
+    const selfSlash = slash && src[i - 1] === ">" && src[i - 2] === "/", { name } = tok;
+    // fstack: the open elements from the outermost svg/math down, each with its namespace (ns) and integration point kind (ip). A child of an integration point is an HTML element.
+    let foreignMode = !tok.close && foreignRules(fstack.at(-1), name);
+    // a breakout tag (or an end tag </p>, </br>) leaves foreign content: the open foreign elements are closed (tok.breakout counts them) and the tag is read as HTML
+    if ((foreignMode && (BREAKOUT.has(name) || (name === "font" && tok.attrs.some((a) => a.name === "color" || a.name === "face" || a.name === "size")))) || (tok.close && (name === "p" || name === "br"))) {
+      let k = 0; while (fstack.length && !fstack.at(-1).html && !fstack.at(-1).ip) { fstack.pop(); k++; }
+      if (k) tok.breakout = k;
+      foreignMode = false;
     }
-    if (selfClosed && foreign > 0) continue;
+    const ns = tok.close ? null : foreignMode ? fstack.at(-1).ns : name === "svg" || name === "math" ? name : "html";
+    tok.selfClosed = !tok.close && selfSlash && ns !== "html"; // closed at once: it never opens a subtree
+    if (tok.close) { if (fstack.length) { const k = fstack.findLastIndex((x) => x.name === name); if (k >= 0) fstack.length = k; } }
+    else if (!tok.selfClosed && !VOID.has(name) && (fstack.length || ns !== "html")) fstack.push({ name, ns, html: ns === "html", ip: integration(ns, name, tok.attrs) });
+    if (tok.selfClosed) continue;
     // an svg title is foreign content, not RCDATA.
     // textarea is RCDATA: its content runs to the matching end tag and is literal field text (a comment-shaped sequence in it is visible), so it is one text token.
-    if (!tok.close && (tok.name === "textarea" || tok.name === "title") && !(foreign > 0 && fstack.at(-1)?.name === tok.name && !fstack.at(-1).html)) { const end = new RegExp("</" + tok.name + "(?=[\\s/>])", "gi"); end.lastIndex = i; const e = end.exec(src)?.index ?? -1, to = e < 0 ? n : e; if (to > i) toks.push({ t: "text", s: i, e: to }); i = to; textFrom = i; }
+    if (!tok.close && (tok.name === "textarea" || tok.name === "title") && ns === "html") { const end = new RegExp("</" + tok.name + "(?=[\\t\\n\\f\\r />])", "gi"); end.lastIndex = i; const e = end.exec(src)?.index ?? -1, to = e < 0 ? n : e; if (to > i) toks.push({ t: "text", s: i, e: to }); i = to; textFrom = i; }
     // xmp is RAWTEXT (visible, no character references) and runs to its end tag; plaintext is RAWTEXT to the end of the file and has no end tag. A comment-shaped sequence in either is visible text.
     if (!tok.close && tok.name === "plaintext") { if (n > i) toks.push({ t: "text", s: i, e: n, raw: true }); i = n; textFrom = i; }
-    if (!tok.close && tok.name === "xmp") { const end = new RegExp("</xmp(?=[\\s/>])", "gi"); end.lastIndex = i; const e = end.exec(src)?.index ?? -1, to = e < 0 ? n : e; if (to > i) toks.push({ t: "text", s: i, e: to, raw: true }); i = to; textFrom = i; }
-    if (!tok.close && (tok.name === "script" || tok.name === "style" || tok.name === "iframe")) { const end = new RegExp("</" + tok.name + "(?=[\\s/>])", "gi"); end.lastIndex = i; const e = end.exec(src)?.index ?? -1, to = e < 0 ? n : e; if (to > i) toks.push({ t: "skip", s: i, e: to }); i = to; textFrom = i; }
+    if (!tok.close && tok.name === "xmp") { const end = new RegExp("</xmp(?=[\\t\\n\\f\\r />])", "gi"); end.lastIndex = i; const e = end.exec(src)?.index ?? -1, to = e < 0 ? n : e; if (to > i) toks.push({ t: "text", s: i, e: to, raw: true }); i = to; textFrom = i; }
+    if (!tok.close && (tok.name === "script" || tok.name === "style" || tok.name === "iframe")) { const end = new RegExp("</" + tok.name + "(?=[\\t\\n\\f\\r />])", "gi"); end.lastIndex = i; const e = end.exec(src)?.index ?? -1, to = e < 0 ? n : e; if (to > i) toks.push({ t: "skip", s: i, e: to }); i = to; textFrom = i; }
   }
   flush(n);
   return toks;

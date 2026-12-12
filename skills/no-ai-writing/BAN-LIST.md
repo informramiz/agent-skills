@@ -200,7 +200,7 @@ By eye only (no mechanical test): 33 symmetric sections, 34 heading repeated as 
 | 68 | paradigm, synergy, myriad, utilize, holistic, innovative, ecosystem | WARN | marketingskills | |
 | 69 | deeply, significantly | WARN | marketingskills | |
 | 70 | The secret: / The key: | WARN | marketingskills | |
-| 71 | This is where it gets interesting | FAIL | marketingskills | |
+| 71 | This is where it gets interesting. / The takeaway is simple: go early. / Here's why this matters for the pier. | FAIL | marketingskills | |
 | 72 | You deserve better. Starts today. | WARN | marketingskills | |
 | 73 | I'll be honest, we get it | WARN; email, caption, social FAIL | marketingskills | |
 | 74 | Trusted by thousands | FAIL | marketingskills | proven with a named, sourced count |

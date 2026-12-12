@@ -34,6 +34,10 @@ function mapped() {
 
 
 
+// A URL attribute loses leading and trailing C0 controls and spaces (U+0000 to U+0020) only; srcset candidates are split on HTML whitespace (tab, LF, FF, CR, space) only. A no-break space belongs to the URL.
+const urlLead = (s) => { let i = 0; while (i < s.length && s.charCodeAt(i) <= 32) i++; return i; };
+const urlTrimEnd = (s) => { let e = s.length; while (e > 0 && s.charCodeAt(e - 1) <= 32) e--; return e === s.length ? s : s.slice(0, e); };
+const HTML_WS_LEAD = /^[\t\n\f\r ]*/;
 const BLOCK = new Set(BLOCK_NAMES); // shared with the Markdown visible-text path (tells.mjs)
 const VOID_TAGS = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);
 // HTML implied end tags (HTML Standard: the p element, optional tags). A start tag in P_CLOSERS closes an open p in button scope; the rows of IMPLIED close an open sibling of the same family.
@@ -69,6 +73,7 @@ function fromHtml(src) {
   for (const tok of tokenizeHtml(src)) {
     line += nl(at, tok.s); at = tok.s;
     if (tok.t === "tag") {
+      for (let k = tok.breakout || 0; k > 0 && open.length; k--) drop(open.pop()); // a tag that leaves svg/math content closes the foreign elements first
       if (!tok.close) { // implied end tags come first: a hidden p, li, cell... ends where the browser ends it, so it never swallows a visible sibling
         const { name } = tok;
         if (P_CLOSERS.has(name)) closeP();
@@ -95,7 +100,7 @@ function fromHtml(src) {
       else if (pending && (/^h[1-6]$/.test(name) || name === "img" || name === "br")) flush(line);
       if (hiddenN) { /* skipped */ }
       else if (/^h[1-6]$/.test(name)) { hd = close ? null : { line, wrote: false, sp: false }; if (!close) m.headings.push(m.text.length + 2); m.push(close ? "\n\n" : "\n\n" + "#".repeat(+name[1]) + " ", line); } // real h1-h6 record the output offset of their "#"; any other "#" text is literal
-      else if (name === "img" && !close) { // the image's accessible name is reader-facing copy: its own paragraph, at the line of the attribute value
+      else if (name === "img" && !close && !tok.attrs.some((a) => a.name === "hidden")) { // an image with its own hidden attribute shows no alt text; otherwise the image's accessible name is reader-facing copy: its own paragraph, at the line of the attribute value
         for (const a of tok.attrs) if (a.name === "alt" && decode(a.value).trim() && hd) { const rows = a.value.split("\n"), b0 = attrLine(a.vpos); rows.forEach((row, k) => hdText(" " + decode(row) + (k === rows.length - 1 ? " " : ""), b0 + k)); } // each physical row keeps its own source line
         else if (a.name === "alt" && decode(a.value).trim()) { m.hasCopy = true; const base = attrLine(a.vpos); m.push("\n\n", base); const a0 = m.text.length; decode(a.value).split("\n").forEach((row, k) => { if (k) m.push("\n", base + k); m.push(row, base + k); }); m.alts.push([a0, m.text.length]); m.push("\n\n", base); }
       }
@@ -108,10 +113,10 @@ function fromHtml(src) {
       // link and image destinations go to the attribute stream for the tool-trace rule (text-56); their source line is the line of the attribute
       // A value that spans lines keeps the line of each row (the URL parser drops the line breaks, so the rows join with nothing between them).
       for (const a of tok.attrs) if (a.name === "href" || a.name === "src" || (a.name === "srcset" && (name === "img" || name === "source"))) { // srcset candidates are image destinations too
-        if (a.name === "srcset") { const base = attrLine(a.vpos); let seen = 0; for (const c of a.value.split(",")) { const row = c.trim().split(/\s+/)[0]; if (row) { const ln = base + seen + (c.slice(0, c.length - c.trimStart().length).match(/\n/g) || []).length; attr.push(decode(row, true), ln); attr.push("\n", ln); } seen += (c.match(/\n/g) || []).length; } attr.push("\n", base); continue; } // seen: source lines consumed by the candidates before this one, so each candidate costs only its own length
-        const base = attrLine(a.vpos), rows = a.value.split("\n"), lead = rows[0].length - rows[0].trimStart().length;
+        if (a.name === "srcset") { const base = attrLine(a.vpos); let seen = 0; for (const c of a.value.split(",")) { const row = c.slice(HTML_WS_LEAD.exec(c)[0].length).split(/[\t\n\f\r ]/)[0]; if (row) { const ln = base + seen + (HTML_WS_LEAD.exec(c)[0].match(/\n/g) || []).length; attr.push(decode(row, true), ln); attr.push("\n", ln); } seen += (c.match(/\n/g) || []).length; } attr.push("\n", base); continue; } // seen: source lines consumed by the candidates before this one, so each candidate costs only its own length
+        const base = attrLine(a.vpos), rows = a.value.split("\n"), lead = urlLead(rows[0]);
         let wrote = false;
-        rows.forEach((row, k) => { let r = decode(row.replace(/\r$/, ""), true); if (k === 0) r = r.slice(Math.min(lead, r.length)); if (k === rows.length - 1) r = r.trimEnd(); if (r) { attr.push(r, base + k); wrote = true; } });
+        rows.forEach((row, k) => { let r = decode(row.replace(/\r$/, ""), true); if (k === 0) r = r.slice(Math.min(lead, r.length)); if (k === rows.length - 1) r = urlTrimEnd(r); if (r) { attr.push(r, base + k); wrote = true; } });
         if (wrote) attr.push("\n", base + rows.length - 1);
       }
     }
@@ -304,6 +309,7 @@ function fromMarkdown(src, entities = false) {
   return m;
 }
 
+let outErr = null; // a failed write to standard output (the reader closed the pipe, a descriptor not open for writing): reported once, after every path, with exit 2
 try { // a usage error ends the run through UsageExit: the exit code is set, never process.exit(), so every byte already written reaches a pipe
 const args = process.argv.slice(2), files = []; let channel = null, channelGiven = false, json = false, stdin = false, allowExempt = false, codeOnly = false;
 // Errors (exit 2) are also JSON on stdout when --json is given: { result: "ERROR", files, fail, warn, omitted, findings, errors: [{ file?, message }] }. The one-line message always goes to stderr too.
@@ -312,7 +318,6 @@ const wantJson = args.slice(0, args.includes("--") ? args.indexOf("--") : args.l
 const toJson = (o) => JSON.stringify(o, null, 2).replace(/[\x7f-\x9f]/g, (c) => "\\u00" + c.charCodeAt(0).toString(16));
 // Written in full before the process exits: a pipe may take the text in several pieces, and exiting early would cut the JSON short.
 // A failed write (the reader closed the pipe, a descriptor not open for writing) is remembered: the run then ends with exit 2 and one line on stderr, never 0.
-let outErr = null;
 const writeAll = (s) => { if (!outErr) outErr = writeStdout(s); };
 const usageFail = (msg) => { if (msg) console.error(printable(msg)); if (wantJson) writeAll(toJson({ result: "ERROR", files: 0, fail: 0, warn: 0, omitted: 0, findings: [], errors: [{ message: msg || "usage error" }] }) + "\n"); usage(); };
 let optionsEnded = false;
@@ -437,6 +442,6 @@ if (errors.length) { // every readable input was scanned above; an input that co
   if (json) writeAll(toJson({ result: fail ? "FAIL" : "PASS", files: scanned.length, fail, warn, omitted, findings: shown }) + "\n");
   else writeAll(shown.map(fmt).join("") + omitLine() + `NO-AI-WRITING: ${fail ? "FAIL" : "PASS"}  (${scanned.length} files, ${fail} fail, ${warn} warn)\n`);
 }
-if (outErr) { console.error(`cannot write to standard output: ${outErr}`); code = 2; }
 process.exitCode = code;
 } catch (e) { if (!(e instanceof UsageExit)) throw e; process.exitCode = 2; }
+if (outErr) { console.error(`cannot write to standard output: ${outErr}`); process.exitCode = 2; }

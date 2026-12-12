@@ -2853,6 +2853,53 @@ const ZW = String.fromCodePoint(0x200b);
   R("CDATA in a non-text svg element is not copy", chk("article", SV(`<svg><g><![CDATA[${BAIT}]]></g></svg>`), ".html"), 0, "none");
 }
 
+// ---- HTML whitespace, foreign content and hidden images ----
+{
+  const P = "<p>Doors open at noon.</p>", DEL = "Delve deeper.";
+  // only tab, LF, FF, CR and space separate an unquoted value, a tag name and attribute names; any other space-like character is part of the text
+  for (const [label, cp] of [["U+00A0", 0xa0], ["U+3000", 0x3000], ["U+2028", 0x2028], ["VT", 0x0b], ["U+0085", 0x85]]) { const ch = String.fromCharCode(cp);
+    R(`unquoted alt keeps ${label} inside the value`, chk("article", `<img alt=Meter${ch}game-changer>${P}`, ".html"), 1, "FAIL text-5@1"); }
+  R("unquoted alt still ends at a space: the rest is an attribute name", chk("article", `<img alt=Meter game-changer>${P}`, ".html"), 0, "none");
+  R("unquoted alt ends at a form feed", chk("article", `<img alt=game-changer\f${"src=a.png"}>${P}`, ".html"), 1, "FAIL text-5@1");
+  const NB = String.fromCharCode(0xa0); // no-break space
+  R("a no-break space after img is part of the tag name: no alt is read", chk("article", `<img${NB}alt=game-changer>${P}`, ".html"), 0, "!text-5");
+  R("a no-break space between attributes joins them: the first value runs on", chk("article", `<img src=a.png${NB}alt=game-changer>${P}`, ".html"), 0, "!text-5");
+  R("a no-break space does not end a script end tag", chk("article", `<script>x</script${NB}>${DEL}</script>${P}`, ".html"), 0, "!text-1");
+  R("a form feed ends a script end tag", chk("article", `<script>x</script\f>${DEL}${P}`, ".html"), 1, "FAIL text-1@1");
+  // svg foreignObject: its children are HTML, so "/>" does not close them and hidden still applies to their text
+  R("foreignObject child with hidden and /> stays open and hidden", chk("article", `<svg><foreignObject><div hidden/>${DEL}</div></foreignObject></svg>${P}`, ".html"), 0, "none");
+  R("foreignObject child without hidden is visible", chk("article", `<svg><foreignObject><div>${DEL}</div></foreignObject></svg>${P}`, ".html"), 1, "FAIL text-1@1");
+  R("a breakout tag leaves svg: its text is visible even with hidden on the svg", chk("article", `<svg hidden><p>${DEL}</p></svg>${P}`, ".html"), 1, "FAIL text-1@1");
+  R("a non-breakout svg child stays inside the hidden svg", chk("article", `<svg hidden><text>${DEL}</text></svg>${P}`, ".html"), 0, "none");
+  R("font with a color attribute leaves svg", chk("article", `<svg hidden><font color=red>${DEL}</font></svg>${P}`, ".html"), 1, "FAIL text-1@1");
+  R("font without color, face or size stays in svg", chk("article", `<svg hidden><font>${DEL}</font></svg>${P}`, ".html"), 0, "none");
+  R("an end tag </p> leaves svg", chk("article", `<svg hidden></p>${DEL}</svg>${P}`, ".html"), 1, "FAIL text-1@1");
+  R("nested: an inner hidden svg inside foreignObject breaks out at its own p", chk("article", `<svg><foreignObject><svg hidden><p>${DEL}</p></svg></foreignObject></svg>${P}`, ".html"), 1, "FAIL text-1@1");
+  R("nested: a p inside foreignObject does not close the outer hidden svg", chk("article", `<svg hidden><foreignObject><p>Fine.</p></foreignObject><text>${DEL}</text></svg>${P}`, ".html"), 0, "none");
+  R("nested: hidden foreignObject div inside a g stays hidden", chk("article", `<svg><g><foreignObject><div hidden/>${DEL}</div></foreignObject></g></svg>${P}`, ".html"), 0, "none");
+  R("MathML text element: its children are HTML (/> does not close a div)", chk("article", `<math><mi><div hidden/>${DEL}</div></mi></math>${P}`, ".html"), 0, "none");
+  R("MathML annotation-xml with a text/html encoding: its children are HTML", chk("article", `<math><annotation-xml encoding="text/html"><div hidden/>${DEL}</div></annotation-xml></math>${P}`, ".html"), 0, "none");
+  R("MathML annotation-xml without an encoding is foreign: a breakout leaves it", chk("article", `<math hidden><annotation-xml><p>${DEL}</p></annotation-xml></math>${P}`, ".html"), 1, "FAIL text-1@1");
+  R("svg desc: its children are HTML", chk("article", `<svg><desc><div hidden/>${DEL}</div></desc></svg>${P}`, ".html"), 0, "none");
+  R("an svg element closed by /> still closes at once", chk("article", `<svg><g hidden/>${DEL}</svg>`, ".html"), 1, "FAIL text-1@1");
+  // an image with its own hidden attribute shows no alt text (destinations are still read)
+  R("hidden img: alt text is not copy", chk("article", `${P}<img hidden alt=game-changer>`, ".html"), 0, "none");
+  R("hidden img with a quoted alt: not copy", chk("article", `${P}<img alt="game-changer" hidden>`, ".html"), 0, "none");
+  R("visible img: alt text is copy", chk("article", `${P}<img alt=game-changer>`, ".html"), 1, "FAIL text-5@1");
+  R("hidden img: a tracking destination is still reported", chk("article", `${P}<img hidden alt=x src="https://x.test/a.png?utm_source=chatgpt.com">`, ".html"), 1, "FAIL text-56@1");
+}
+
+// ---- a failed write to standard output on the usage-error path ----
+{
+  const readOnly = openSync(join(D, "examples", "fail-article.md"), "r"); // a descriptor not open for writing: every write fails with EBADF
+  const badFd = (args) => spawnSync(process.execPath, [join(D, "check.mjs"), ...args], { encoding: "utf8", stdio: ["ignore", readOnly, "pipe"] });
+  for (const [label, args] of [["--json with an unknown option", ["--json", "--bad"]], ["--json with no input", ["--json"]], ["--json with a file that cannot be read",["--json", join(D, "tests", "fixtures", "does-not-exist.md")]]]) {
+    const r = badFd(args);
+    A(`check.mjs: ${label}, descriptor not open for writing: exit 2 and the write failure on stderr`, r.status === 2 && r.stderr.split("\n").filter((l) => l.startsWith("cannot write to standard output")).length === 1 && r.stderr.includes("EBADF"), `exit ${r.status} stderr ${JSON.stringify(r.stderr.slice(0, 200))}`);
+  }
+  closeSync(readOnly);
+}
+
 rmSync(tmp, { recursive: true, force: true });
 console.log(`CLI-CASES ${passed}/${total} passed`);
 process.exit(passed === total ? 0 : 1);
