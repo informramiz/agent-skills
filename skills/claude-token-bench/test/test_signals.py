@@ -73,7 +73,7 @@ class SignalTest(unittest.TestCase):
         pids = [int(p) for p in pids_file.read_text().split()]
         send(proc.pid, number)
         self.assertEqual(proc.wait(timeout=20), 128 + number)
-        # C-1: the message reaches the terminal, not the claude stderr file.
+        # The message reaches the terminal, not the claude stderr file.
         self.assertIn(f"bench.sh: stopped by {signal.Signals(number).name}", errors.read_text())
         self.assertTrue(wait_for(lambda: not any(map(alive, pids)), 5), "claude or its child survived")
         self.assertEqual(list((self.tmp / "scratch").iterdir()), [], "temp copy left behind")
