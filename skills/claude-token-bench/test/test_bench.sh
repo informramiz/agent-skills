@@ -191,7 +191,7 @@ else
   echo "skip timeout test: no timeout or gtimeout"
 fi
 
-# B-F1: a closed stdout or stderr must not leave a partial arm.
+# a closed stdout or stderr must not leave a partial arm.
 full() { # description, ledger: a header and 6 finished rows, temp copy removed
   expect "$1: all rows" test "$(wc -l <"$2" | tr -d ' ')" -eq 7
   expect "$1: none incomplete" test "$(grep -c incomplete "$2")" -eq 0
@@ -201,24 +201,24 @@ set +e
 bash "$bench" "${fresh[@]}" --out "$tmp/pipe" --arm a --reps 3 2>/dev/null | head -1 >/dev/null
 rc=${PIPESTATUS[0]}
 set -e
-expect "B-F1 stdout pipe closed exits 0" test "$rc" -eq 0
-full "B-F1 stdout pipe closed" "$tmp/pipe/ledger.tsv"
+expect "stdout pipe closed exits 0" test "$rc" -eq 0
+full "stdout pipe closed" "$tmp/pipe/ledger.tsv"
 set +e
 STUB_EXIT=7 bash "$bench" "${fresh[@]}" --out "$tmp/pipe2" --arm a --reps 3 2>&1 | head -1 >/dev/null
 rc=${PIPESTATUS[0]}
 set -e
-expect "B-F1 stderr pipe closed exits 1" test "$rc" -eq 1
-full "B-F1 stderr pipe closed" "$tmp/pipe2/ledger.tsv"
+expect "stderr pipe closed exits 1" test "$rc" -eq 1
+full "stderr pipe closed" "$tmp/pipe2/ledger.tsv"
 rc=0
 bash "$bench" "${fresh[@]}" --out "$tmp/closed" --arm a --reps 3 >&- 2>&- || rc=$?
-expect "B-F1 stdout and stderr closed exits 0" test "$rc" -eq 0
-full "B-F1 stdout and stderr closed" "$tmp/closed/ledger.tsv"
+expect "stdout and stderr closed exits 0" test "$rc" -eq 0
+full "stdout and stderr closed" "$tmp/closed/ledger.tsv"
 # Children keep the default SIGPIPE: yes dies of it (141).
 # shellcheck disable=SC2016
 run "${fresh[@]}" --out "$tmp/sigpipe" --arm a --setup 'set -o pipefail; rc=0; yes | head -1 || rc=$?; test $rc -eq 141'
-expect "B-F1 setup still gets SIGPIPE" test "$rc" -eq 0
+expect "setup still gets SIGPIPE" test "$rc" -eq 0
 
-# B-F4: the copy holds the HEAD commit and nothing else.
+# the copy holds the HEAD commit and nothing else.
 history="$tmp/history"
 git init -q "$history"
 commit() { git -C "$history" add -A && git -C "$history" -c user.name=test -c user.email=test@example.com commit -qm "$1"; }
@@ -233,17 +233,17 @@ only_head="test \$(git rev-list --all | wc -l) -eq 1 && test -z \"\$(git tag)\$(
   test \$(git for-each-ref | wc -l) -le 1 && ! git cat-file -e $blob && ! git cat-file -e $old_blob &&
   test ! -e .git/FETCH_HEAD && test -f new && test -z \"\$(git status --porcelain --untracked-files=no)\""
 run --tasks "$tmp/tasks" --repo "$history" --out "$tmp/onlyhead" --arm a --setup "$only_head"
-expect "B-F4 only HEAD reaches the copy" test "$rc" -eq 0
+expect "only HEAD reaches the copy" test "$rc" -eq 0
 git -C "$history" checkout -q --detach
 run --tasks "$tmp/tasks" --repo "$history" --out "$tmp/detached" --arm a --setup "$only_head"
-expect "B-F4 detached HEAD works" test "$rc" -eq 0
+expect "detached HEAD works" test "$rc" -eq 0
 
-# C-3: nothing under .git can be carried.
+# nothing under .git can be carried.
 for path in .git/config .GIT/hooks/pre-commit sub/.git/x; do
-  expect_error "C-3 keep $path refused" "anything under .git" "${base[@]}" --keep "$path"
+  expect_error "keep $path refused" "anything under .git" "${base[@]}" --keep "$path"
 done
 
-# C-2: a check.sh that cannot be run is a failed check.
+# a check.sh that cannot be run is a failed check.
 for kind in folder dangling unreadable; do
   mkdir -p "$tmp/check-$kind/t"
   echo p >"$tmp/check-$kind/t/prompt.md"
@@ -255,24 +255,24 @@ chmod 000 "$tmp/check-unreadable/t/check.sh"
 for kind in folder dangling unreadable; do
   [[ "$kind" == unreadable && "$(id -u)" -eq 0 ]] && continue
   run --tasks "$tmp/check-$kind" --repo "$repo" --out "$tmp/out-$kind" --arm a
-  expect "C-2 $kind check.sh exits 1" test "$rc" -eq 1
-  expect "C-2 $kind check.sh reported" says "check.sh is not a readable file"
-  expect "C-2 $kind check.sh recorded as fail" grep -q "^a	1	t	0	fail	" "$tmp/out-$kind/ledger.tsv"
+  expect "$kind check.sh exits 1" test "$rc" -eq 1
+  expect "$kind check.sh reported" says "check.sh is not a readable file"
+  expect "$kind check.sh recorded as fail" grep -q "^a	1	t	0	fail	" "$tmp/out-$kind/ledger.tsv"
 done
 
-# B-F2, C-6: unreadable inputs.
+# unreadable inputs.
 if [[ "$(id -u)" -ne 0 ]]; then
   mkdir -p "$tmp/locked/t" "$tmp/lockedout" "$tmp/mixed/good" "$tmp/mixed/noread" "$tmp/mixed/nodir"
   for f in locked/t mixed/good mixed/noread mixed/nodir; do echo p >"$tmp/$f/prompt.md"; done
   chmod 000 "$tmp/locked" "$tmp/lockedout" "$tmp/mixed/noread/prompt.md" "$tmp/mixed/nodir"
-  expect_error "B-F2 unreadable --tasks exits 2" "--tasks folder is not readable" "${base[@]}" --tasks "$tmp/locked"
-  expect_error "B-F2 unreadable --out exits 2" "--out folder is not readable" "${base[@]}" --out "$tmp/lockedout"
+  expect_error "unreadable --tasks exits 2" "--tasks folder is not readable" "${base[@]}" --tasks "$tmp/locked"
+  expect_error "unreadable --out exits 2" "--out folder is not readable" "${base[@]}" --out "$tmp/lockedout"
   calls=$(count '^prompt=')
   run --tasks "$tmp/mixed" --repo "$repo" --out "$tmp/mixedout" --arm a
-  expect "C-6 other tasks still run" test "$rc" -eq 0
-  expect "C-6 unreadable prompt.md named" says "noread: prompt.md is not readable"
-  expect "C-6 unreadable task folder named" says "nodir: folder is not readable"
-  expect "C-6 claude not run for it" test "$(count '^prompt=')" -eq $((calls + 1))
+  expect "other tasks still run" test "$rc" -eq 0
+  expect "unreadable prompt.md named" says "noread: prompt.md is not readable"
+  expect "unreadable task folder named" says "nodir: folder is not readable"
+  expect "claude not run for it" test "$(count '^prompt=')" -eq $((calls + 1))
   chmod 755 "$tmp/locked" "$tmp/lockedout" "$tmp/mixed/nodir"
 fi
 
