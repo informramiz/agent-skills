@@ -8,6 +8,8 @@ Agent Skills for Claude Code and Codex. Each skill lives in `skills/<name>/` wit
 | [no-ai-writing](skills/no-ai-writing) | Text gate: flags the signs of machine-written copy (stock phrases, chatbot residue, tool traces, invisible characters) in 9 channels, plus a by-eye review. |
 | [claude-token-bench](skills/claude-token-bench) | A tool, not a skill: compares Claude Code token usage across setups on your own repo and tasks. |
 
+Related: [agent-process-factory](https://github.com/informramiz/agent-process-factory): a tool that turns a model of your team's delivery process into pictures, pages and short texts, and checks it against your own documents. It is a separate project, not a skill to install.
+
 ## Install
 
 no-ai-writing runs on plain Node 22 or later (tested on 22, 24 and 26) and needs no packages.
